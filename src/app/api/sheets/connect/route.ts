@@ -13,13 +13,17 @@ import { peekGoogleUserId, hasTokens } from "@/lib/google/token-store";
 import {
   buildDefaultMap,
   buildZippSheetTitle,
+  PERSONAL_EXPENSE_HEADERS,
 } from "@/lib/google/templates";
 import {
   saveWorkspace,
+  loadWorkspaceForUser,
   workspacePublic,
   type TemplateId,
   type WorkspaceConfig,
 } from "@/lib/google/workspace-store";
+
+import { claimLocalSheetCreate, localSheetCreateDirectory, localSheetCreateTrace } from "@/lib/google/local-sheet-create";
 
 export const runtime = "nodejs";
 
@@ -69,21 +73,33 @@ async function persistConnection(input: {
   return { workspace: workspacePublic(ws), created: input.created };
 }
 
-async function connectById(
-  spreadsheetId: string,
-  googleUserId: string,
-  created: boolean
-) {
+function sameHeaders(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((header, index) => header === b[index]);
+}
+
+async function connectById(spreadsheetId: string, googleUserId: string) {
   const meta = await getSpreadsheetMeta(spreadsheetId);
-  const sheetTab = meta.sheetTabs[0] || "Sheet1";
-  const headers = await getHeaderRow(spreadsheetId, sheetTab);
+  const active = await loadWorkspaceForUser(googleUserId);
+  const current = active?.spreadsheet_id === meta.spreadsheetId ? active : null;
+  const sheetTab = current && meta.sheetTabs.includes(current.sheet_tab)
+    ? current.sheet_tab
+    : meta.sheetTabs[0] || "Sheet1";
+  const headers = await getHeaderRow(meta.spreadsheetId, sheetTab);
+  if (current && current.sheet_tab === sheetTab && sameHeaders(current.headers, headers)) {
+    const workspace = current.spreadsheet_title === meta.title
+      ? current
+      : await saveWorkspace({ ...current, spreadsheet_title: meta.title, updated_at: undefined });
+    return { workspace: workspacePublic(workspace), created: false };
+  }
+  const templateId = current?.template_id ?? (sameHeaders(headers, PERSONAL_EXPENSE_HEADERS) ? "personal-expense" : undefined);
   return persistConnection({
     googleUserId,
     spreadsheetId: meta.spreadsheetId,
     title: meta.title,
     sheetTab,
     headers,
-    created,
+    created: false,
+    templateId,
   });
 }
 
@@ -99,7 +115,13 @@ export async function POST(req: Request) {
     let body: ConnectBody = {};
     try {
       const text = await req.text();
-      if (text.trim()) body = JSON.parse(text) as ConnectBody;
+      if (text.trim()) {
+        const parsed: unknown = JSON.parse(text);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          return NextResponse.json({ ok: false, error: "Invalid JSON body." }, { status: 400 });
+        }
+        body = parsed as ConnectBody;
+      }
     } catch {
       return NextResponse.json(
         { ok: false, error: "Invalid JSON body." },
@@ -117,11 +139,7 @@ export async function POST(req: Request) {
 
     // Explicit pick from candidate list (still no paste URL).
     if (typeof body.spreadsheetId === "string" && body.spreadsheetId.trim()) {
-      const result = await connectById(
-        body.spreadsheetId.trim(),
-        googleUserId,
-        false
-      );
+      const result = await connectById(body.spreadsheetId.trim(), googleUserId);
       return NextResponse.json({
         ok: true,
         created: result.created,
@@ -131,6 +149,10 @@ export async function POST(req: Request) {
 
     // Force-create a new sheet for the chosen template + unique name.
     if (body.mode === "create") {
+      const directory = localSheetCreateDirectory(req);
+      if (directory && process.env.ZIPPP_LOCAL_SHEET_REOPEN_ONLY === "1") {
+        return NextResponse.json({ ok: false, code: "SHEET_CREATE_DISABLED" }, { status: 403 });
+      }
       const allowed: TemplateId[] = [
         "resto-inventory",
         "personal-expense",
@@ -152,11 +174,37 @@ export async function POST(req: Request) {
           { status: 400 }
         );
       }
-      const existing = await findZippSpreadsheets();
-      const taken = existing.some(
-        (h) => h.name.trim().toLowerCase() === title.toLowerCase()
-      );
+      if (directory) localSheetCreateTrace("submitted");
+      const claim = directory ? await claimLocalSheetCreate(directory, googleUserId, title) : null;
+      if (claim?.kind === "pending") {
+        localSheetCreateTrace("pending");
+        return NextResponse.json({ ok: false, code: "SHEET_CREATE_UNCONFIRMED" }, { status: 503 });
+      }
+      if (claim?.kind === "completed") {
+        const current = await loadWorkspaceForUser(googleUserId);
+        if (current?.spreadsheet_id === claim.spreadsheetId && current.template_id === templateId) {
+          localSheetCreateTrace("replayed");
+          return NextResponse.json({ ok: true, created: true, workspace: workspacePublic(current) });
+        }
+        localSheetCreateTrace("name-in-use");
+        return NextResponse.json({ ok: false, duplicateName: true }, { status: 409 });
+      }
+      let taken: boolean;
+      try {
+        const existing = await findZippSpreadsheets();
+        taken = existing.some((hit) => hit.name.trim().toLowerCase() === title.toLowerCase());
+      } catch (error) {
+        if (claim) {
+          localSheetCreateTrace("precheck-failed");
+          await claim.releaseBeforeCreate();
+        }
+        throw error;
+      }
       if (taken) {
+        if (claim) {
+          localSheetCreateTrace("name-in-use");
+          await claim.releaseBeforeCreate();
+        }
         return NextResponse.json(
           {
             ok: false,
@@ -166,24 +214,28 @@ export async function POST(req: Request) {
           { status: 409 }
         );
       }
-      const { meta, sheetTab, headers } = await createTemplateSpreadsheet(
-        templateId,
-        title
-      );
-      const result = await persistConnection({
-        googleUserId,
-        spreadsheetId: meta.spreadsheetId,
-        title: meta.title,
-        sheetTab,
-        headers,
-        created: true,
-        templateId,
-      });
-      return NextResponse.json({
-        ok: true,
-        created: true,
-        workspace: result.workspace,
-      });
+      try {
+        const { meta, sheetTab, headers } = await createTemplateSpreadsheet(templateId, title);
+        const result = await persistConnection({
+          googleUserId,
+          spreadsheetId: meta.spreadsheetId,
+          title: meta.title,
+          sheetTab,
+          headers,
+          created: true,
+          templateId,
+        });
+        if (claim) {
+          await claim.complete(meta.spreadsheetId);
+          localSheetCreateTrace("connected");
+        }
+        return NextResponse.json({ ok: true, created: true, workspace: result.workspace });
+      } catch (error) {
+        if (!claim) throw error;
+        // A create or a later setup step may already have succeeded. Keep the claim.
+        localSheetCreateTrace("provider-unconfirmed");
+        return NextResponse.json({ ok: false, code: "SHEET_CREATE_UNCONFIRMED" }, { status: 503 });
+      }
     }
 
     // List the `[zippp]` sheets so the user can choose one.
@@ -219,7 +271,7 @@ export async function POST(req: Request) {
     }
 
     if (pick) {
-      const result = await connectById(pick.id, googleUserId, false);
+      const result = await connectById(pick.id, googleUserId);
       return NextResponse.json({
         ok: true,
         created: false,
@@ -242,7 +294,7 @@ export async function POST(req: Request) {
         { status: err.status >= 400 && err.status < 600 ? err.status : 400 }
       );
     }
-    console.error("POST /api/sheets/connect", err);
+    console.error("POST /api/sheets/connect failed");
     return NextResponse.json(
       { ok: false, error: "Failed to connect spreadsheet." },
       { status: 500 }

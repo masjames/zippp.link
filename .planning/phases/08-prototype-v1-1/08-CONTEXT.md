@@ -1,0 +1,11 @@
+# Phase 08: Prototype v1.1 in Expo
+
+Owner authorized proceeding with the implementation plan. Phase 07 live Preview and Android release work is paused, not completed. The local writer-safety task in 07-04 remains a prerequisite for new connected money writes. Design implementation and release readiness are separate.
+
+## Baseline and scope
+
+- `apps/expo-compat/design/ZIPPP-Prototype-v1.1.html` is the local interaction baseline (`5ae054680f70aa649ad0a51dfc8bc50cc2437c85904df72a51362364f50eabbf`). Preserve v1, both Pen candidates and the published v1 site. Do not replace working contract behavior with fixed Pen sample data.
+- First slice: add Today, Activity and Money navigation in the shared Expo app without losing Capture, Expense, Income or Cash flow entry points. Show spendable wallets, separate savings, and the same estimate and included bills on Today/Money/Cash flow, from one snapshot. No new ledger command in this slice. Continue to use the connected cycle's 1–28 values and existing date-only local calendar convention. For the initial forecast, include valid unpaid bills due before the next cycle starts (including overdue, separately labeled); exclude paid bills and bills due on or after the next cycle start. If an unpaid bill has an unrecognized date or a sum cannot be represented exactly, show forecast unavailable, not zero or a misleading subtotal. Migrate no workbook for this slice; existing synthetic fixtures with legacy display-only dates remain readable.
+- Follow-up tasks cover periods, wallet-specific Activity, wallet rename, date correction, and Cash reconciliation. Review adjustment compatibility/correction, schema and write coordination before allowing connected adjustment. No time edit/new reminders, native checkout, provider change, public deploy or upload. Local work uses loopback and synthetic fixtures only.
+- The cleanup task starts with a keep/move/archive manifest. Do not delete dirty owner work. Expo's native Android host and currently required legal/auth/billing/build support remain. Use separate owner approval for exact archive/removal paths.
+- The three owner-provided Luna panes are sequential contributors, not parallel GSD executors. Captain owns plan/state, wording reconciliation, and integration. No Git writes or worktrees.

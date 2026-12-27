@@ -1,0 +1,2 @@
+execute({description:"Check all eighteen mapped screens",input:"const roots=Get((n,c)=>{if(c.depth===0&&/^\\d\\d \\/ /.test(n.name||''))return n.id;});for(const id of roots){Get(id,(n,c)=>{if(c.problems)Print(id,n.id,n.name,c.problems);});}Export(roots,'png','/Users/mm/Dev/adit/zippp/apps/expo-compat/design/parity/html-v08/canvas',{scale:2});"})
+exit()

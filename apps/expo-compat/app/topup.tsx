@@ -1,9 +1,11 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Text, View } from "react-native";
 import { copy, useAppLanguage } from "../src/copy";
 import { SignInCard } from "../src/components/AccountActions";
-import { PreviewShell } from "../src/components/PreviewShell";
+import { PageShell, pageStyles } from "../src/components/PageShell";
+import { Button, Choice, TextField } from "../src/ui";
+import { money } from "../src/demo/model";
 import { loadSession, type SessionState } from "../src/home-data";
 
 type PaddleSettings = { configured: boolean; clientToken: string; priceId: string; env: string; credits: number; usd: number };
@@ -100,31 +102,34 @@ export default function TopUpScreen() {
     });
   }
 
+  const t = (key: string) => copy(key, language);
+  const credits = Math.floor((Number.isFinite(amount) ? amount : 0) / (config?.idrPerCredit || 1));
   return (
-    <PreviewShell language={language}>
-      <Text accessibilityRole="header" style={styles.title}>{copy("app.topup.title", language)}</Text>
-      {session.kind === "loading" ? <Text style={styles.body}>{copy("app.home.loading", language)}</Text> : null}
+    <PageShell title={t("app.topup.title")} language={language}>
+      {session.kind === "loading" ? <Text style={pageStyles.body}>{t("app.home.loading")}</Text> : null}
       {session.kind === "signedOut" ? <SignInCard language={language} /> : null}
-      {session.kind === "error" ? <Text style={styles.error}>{copy("app.error.failed", language)}</Text> : null}
-      {session.kind === "signedIn" && !config ? <Text style={error ? styles.error : styles.body}>{error || copy("app.topup.title", language)}</Text> : null}
-      {session.kind === "signedIn" && config?.region === "id" ? <View style={styles.card}>
-        <Text style={styles.body}>{copy("app.topup.choose", language)}</Text>
-        {config.inviteMismatch ? <Text style={styles.muted}>{copy("app.invite.mismatch", language).replace("{email}", config.inviteMismatch)}</Text> : null}
-        <Text style={styles.muted}>{copy(config.qris ? "app.topup.qris.methods" : "app.topup.gopay.methods", language)}</Text>
-        <View style={styles.presets}>{presets.map((preset) => <Pressable key={preset} onPress={() => setAmountText(String(preset))} style={[styles.preset, amount === preset && styles.selected]}><Text style={styles.presetText}>Rp {preset.toLocaleString("id-ID")}</Text></Pressable>)}</View>
-        <Text style={styles.label}>{copy("app.topup.custom", language)}</Text>
-        <TextInput accessibilityLabel={copy("app.topup.custom", language)} keyboardType="number-pad" value={amountText} onChangeText={setAmountText} style={styles.input} />
-        <Text style={styles.muted}>{copy("app.credits.balance", language).replace("{count}", String(Math.floor((Number.isFinite(amount) ? amount : 0) / config.idrPerCredit)))}</Text>
-        {error ? <Text style={styles.error}>{error}</Text> : null}
-        {config.qris || config.gopay ? <Pressable accessibilityRole="button" disabled={!valid || busy} onPress={() => void createOrder(method)} style={[styles.button, (!valid || busy) && styles.disabled]}><Text style={styles.buttonText}>{copy(method === "qris" ? "app.topup.qris.pay" : "app.topup.create", language)}</Text></Pressable> : <Text style={styles.muted}>{copy("app.topup.unavailable", language)}</Text>}
+      {session.kind === "error" ? <Text accessibilityRole="alert" style={pageStyles.error}>{t("app.error.failed")}</Text> : null}
+      {session.kind === "signedIn" && !config ? <Text style={error ? pageStyles.error : pageStyles.body}>{error || t("app.home.loading")}</Text> : null}
+      {session.kind === "signedIn" && config?.region === "id" ? <View style={pageStyles.card}>
+        <Text style={pageStyles.strong}>{t("app.topup.choose")}</Text>
+        {config.inviteMismatch ? <Text style={pageStyles.body}>{t("app.invite.mismatch").replace("{email}", config.inviteMismatch)}</Text> : null}
+        <Text style={pageStyles.body}>{t(config.qris ? "app.topup.qris.methods" : "app.topup.gopay.methods")}</Text>
+        <View style={pageStyles.choices}>{presets.map((preset) =>
+          <Choice key={preset} label={money(preset, language)} testID={`preset-${preset}`} selected={amount === preset} onPress={() => setAmountText(String(preset))} />)}</View>
+        <TextField label={t("app.topup.custom")} value={amountText} onChangeText={setAmountText} keyboard="number" />
+        <Text style={pageStyles.body}>{t("app.credits.balance").replace("{count}", String(credits))}</Text>
+        {error ? <Text accessibilityRole="alert" style={pageStyles.error}>{error}</Text> : null}
+        {config.qris || config.gopay
+          ? <Button label={t(method === "qris" ? "app.topup.qris.pay" : "app.topup.create")} size="large" disabled={!valid || busy} onPress={() => createOrder(method)} />
+          : <Text style={pageStyles.body}>{t("app.topup.unavailable")}</Text>}
       </View> : null}
-      {session.kind === "signedIn" && config?.region === "intl" ? <View style={styles.card}>
-        <Text style={styles.body}>{copy("app.topup.packBody", language).replace("{credits}", String(config.paddle.credits)).replace("{usd}", String(config.paddle.usd))}</Text>
-        {error ? <Text style={styles.error}>{error}</Text> : null}
-        {config.paddle.configured ? <Pressable accessibilityRole="button" onPress={buyPaddle} style={styles.button}><Text style={styles.buttonText}>{copy("app.topup.buy", language).replace("{credits}", String(config.paddle.credits))}</Text></Pressable> : <Text style={styles.muted}>{copy("app.topup.unavailable", language)}</Text>}
+      {session.kind === "signedIn" && config?.region === "intl" ? <View style={pageStyles.card}>
+        <Text style={pageStyles.strong}>{t("app.topup.packBody").replace("{credits}", String(config.paddle.credits)).replace("{usd}", String(config.paddle.usd))}</Text>
+        {error ? <Text accessibilityRole="alert" style={pageStyles.error}>{error}</Text> : null}
+        {config.paddle.configured
+          ? <Button label={t("app.topup.buy").replace("{credits}", String(config.paddle.credits))} size="large" onPress={buyPaddle} />
+          : <Text style={pageStyles.body}>{t("app.topup.unavailable")}</Text>}
       </View> : null}
-    </PreviewShell>
+    </PageShell>
   );
 }
-
-const styles = StyleSheet.create({ title: { color: "#180c0b", fontSize: 30, fontWeight: "800" }, card: { gap: 14, borderRadius: 16, backgroundColor: "#fff", padding: 20 }, body: { color: "#64514c", fontSize: 17 }, muted: { color: "#64514c", fontSize: 14 }, methods: { flexDirection: "row", flexWrap: "wrap", gap: 8 }, presets: { flexDirection: "row", flexWrap: "wrap", gap: 8 }, preset: { borderRadius: 12, backgroundColor: "#f3f0ef", padding: 12 }, selected: { backgroundColor: "#f04c24" }, presetText: { color: "#180c0b", fontWeight: "700" }, label: { color: "#64514c", fontWeight: "700" }, input: { borderWidth: 1, borderColor: "#cfc5c2", borderRadius: 12, padding: 12, color: "#180c0b" }, button: { borderRadius: 999, backgroundColor: "#f04c24", padding: 15, alignItems: "center" }, buttonText: { color: "#170b08", fontWeight: "700" }, secondary: { backgroundColor: "#f3f0ef" }, secondaryText: { color: "#180c0b", fontWeight: "700" }, disabled: { opacity: 0.5 }, error: { color: "#a52117", fontWeight: "600" } });

@@ -1,0 +1,249 @@
+# Upgrade the PRD Visual Communication System ## 1. Objective Act as a senior information architect, visual 
+communication designer, UX designer, technical illustrator, and software engineer. Inspect the existing 
+ZIPPP PRD, its canonical source documents, its HTML representation, and its generation pipeline. The current 
+PRD has already been reorganized to improve cognitive accessibility for me as a person with ADHD and 
+dyslexia. However, its diagrams remain visually primitive. Several diagrams are rendered as plain-text ASCII 
+blocks, while complex journeys and processes are represented by dense tables. I want to substantially 
+improve the visual communication of the PRD. Create colorful, professional, visually engaging, semantically 
+accurate diagrams that make the product significantly easier to understand, mentally visualize, question, 
+and iterate upon. **I want to see how the product works, not merely read descriptions of how it works.** 
+This is a documentation and information design task. Do not redesign the ZIPPP application or silently 
+change its requirements. ## 2. Primary diagramming framework Investigate and preferably use Eraser Diagrams: 
+https://github.com/eraserlabs/eraser-diagrams Read its README, Getting Started guide, package documentation, 
+examples, schemas, and customization instructions before implementing anything. The framework is 
+particularly attractive because it provides: - Structured JSON diagram definitions. - Reusable visual 
+components. - Named iconography and technology icons. - Groups and containment. - Shapes and relationship 
+connectors. - Swimlane components. - Entity relationship diagrams. - Connection routing. - Custom visual 
+profiles. - Local rendering. - PNG and HTML output. - Editable diagram source files. Use the actual 
+documented capabilities of the installed version. Do not confuse this open-source framework with Eraser's 
+older diagram DSL or assume undocumented APIs exist. Prefer the Node API or CLI: - `@eraserlabs/diagrams` - 
+`@eraserlabs/diagrams-cli` Check Node.js and Chromium compatibility before installation. If a particular 
+visualization, such as a customer journey map or storyboard, is poorly suited to Eraser's native components, 
+use a custom Eraser component or carefully designed HTML/SVG instead. Choose the visual representation that 
+best communicates the information. Do not force every diagram into a generic flowchart. Avoid introducing 
+unnecessary dependencies into the actual ZIPPP application. Keep diagram generation isolated within 
+documentation tooling. ## 3. Audit the entire PRD Read the entire PRD and inventory its visual communication 
+opportunities. The current HTML contains, among other things: - Section 3: People and complete journey map. 
+- Section 4: End-to-end user flow. - Section 5: Receipt approval swimlane. - Section 6: Product requirements 
+F1–F9. - Section 8: Screens and routes. - Section 9: System design, data, and API contracts. - Section 13: 
+Evidence, release gates, and risks. The current plain-text diagrams include the end-to-end user flow, system 
+boundary, and personal workbook data model. Do not limit the upgrade to these existing ASCII diagrams. 
+Identify dense tables and textual explanations that would benefit from an accompanying diagram. Preserve the 
+original authoritative requirements and detailed information. Do not create visualizations merely to 
+decorate the document. Each diagram must solve a genuine comprehension problem. ## 4. Visual design 
+philosophy Apply a visual-first information architecture approach. The diagrams should be understandable 
+through their visual structure even before I read every individual label. Draw upon the principles of Abby 
+Covert, Richard Mayer, Edward Tufte, and cognitive accessibility guidance. Use: - Proximity to communicate 
+relationships. - Containment to communicate boundaries. - Alignment to communicate structure. - Color to 
+communicate semantic categories. - Iconography to communicate familiar concepts. - Directional arrows to 
+communicate movement and sequence. - Size and weight to communicate hierarchy. - Whitespace to separate 
+unrelated concepts. - Repetition to establish recognizable patterns. - Selective contrast to draw attention 
+to important exceptions. Do not use color as the sole mechanism for communicating meaning. The diagrams 
+should be colorful enough to be engaging, but sufficiently restrained to avoid cognitive overload. Think of 
+the quality of a professionally designed technical architecture illustration, an excellent UX journey map, 
+or an editorial infographic. Do not produce diagrams that look like automatically generated default Mermaid 
+flowcharts. ## 5. Establish a reusable diagram design system Before generating the individual diagrams, 
+establish a unified visual system. Inspect the existing ZIPPP Brand v3 design tokens and PRD stylesheet. 
+Derive the diagram palette from those existing assets. The current PRD already uses warm paper, sage, 
+terracotta, blue, success green, amber, and error red. Extend that language rather than creating a 
+conflicting visual identity. Use a semantic color system approximately like the following, adjusting the 
+exact colors for accessibility and brand consistency: - Blue: User interaction, client application, 
+navigation, and information. - Terracotta: Core application logic, actions, and decisions. - Green: 
+Confirmed outcomes and user-owned financial data. - Amber: Pending states, uncertainty, review, and caution. 
+- Purple: Operational infrastructure and supporting server systems. - Red: Errors, rejected actions, and 
+prohibited paths. - Neutral gray: Contextual information, inactive states, and external boundaries. Use 
+different semantic roles for states and architectural ownership where necessary, and make the meaning 
+explicit through labels and legends. Use colors consistently across diagrams. Establish reusable components 
+for: - User actors. - Application screens. - User actions. - Decisions and gateways. - Processes. - APIs. - 
+External services. - Databases and storage. - Confirmed outcomes. - Pending states. - Error and recovery 
+states. - System boundaries. - Trust and data ownership boundaries. - Directional relationships. - 
+Annotations and legends. Use proper, recognizable icons for Google Sheets, Google Drive, Google 
+authentication, Next.js, Expo, Android, Web, Redis, and other documented technologies where suitable icons 
+are available. Use consistent outline icons for generic user actions such as capture, review, approve, 
+search, transfer, bill payment, and logout. Icons should support comprehension, not replace important 
+labels. Avoid excessive shadows, gradients, decorative badges, arbitrary colors, and unnecessary visual 
+noise. Define shared styling through a reusable Eraser profile, component library, overrides, configuration, 
+or equivalent mechanism supported by the selected implementation. Do not reinvent the visual style for every 
+diagram. ## 6. Required visualizations Create the following diagram families where supported by the existing 
+PRD. Choose the appropriate visual grammar for each. ### A. Product ecosystem overview Create a high-level 
+visual overview near the beginning of the PRD. Communicate: - Who uses ZIPPP. - The problems ZIPPP 
+addresses. - How users interact with the product. - The major product capabilities. - How those capabilities 
+connect. - Where personal financial data belongs. The reader should understand the overall product concept 
+before encountering detailed requirements. Keep this diagram conceptual rather than implementation-heavy. 
+### B. Complete user journey map Redesign Section 3's existing 11-stage user journey into a proper visual 
+customer journey map. Preserve the existing stages: 1. Discover. 2. Sign in. 3. Set up. 4. Record. 5. 
+Review. 6. Monitor. 7. Plan. 8. Correct. 9. Share. 10. Top up. 11. Leave. For each stage, visually 
+communicate the applicable: - User objective. - User action. - Touchpoint. - Emotion or pain point. - 
+ZIPPP's response. - Success evidence. - Relevant requirement references. Create an overview map showing the 
+complete journey, followed by more detailed journey maps for meaningful groups of stages. Do not force all 
+eleven detailed stages onto one extremely wide canvas. Use numbered stages, meaningful icons, horizontal 
+progression, and aligned visual rows. Where an emotional curve is appropriate, clearly label it as a 
+hypothesis rather than observed user research. Do not invent quantitative emotion scores. Highlight the 
+existing moments of truth, including consent comprehension, matching balances, duplicate prevention, and 
+safe disconnection. Preserve the distinction between intended journeys and release-approved capabilities. 
+### C. End-to-end user flow Replace the existing plain-text diagram in Section 4 with a professionally 
+composed flowchart. Begin with the public marketing surface, continue through authentication, workbook 
+setup, account creation, workspace loading, and Home. From Home, communicate the available product journeys. 
+Include the documented decision branches, failure states, and recovery paths. The primary flow should be 
+immediately recognizable. Secondary branches should be visually subordinate. Do not present the entire 
+application as one enormous spaghetti diagram. Create: - An overview flowchart. - Detailed subflows for 
+major capabilities. - Cross-references between overview nodes and corresponding detailed diagrams. Preserve 
+every substantive branch contained in the source. ### D. Receipt capture and approval Use the existing 
+illustrative Rani scenario as a visual storyboard and state progression. Show the difference between 
+capturing a receipt and approving an expense. The source scenario is: - Opening Cash balance: Rp100,000. - 
+Lunch receipt: Rp20,000. - Receipt captured and pending: Cash remains Rp100,000. - Receipt reviewed and 
+approved: Cash becomes Rp80,000. - Exactly one expense is recorded. Make the confirmation boundary visually 
+prominent. Also communicate the documented save-for-later, discard, camera-denial, validation, and retry 
+paths. Do not introduce automatic financial acceptance or unsupported extraction behavior. ### E. Receipt 
+approval swimlane Replace or supplement the dense swimlane table in Section 5 with a genuine graphical 
+swimlane or sequence diagram. Preserve the actors: - User. - Expo app. - ZIPPP server. - Google. - 
+Operational storage. Clearly show who performs each action, where responsibility changes, when data is 
+persisted, and when financial state changes. Use multiple focused swimlanes if necessary: - Authentication 
+and workbook setup. - Capture and review. - Approval and confirmation. - Retry and recovery. - 
+Disconnection. Make asynchronous behavior, identity boundaries, user approval, and idempotency visually 
+understandable. Distinguish confirmed requirements from outstanding release evidence. ### F. 
+Feature-specific flow diagrams Inspect requirements F1–F9 and create focused diagrams where a feature 
+contains meaningful behavior, state changes, dependencies, or decision branches. Prioritize: - Google 
+sign-in and workbook setup. - Manual income and expense entry. - Receipt capture and approval. - CSV/XLSX 
+statement preview and import. - Duplicate detection. - Transaction correction and undo. - Account transfers. 
+- Savings contributions. - Bill scheduling and payment. - Space invitation and authorization. - Disconnect 
+and logout. - Admin invitation and credit operations, where useful. Do not generate a diagram for a simple 
+requirement that is already communicated clearly in one sentence. ### G. Screen and navigation architecture 
+Create a visual sitemap or screen relationship map for the actual documented ZIPPP screens and routes. 
+Distinguish: - Public marketing routes. - Connected application routes. - Core application navigation. - 
+Modal or task-specific experiences where documented. - Settings and secondary capabilities. - Space routes. 
+- Billing routes. - Administrative routes. Use representative screen icons or small schematic wireframes 
+where these improve recognition. Do not invent screens or change navigation architecture. ### H. System 
+architecture Replace the plain-text system boundary diagram in Section 9 with a professional system 
+architecture visualization. Produce multiple levels of detail rather than a single overloaded diagram. Level 
+1: System context. Show the user, ZIPPP application, Google services, external dependencies, and major 
+boundaries. Level 2: Application and service architecture. Show the documented Expo Web and Android clients, 
+Next.js API, Google services, operational storage, Space storage, and billing storage. Use recognizable 
+technology iconography and clearly labeled relationships. Level 3: Critical request and data flows. Show how 
+a connected financial command moves from the authenticated client through validation, authorization, 
+workbook binding, idempotency coordination, the Google adapter, canonical storage, and the confirmed 
+response. Label relationships with meaningful actions, such as authenticate, validate, write, read back, 
+invalidate cache, or return confirmed snapshot. Use actual technology names only where established by the 
+source. Preserve the distinction between: - User-owned Google Sheets ledger. - User-owned Google Drive 
+receipt files. - Disposable operational cache. - Durable operational claims and retry coordination. - 
+Separate Space records. - Separate billing ledger. - Local synthetic fixtures. - HTML prototype behavior. 
+Make these ownership and trust boundaries immediately visible. Never draw an architecture that implies ZIPPP 
+maintains a second authoritative personal financial ledger. Do not imply that local or connected-development 
+evidence proves production readiness. ### I. Personal workbook data model Replace the existing plain-text 
+data model with a proper ERD. Use correct relationship notation and cardinality. Preserve the documented 
+relationships among Account, Transaction, Receipt, Bill, Drive photo, and statement rows. Represent the 
+separate Space data model independently. Make personal data ownership and separation from Space server 
+records explicit. Show important fields and relationship keys where useful, without overcrowding the 
+overview. If necessary, provide both a conceptual entity relationship diagram and a more detailed schema 
+reference. ### J. State machines and integrity rules Where appropriate, produce state transition diagrams 
+for documented behavior such as: - Receipt lifecycle. - Connected workspace loading. - Pending versus 
+confirmed financial writes. - Statement preview and import. - Session and workbook lifecycle. - Bill 
+scheduling and payment. - Retry and idempotency. Use a consistent state notation. Show valid transitions, 
+rejected transitions, and terminal states. Never invent states that do not exist in the source. If the 
+source is ambiguous, flag the ambiguity rather than resolving it through the diagram. ### K. Financial 
+outcome diagrams Use visual examples to explain changes in account balances, total funds, and spending. The 
+existing PRD includes illustrative financial outcomes for expenses, income, transfers, savings, and 
+corrections. Show before-and-after values and clearly communicate which values change and which remain 
+unchanged. Use concise labels and meaningful directional arrows. Do not use misleading charts or decorative 
+financial graphs. ### L. Release readiness and evidence Visualize the existing release gates and evidence 
+hierarchy. Show the distinctions between: - Local fixture evidence. - Connected-development evidence. - 
+Local Web candidate. - Invite-only Web beta. - Signed physical-device Android evidence. - Public Web release 
+authorization. Preserve the actual release ordering, separate Android gate, and owner approval requirements. 
+Clearly identify outstanding gates without presenting unverified capabilities as shipped. ## 7. Cognitive 
+accessibility requirements The visualizations are specifically intended to help me comprehend complex 
+information as a person with ADHD and dyslexia. Every diagram should have: - A clear title that communicates 
+its purpose. - One obvious primary reading direction. - A recognizable visual hierarchy. - A manageable 
+amount of information. - Concise, naturally worded labels. - Adequate space between elements. - Readable 
+typography. - Meaningful grouping. - Consistent iconography. - Clear start and end points where applicable. 
+- Explicitly labeled important decisions and branches. Design for two reading distances: At first glance, I 
+should understand the overall idea without reading every label. On closer examination, I should be able to 
+understand the precise behavior and relationships. Avoid tiny text, long labels inside small boxes, crossing 
+lines, ambiguous arrows, unnecessary abbreviations, visually crowded layouts, and excessive legends. Use 
+horizontal text wherever practical. Avoid vertically rotated labels when a readable alternative exists. 
+Prefer decomposing complex information into multiple connected diagrams over shrinking everything to fit a 
+single canvas. Design the diagrams to help me build a mental model, not merely verify that requirements 
+exist. ## 8. Visual storytelling and comprehension Every major diagram should communicate a meaningful 
+narrative. Before creating a diagram, determine: - What question does this diagram answer? - What is the 
+most important idea? - What should the reader notice first? - Which relationships are essential? - Which 
+details can remain in the specification? - What misunderstanding should this diagram prevent? Use visual 
+emphasis to communicate critical product insights. For example, the receipt approval diagram should 
+immediately communicate that capturing a receipt does not change the balance. The architecture diagram 
+should immediately communicate that the personal Google Sheet is the authoritative financial ledger. The 
+release gate diagram should immediately communicate that local success is not production authorization. 
+These insights should emerge naturally from the composition, rather than requiring the reader to decipher a 
+paragraph of explanatory text. ## 9. Integration into the existing HTML PRD Keep the current PRD's 
+recognizable editorial and technical-document character. Do not turn the PRD into a dashboard, presentation, 
+marketing page, or diagram gallery. Embed each diagram near the relevant explanation. Every diagram should 
+include: - A stable figure identifier. - A descriptive title. - A short caption explaining its central 
+insight. - Accessible alternative text. - A link or reference to its authoritative requirements. - A more 
+detailed text equivalent for complex diagrams. Preserve existing tables when they contain information that 
+cannot be fully represented visually. Where an overview diagram and a detailed reference table communicate 
+the same information, present the diagram first and the reference details afterward. Provide an accessible 
+expand or full-size viewing mechanism for larger diagrams. Support: - High-resolution rendering. - 
+Responsive sizing. - Mobile viewing. - Keyboard accessibility. - Zoom or full-size exploration. - 
+Print-friendly output. - Offline usage. - Existing document navigation. Do not force the reader to 
+horizontally scroll during ordinary reading. For inherently large diagrams, provide a readable overview and 
+an optional expandable detailed version. Keep diagram text readable when rendered inside the actual PRD 
+content width. Prefer self-contained HTML output or appropriately embedded high-resolution assets. If using 
+PNG, generate sufficient resolution for zooming and high-density displays. Do not assume Eraser's CLI 
+exports SVG unless verified. Use its supported formats or an explicitly implemented alternative. Ensure the 
+final standalone PRD.html works without a live diagramming service, external JavaScript CDN, account login, 
+or recurring API cost. Any network-dependent icon or font resolution should happen during the controlled 
+documentation build, with appropriate local assets or caches where permitted. Do not transmit proprietary 
+PRD content to external diagram-generation services. ## 10. Maintainability and reproducibility Treat 
+diagrams as maintainable documentation artifacts, not disposable illustrations. Maintain editable structured 
+diagram definitions under version control. Adapt the following suggested structure to the existing 
+repository conventions: - `docs/diagrams/sources/` - `docs/diagrams/rendered/` - `docs/diagrams/components/` 
+- `docs/diagrams/theme/` - `docs/diagrams/manifest.json` - `scripts/render-diagrams.mjs` Do not introduce 
+unnecessary directory complexity if equivalent structures already exist. Create a diagram manifest 
+containing: - Stable diagram ID. - Title. - Diagram type. - Related PRD section. - Related requirement IDs. 
+- Source file. - Rendered output. - Accessible text description. Integrate diagram rendering into the 
+existing PRD generation pipeline. Provide a single documented command to validate, regenerate, and embed the 
+diagrams into the HTML PRD. Pin relevant dependencies and preserve their applicable licenses. Make the 
+diagram system reusable so future coding agents can add and update diagrams without independently 
+reinventing their styling. Document the visual grammar and component conventions in a concise diagram design 
+guide. ## 11. Semantic integrity The existing PRD remains the authority. Do not silently change: - Product 
+scope. - Requirements. - User journeys. - Technology choices. - Data ownership. - Business logic. - 
+Financial behavior. - API contracts. - Security boundaries. - Release status. - Owner decisions. Preserve 
+requirement identifiers, including F1–F9, US identifiers, and release gate references. Diagrams must 
+distinguish among: - Established requirements. - Intended behavior. - Observed implementation evidence. - 
+Proposed ideas. - Unresolved decisions. - Illustrative scenarios. Do not turn a proposed behavior into a 
+confirmed implementation through visual presentation. If the source contains a contradiction or ambiguity, 
+document it separately for my review. ## 12. Mandatory visual quality assurance Do not stop after 
+successfully generating the diagram JSON. Do not assume that a successful render means the diagram is good. 
+Use a browser and screenshots to visually inspect the actual rendered diagrams and their placement inside 
+the PRD. Use Playwright or the existing browser-testing tooling. For each diagram: 1. Generate the initial 
+diagram. 2. Validate the source against the framework schema. 3. Render the output. 4. Open the rendered 
+diagram. 5. Capture a screenshot. 6. Inspect its actual visual composition. 7. Identify layout and 
+comprehension problems. 8. Revise and render again. 9. Repeat until the quality bar is reached. Check for: - 
+Overlapping nodes. - Overlapping labels. - Clipped text. - Unreadably small text. - Missing icons. - 
+Incorrect arrows. - Excessive line crossings. - Unclear reading direction. - Misleading group containment. - 
+Insufficient color contrast. - Unnecessary visual complexity. - Incorrect or omitted requirement 
+relationships. - Layout problems at desktop and mobile widths. Test the complete HTML PRD at representative 
+viewport widths, including approximately 1440px, 768px, and 390px. Verify offline rendering and print 
+behavior. Use the documented diagram validation and rendering diagnostics. Fix warnings rather than silently 
+accepting placeholders or degraded output. Create a screenshot contact sheet or review gallery containing 
+the generated diagrams so their quality and consistency can be evaluated together. Do not claim that ADHD or 
+dyslexia accessibility has been scientifically validated simply because these design principles were 
+applied. Actual comprehension improvements should ultimately be evaluated with readers. ## 13. Visual 
+quality bar Before considering a diagram complete, ask: Does it look professionally composed? Can I 
+understand its central message in five seconds? Can I follow the main relationship without reading all the 
+labels? Does it help me understand something that was difficult to understand in the prose? Would I enjoy 
+exploring this diagram? Does it reveal relationships that help me reason about the product? Is it 
+semantically faithful to the existing PRD? Is it consistent with the other diagrams? Would a professional 
+product designer or software architect consider it suitable for inclusion in a serious product 
+specification? If not, revise it. Do not settle for the default visual output of a diagramming library. ## 
+14. Deliverables Complete the implementation and provide: 1. Updated standalone PRD.html with the redesigned 
+visualizations. 2. Updated canonical documentation references where necessary. 3. Editable structured 
+diagram source files. 4. Rendered diagram assets. 5. Reusable diagram theme and component system. 6. 
+Reproducible diagram generation command. 7. Concise diagram design guide. 8. Visual review gallery or 
+screenshot contact sheet. 9. Validation results and a brief change report. 10. A record of any source 
+ambiguities or limitations discovered. Preserve the existing PRD and ensure all changes are recoverable 
+through version control. ## 15. Execution instruction Do not merely suggest tools or write a design 
+proposal. Inspect the repository, study the selected diagramming framework, establish the visual system, 
+create the diagrams, integrate them into the PRD, render the actual document, visually inspect the output, 
+and iterate until the result satisfies the quality bar. Make practical decisions independently when they 
+concern presentation and tooling. Do not independently make product decisions. The ultimate objective is not 
+to make the PRD look fancy.
+**The objective is to make the product visible, comprehensible, memorable, and genuinely interesting to 
+think about.**

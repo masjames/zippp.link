@@ -1,0 +1,10 @@
+{
+  "inputs": "28a5b237ef9e742ca8366c68e735ed2f939ea8aca1faf2b08514cbf565036828",
+  "assets": {
+    "rendered/icons.json": "78e911c0539cd6d1b52b701f0fe99c0473cd28e8ad2690a79597c714d44ea2cf",
+    "rendered/system-context.png": "b50741631e0da17776c5c308225e1b33ebc3a3ab9639a32c1bef362bcac2d720",
+    "rendered/services.png": "b9a1d65426176160d907ccc860fb35f76e443d7b71796eed9bfc2b0ee396d5d5",
+    "rendered/command.png": "1370eb9bfe9cfcc2c52e2e74f75f1ef86431e9ea47f8143fff86f7f289b8b2c1",
+    "rendered/workbook.png": "ab507a8d4fc5c7d80facd9c93eefc82cd4c57ec648a4b01bac0ccf562321633c"
+  }
+}

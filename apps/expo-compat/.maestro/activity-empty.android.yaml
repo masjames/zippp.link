@@ -1,0 +1,33 @@
+appId: com.anonymous.zipppexpocompat
+name: Navigate local Activity and recover from an empty search
+tags:
+  - local-finance
+  - android
+---
+- extendedWaitUntil:
+    visible: '^(Local test data only|Hanya data uji lokal).*'
+    timeout: 150000
+- extendedWaitUntil:
+    visible: '^(Capture / record|Ambil / catat)$'
+    timeout: 120000
+- runFlow:
+    when:
+      notVisible: '^(View all|Lihat semua)$'
+    commands:
+      - tapOn: '^(Home|Beranda)$'
+- scrollUntilVisible:
+    element: '^(View all|Lihat semua)$'
+    direction: DOWN
+- tapOn: '^(View all|Lihat semua)$'
+- tapOn:
+    text: '^(Search activity|Cari aktivitas)$'
+    below: '^(Search activity|Cari aktivitas)$'
+- inputText: 'qzxqz'
+- assertVisible: '^(No matching transactions|Tidak ada transaksi yang cocok)\.$'
+- hideKeyboard
+- tapOn: '^(Clear search and filters|Hapus pencarian dan filter)$'
+- assertNotVisible: '^(No matching transactions|Tidak ada transaksi yang cocok)\.$'
+- tapOn: '^(Capture / record|Ambil / catat)$'
+- assertVisible: '^(Capture receipt|Ambil struk)$'
+- tapOn: '^(Cash flow|Arus kas)$'
+- assertVisible: '^(Money in|Uang masuk)$'

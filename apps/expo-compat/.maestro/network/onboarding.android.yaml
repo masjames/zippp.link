@@ -1,0 +1,72 @@
+appId: com.anonymous.zipppexpocompat
+name: Set up a fresh local workspace and return to it
+tags:
+  - local-finance
+  - android
+  - fixture-network
+---
+- extendedWaitUntil:
+    visible: '^Set up demo$'
+    timeout: 180000
+- assertNotVisible: '^Capture / record$'
+- takeScreenshot: welcome
+- tapOn: '^Set up demo$'
+- assertVisible: '^Initial setup$'
+- assertNotVisible: '^Capture / record$'
+- tapOn: '^Add account and continue$'
+- assertVisible: '^Enter an account name and a whole opening balance of zero or more\.$'
+- tapOn: '^Welcome$'
+- tapOn: '^Set up demo$'
+- tapOn:
+    text: '^Account name$'
+    below: '^Account name$'
+- inputText: 'QA'
+- hideKeyboard
+- tapOn:
+    text: '^Opening balance$'
+    below: '^Opening balance$'
+- inputText: '1234'
+- hideKeyboard
+- tapOn: '^Cash$'
+- takeScreenshot: initial-setup
+- tapOn: '^Add account and continue$'
+- extendedWaitUntil:
+    visible: '^Capture / record$'
+    timeout: 25000
+- tapOn: '^Settings$'
+- tapOn: '^Accounts & balances$'
+- assertVisible: '^QA$'
+- assertVisible: '^Rp1\.234$'
+- tapOn: '^Switch test user$'
+- extendedWaitUntil:
+    visible: '^Test user B$'
+    timeout: 25000
+- extendedWaitUntil:
+    visible: '^Try the sample workspace$'
+    timeout: 25000
+- tapOn: '^Try the sample workspace$'
+- extendedWaitUntil:
+    visible: '^Capture / record$'
+    timeout: 25000
+- tapOn: '^Settings$'
+- tapOn: '^Accounts & balances$'
+- assertNotVisible: '^QA$'
+- tapOn: '^Switch test user$'
+- extendedWaitUntil:
+    visible: '^Test user A$'
+    timeout: 25000
+- extendedWaitUntil:
+    visible: '^Capture / record$'
+    timeout: 25000
+- assertNotVisible: '^Set up demo$'
+- takeScreenshot: home-after-setup
+- tapOn: '^Settings$'
+- scrollUntilVisible:
+    element: '^Preview Welcome$'
+    direction: DOWN
+- tapOn: '^Preview Welcome$'
+- assertVisible: '^Set up demo$'
+- tapOn: '^Set up demo$'
+- assertVisible: '^Initial setup$'
+- tapOn: '^Continue to home$'
+- assertVisible: '^Capture / record$'

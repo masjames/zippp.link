@@ -1,0 +1,59 @@
+appId: com.anonymous.zipppexpocompat
+name: Review and confirm a local CSV statement
+tags:
+  - local-finance
+  - android
+---
+- extendedWaitUntil:
+    visible: '^(Local test data only|Hanya data uji lokal).*'
+    timeout: 150000
+- extendedWaitUntil:
+    visible: '^(Capture / record|Ambil / catat)$'
+    timeout: 120000
+- runFlow:
+    when:
+      notVisible: '^(View all|Lihat semua)$'
+    commands:
+      - tapOn: '^(Home|Beranda)$'
+- scrollUntilVisible:
+    element: '^(View all|Lihat semua)$'
+    direction: DOWN
+- tapOn: '^(View all|Lihat semua)$'
+- tapOn: '^(Import statement|Impor mutasi rekening)$'
+- scrollUntilVisible:
+    element: '^(Choose statement file|Pilih berkas mutasi)$'
+    direction: DOWN
+    centerElement: true
+- tapOn: '^(Choose statement file|Pilih berkas mutasi)$'
+- runFlow:
+    when:
+      notVisible: '^${STATEMENT_FILE}$'
+    commands:
+      - tapOn: 'Show roots'
+      - tapOn: '^Downloads$'
+- scrollUntilVisible:
+    element: '^${STATEMENT_FILE}$'
+    direction: DOWN
+- tapOn: '^${STATEMENT_FILE}$'
+- extendedWaitUntil:
+    visible: '^(Review statement rows|Tinjau baris mutasi)$'
+    timeout: 15000
+- scrollUntilVisible:
+    element: '^${STATEMENT_TITLE},.*'
+    direction: DOWN
+    centerElement: true
+- tapOn: '^${STATEMENT_TITLE},.*'
+- scrollUntilVisible:
+    element: '^(Import selected|Impor pilihan) \(1\)$'
+    direction: DOWN
+    centerElement: true
+- assertVisible: '^(Matching transaction found|Ditemukan transaksi yang sama).*'
+- takeScreenshot: statement-review
+- tapOn: '^(Import selected|Impor pilihan) \(1\)$'
+- extendedWaitUntil:
+    visible: '^(Selected transactions imported|Transaksi pilihan berhasil diimpor).*$'
+    timeout: 20000
+- takeScreenshot: statement-confirmed
+- scrollUntilVisible:
+    element: '^${STATEMENT_TITLE},.*'
+    direction: DOWN

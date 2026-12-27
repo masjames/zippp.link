@@ -1,0 +1,12 @@
+# M5: camera permission permanently denied (set with adb before the flow) shows the blocked message and Open settings.
+appId: com.anonymous.zipppexpocompat
+name: M5 camera - blocked permission
+---
+- tapOn: '^Capture / record$'
+- tapOn:
+    text: '^Capture$'
+    index: 0
+- extendedWaitUntil:
+    visible: '^Camera access is off for ZIPPP.*'
+    timeout: 20000
+- assertVisible: '^Open settings$'

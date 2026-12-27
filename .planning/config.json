@@ -1,0 +1,77 @@
+{
+  "runtime": "pi",
+  "mode": "yolo",
+  "granularity": "coarse",
+  "model_profile": "quality",
+  "model_policy": {
+    "provider": "openai",
+    "runtime_tiers": {
+      "codex": {
+        "opus": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "ultra"
+        },
+        "sonnet": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "ultra"
+        },
+        "haiku": {
+          "model": "gpt-6-astra",
+          "reasoning_effort": "ultra"
+        }
+      },
+      "pi": {
+        "opus": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "high"
+        },
+        "sonnet": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "high"
+        },
+        "haiku": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "high"
+        }
+      }
+    }
+  },
+  "planning": {
+    "commit_docs": false
+  },
+  "parallelization": {
+    "enabled": false
+  },
+  "workflow": {
+    "use_worktrees": false,
+    "auto_advance": false
+  },
+  "git": {
+    "branching_strategy": "none",
+    "create_tag": false
+  },
+  "resolve_model_ids": "explicit",
+  "model_overrides": {
+    "gsd-executor": "gpt-6.2-sol",
+    "gsd-planner": "gpt-6.2-sol",
+    "gsd-plan-checker": "gpt-6.2-sol",
+    "gsd-verifier": "gpt-6.2-sol",
+    "gsd-phase-researcher": "gpt-6.2-sol",
+    "gsd-project-researcher": "gpt-6.2-sol",
+    "gsd-roadmapper": "gpt-6.2-sol",
+    "gsd-codebase-mapper": "gpt-6.2-sol"
+  },
+  "effort": {
+    "default": "high",
+    "agent_overrides": {
+      "gsd-executor": "high",
+      "gsd-planner": "high",
+      "gsd-plan-checker": "high",
+      "gsd-verifier": "high",
+      "gsd-phase-researcher": "high",
+      "gsd-project-researcher": "high",
+      "gsd-roadmapper": "high",
+      "gsd-codebase-mapper": "high"
+    }
+  }
+}

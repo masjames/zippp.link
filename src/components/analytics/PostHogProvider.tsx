@@ -30,6 +30,10 @@ export default function AppPostHogProvider({
                 autocapture: false,
                 capture_pageview: true,
                 disable_session_recording: true,
+                // Owner decision 2026-11-24: no cookie or localStorage, so no consent banner is
+                // needed. Page views still count; unique visitors are per page load.
+                persistence: "memory",
+                respect_dnt: true,
             }}
         >
             {children}

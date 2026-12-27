@@ -1,6 +1,6 @@
+import { disconnectSessionSheet } from "@/lib/google/disconnect";
 import { NextResponse } from "next/server";
 import {
-  deleteWorkspace,
   loadWorkspace,
   workspacePublic,
 } from "@/lib/google/workspace-store";
@@ -24,6 +24,6 @@ export async function GET() {
 
 /** Clear sheet connection only (keep Google login). */
 export async function DELETE() {
-  await deleteWorkspace();
+  await disconnectSessionSheet();
   return NextResponse.json({ ok: true, workspace: null });
 }

@@ -26,6 +26,8 @@ export async function GET(req: Request, ctx: Ctx) {
       id: space.space_id,
       display_name: space.display_name,
       owner_user_id: space.owner_user_id,
+      // The caller's own id, so cookie and bearer clients can mark "you" without another lookup.
+      viewer_user_id: me.user_id,
       role: me.role,
       members: space.members.map((m) => ({
         user_id: m.user_id,

@@ -1,0 +1,25 @@
+{
+  "entities": [
+    {"tag":"Shape","id":"expo","x":300,"y":18,"width":506,"height":76,"color":"client","texts":[{"text":"**Expo Web / Android**","fontSize":22},{"text":"Read a snapshot, or confirm a change. Reuse the save ID on retry.","fontSize":16}]},
+    {"tag":"Shape","id":"api","x":300,"y":127,"width":506,"height":90,"color":"action","texts":[{"text":"**Next.js · authenticate and resolve workbook**","fontSize":20},{"text":"The server selects the authorized workbook, not the client.","fontSize":16}]},
+    {"tag":"Shape","id":"read","x":26,"y":273,"width":449,"height":109,"color":"client","texts":[{"text":"**READ  ·  GET /api/ledger**","fontSize":21},{"text":"Open or Refresh. No writer lock required.","fontSize":16},{"text":"v = driveVersion(workbook)","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"write","x":554,"y":273,"width":526,"height":153,"color":"action","texts":[{"text":"**CHANGE  ·  POST /api/ledger**","fontSize":21},{"text":"**Create**: transaction.create adds an expense or income.","fontSize":16},{"text":"**Update**: transaction.edit checks the row version.","fontSize":16},{"text":"**Delete**: confirmed transaction.undo removes an eligible entry and reverses its effect on balances.","fontSize":16},{"text":"Idempotency-Key: stable per user action","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"cache","x":26,"y":475,"width":449,"height":172,"color":"ops","texts":[{"text":"**Read cache · disposable**","fontSize":21},{"text":"Encrypted Redis if configured; server RAM otherwise. Stored for up to one hour.","fontSize":16},{"text":"cache[user, workbook] = { version, values }","fontSize":14,"typeface":"mono"},{"text":"Match Drive version: reuse. Miss or changed: batch-read Sheets.","fontSize":16}]},
+    {"tag":"Shape","id":"guard","x":554,"y":475,"width":526,"height":172,"color":"pending","texts":[{"text":"**Writer guard · proposed**","fontSize":21},{"text":"Upstash SET NX: one owner per workbook, no automatic expiry.","fontSize":16},{"text":"if !claimIfAbsent(workbook, attempt): stop","fontSize":14,"typeface":"mono"},{"text":"readFresh(); replayOrValidate(saveId, fingerprint)","fontSize":14,"typeface":"mono"},{"text":"requireAck(armOwned(attempt, IN_FLIGHT))","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"sheet","x":291,"y":712,"width":524,"height":129,"color":"confirmed","texts":[{"text":"**User’s Google Sheet · source of truth**","fontSize":21},{"text":"Read: values.batchGet. Write: values.batchUpdate (RAW).","fontSize":16},{"text":"sendOnce(rows + revision + _zippp_ops)","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"view","x":26,"y":905,"width":449,"height":132,"color":"client","texts":[{"text":"**Render the confirmed snapshot**","fontSize":20},{"text":"Keep it in app RAM, not localStorage or SQL. On refresh failure, keep the last view and mark it stale.","fontSize":16}]},
+    {"tag":"Shape","id":"result","x":554,"y":905,"width":526,"height":132,"color":"confirmed","texts":[{"text":"**Resolve the save**","fontSize":20},{"text":"**Confirmed**: release guard, invalidate cache, return snapshot.","fontSize":16},{"text":"**Not applied**: release only if it cannot still land.","fontSize":16},{"text":"**Unknown**: hold guard, read for proof, no blind resend.","fontSize":16}]}
+  ],
+  "connections": [
+    {"from":"expo","to":"api","fromPort":"bottom","toPort":"top"},
+    {"from":"api","to":"read","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"api","to":"write","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"read","to":"cache","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"write","to":"guard","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"cache","to":"view","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"cache","to":"sheet","fromPort":"right","toPort":"left","color":"client"},
+    {"from":"guard","to":"sheet","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"sheet","to":"view","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"sheet","to":"result","fromPort":"bottom","toPort":"top","color":"confirmed"}
+  ]
+}

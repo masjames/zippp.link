@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { COMPETITORS } from "@/lib/competitors";
-import { PERSONAS } from "@/lib/personas";
+import { LISTED_COMPETITORS } from "@/lib/competitors";
+import { LISTED_PERSONAS } from "@/lib/personas";
 import { SITE_URL } from "@/lib/site";
 
 /** Public marketing + legal URLs for crawlers. */
@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
     ];
 
-    for (const p of PERSONAS) {
+    for (const p of LISTED_PERSONAS) {
         const en = `${SITE_URL}/for-${p.id}`;
         const id = `${SITE_URL}/id/for-${p.id}`;
         entries.push(
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         );
     }
 
-    for (const c of COMPETITORS) {
+    for (const c of LISTED_COMPETITORS) {
         const en = `${SITE_URL}/vs-${c.id}`;
         const id = `${SITE_URL}/id/vs-${c.id}`;
         entries.push(

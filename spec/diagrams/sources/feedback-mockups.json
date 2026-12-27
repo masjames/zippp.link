@@ -1,0 +1,101 @@
+{
+  "money-cards-sketch": {
+    "panels": [
+      {"tag":"Today · prototype","image":"proto:money","alt":"Prototype Money screen: one big wallet total, then four similar rows for Wallets, Left to 25 Dec, Saved and Spending.","notes":[
+        "**Four different questions** look the same in the list.",
+        "**“After 2 bills”** does not say what was subtracted.",
+        "**Savings sits next to spending**, so it looks like it resets each cycle."
+      ]},
+      {"tag":"Concept","image":"money-after","alt":"Concept Money screen: the wallet total stays as the headline, followed by a yellow Left to use card with the bill math, a peach Spent this cycle card, and a green Saved card under a Set aside divider.","notes":[
+        "Keep the big balance. Label it **Now**: what you have today.",
+        "**Left to use** is a forecast. It shows the math: 2.840.000 minus 800.000 for 2 bills.",
+        "**Spent this cycle** has its own color and dates.",
+        "**Saved** moves under “Set aside”. It does not reset with the cycle."
+      ]}
+    ],
+    "note":"Same numbers as the prototype. Only the grouping changed. These amounts are not meant to be added together."
+  },
+  "cycle-picker-sketch": {
+    "panels": [
+      {"tag":"1 · Open the picker","image":"money-picker","alt":"Bottom sheet titled Show spending for, with This cycle selected, Last cycle, and Choose a month. A blue note says balances always show today.","notes":[
+        "Tap **this cycle** to choose: this cycle, last cycle, or any month.",
+        "The sheet says it plainly: **balances always show today**."
+      ]},
+      {"tag":"2 · Last cycle chosen","image":"money-last-cycle","alt":"Money screen viewing last cycle: a blue banner names the dates, the wallet total is tagged Today, Spent last cycle shows 410.000, Left to use is greyed out, and Saved is unchanged.","notes":[
+        "The **selected dates** show you’re looking at the past.",
+        "The big balance is still **today’s**. It does not change.",
+        "Only spending switches: **410.000** last cycle."
+      ]}
+    ],
+    "note":"Open question: which numbers follow the picker. This concept switches spending only. Confirm before building."
+  },
+  "bills-forecast-sketch": {
+    "panels": [
+      {"tag":"Today · prototype","image":"proto:cashflow","alt":"Prototype Left to 25 Dec screen: 2.040.000 after everything due, then Electricity and Internet.","notes":[
+        "The result is shown, but the **subtraction is missing**."
+      ]},
+      {"tag":"1 · Read the math","image":"left-to-use","alt":"Concept Left to use screen: 2.840.000 in wallets, minus 800.000 bills due before payday, equals 2.040.000 left to use. A note says this is a forecast, not spending.","notes":[
+        "The math is written out: **wallets − bills = left to use**.",
+        "The forecast shows **unpaid bills**, not expenses already recorded.",
+        "One tap opens the **bills included** in the forecast."
+      ]},
+      {"tag":"2 · See the bills","image":"bills-to-pay","alt":"Concept Bills to pay screen: Electricity 450.000 due 2 Dec and Internet 350.000 due 5 Dec, both not paid, totalling 800.000 counted in Left to use.","notes":[
+        "The **800.000 total** matches the deduction on the previous screen.",
+        "**Due, not spent.** Paying a bill records one expense and does not subtract it twice."
+      ]}
+    ],
+    "note":"The bills view explains why Left to use is lower than the wallet total."
+  },
+  "wallet-history-sketch": {
+    "panels": [
+      {"tag":"1 · Choose a wallet","image":"wallets-after","alt":"Concept Wallets screen: each wallet row opens its history, with a separate pencil button to edit. Cash is highlighted with 100.000.","notes":[
+        "Tap a wallet to see its **history**. The pencil still **edits** it.",
+        "Example: open **Cash**."
+      ]},
+      {"tag":"2 · Cash history","image":"activity-cash","alt":"Concept Activity filtered to Cash: 55.000 spent from Cash this cycle, Lunch 50.000 and Parking 5.000. A note shows Cash in ZIPPP is 100.000 and links to Count your cash.","notes":[
+        "Activity opens already filtered to **Cash**. Tap ✕ to clear it.",
+        "**Count your cash** opens the restart flow in the next figure."
+      ]},
+      {"tag":"3 · Check date and time","image":"edittx-after","alt":"Concept Edit transaction: Date, Time and Wallet are separate fields. A yellow note says Bagas could change the wallet but not the date or time.","notes":[
+        "**Date** and **time** become separate fields you can tap.",
+        "**Check first:** Bagas reported he could not change them. Test in the prototype and Expo before calling it fixed."
+      ]}
+    ],
+    "note":"Filtering by wallet helps people check their Cash. The date and time issue is a bug to confirm, not a promised fix."
+  },
+  "cash-reset-sketch": {
+    "panels": [
+      {"tag":"1 · Count","image":"count-cash","alt":"Concept Count your cash: Recorded in ZIPPP 100.000; cash in your hand entered as 70.000 on a keypad; Compare button.","notes":[
+        "Type the cash you actually have: **70.000**.",
+        "**No need to remember** every purchase you missed."
+      ]},
+      {"tag":"2 · Compare","image":"cash-difference","alt":"Concept difference screen: recorded 100.000, counted 70.000, difference minus 30.000. Notes say ZIPPP will not invent purchases and that the reporting rule is not decided. Buttons: Save one adjustment, or Not now, change nothing.","notes":[
+        "**No guessing.** No shop, date or category gets invented.",
+        "Nothing is saved until the user taps **Save one adjustment**.",
+        "**Not decided:** does an adjustment count as spending?"
+      ]},
+      {"tag":"3 · Start again","image":"cash-after","alt":"Concept Cash activity after confirming: Cash now 70.000, one Balance adjustment row of minus 30.000 marked not a purchase.","notes":[
+        "**Cash now matches** what was counted.",
+        "**One** neutral row, clearly marked “not a purchase”.",
+        "**Start again today.** Past transactions stay as they are."
+      ]}
+    ],
+    "note":"Bagas said rebuilding weeks of missed purchases makes him quit. The concept gives him a way to restart without reconstructing each purchase."
+  },
+  "gentle-reminder-sketch": {
+    "panels": [
+      {"tag":"Today · prototype","image":"proto:settings","alt":"Prototype Settings: Space, Payday, Your Sheet, Privacy, Sign out. There are no reminder settings.","notes":[
+        "**No reminder settings** in this prototype."
+      ]},
+      {"tag":"A · User opts in","image":"settings-reminders","alt":"Concept Settings with a Reminders section: Bill reminders on, Check-in nudge off, How often greyed out. A note says it is off until you turn it on, with no streaks.","notes":[
+        "**Check-in nudge** is separate from bill reminders. It starts **off**.",
+        "**No streaks** or counting missed days. Easy to turn off."
+      ]},
+      {"tag":"B · Only if turned on","image":"nudge","alt":"Concept phone home screen with a soft notification: Ready for a quick check-in? Start from today. No need to catch up. Buttons Open and Turn off nudges. The ZIPPP icon has a small soft dot.","notes":[
+        "A short, kind message with a **Turn off** button right there.",
+        "Or just a **soft dot** on the app icon."
+      ]}
+    ],
+    "note":"Adit’s idea, welcomed by Bagas. It is a concept, not approved first-release scope."
+  }
+}

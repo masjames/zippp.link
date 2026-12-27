@@ -4,14 +4,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:connected-web": "node scripts/copy-expo-web.mjs --connected && next build",
     "start": "next start",
     "logs": "python3 scripts/watch-logs.py",
-    "test": "node --experimental-transform-types --loader ./scripts/ts-loader.mjs --test src/lib/verify-receipt.test.ts src/lib/eval-score.test.ts src/lib/correction-diff.test.ts src/lib/auth/mobile-token.test.ts src/lib/auth/pairing-store.test.ts src/lib/auth/magic-link-store.test.ts src/lib/auth/safe-next.test.ts src/lib/space/space-store.test.ts src/lib/space/ledger-store.test.ts src/lib/billing/plan.test.ts src/lib/google/sheet-safe.test.ts src/lib/google/oauth.test.ts src/lib/mobile/me-workspace.test.ts src/lib/review-ops.test.ts src/lib/data-boundary.test.ts src/lib/cashflow/model.test.ts src/lib/cashflow/legacy-expenses.test.ts src/lib/cashflow/balances.test.ts src/lib/batch-db.test.ts src/lib/draft-crypto.test.ts src/lib/cashflow/legacy-summary.test.ts src/lib/auth/append-owner.test.ts src/lib/auth/local-preview.test.ts src/lib/billing/paddle-client.test.ts",
+    "test": "node --experimental-test-module-mocks --experimental-transform-types --loader ./scripts/ts-loader.mjs --test src/lib/verify-receipt.test.ts src/lib/eval-score.test.ts src/lib/correction-diff.test.ts src/lib/auth/mobile-token.test.ts src/lib/auth/pairing-store.test.ts src/lib/auth/magic-link-store.test.ts src/lib/auth/safe-next.test.ts src/lib/space/space-store.test.ts src/lib/space/ledger-store.test.ts src/lib/billing/plan.test.ts src/lib/google/sheet-safe.test.ts src/lib/google/oauth.test.ts src/lib/mobile/me-workspace.test.ts src/lib/review-ops.test.ts src/lib/data-boundary.test.ts src/lib/cashflow/model.test.ts src/lib/cashflow/legacy-expenses.test.ts src/lib/cashflow/balances.test.ts src/lib/batch-db.test.ts src/lib/draft-crypto.test.ts src/lib/cashflow/legacy-summary.test.ts src/lib/auth/append-owner.test.ts src/lib/auth/local-preview.test.ts src/lib/billing/paddle-client.test.ts src/lib/local-finance/service.test.mjs src/lib/local-finance/wallet-date.test.mjs src/lib/local-finance/cash-adjustment.test.mjs src/app/api/auth/callback/route.test.mjs src/app/api/sheets/connect/route.test.mjs src/app/api/auth/pair/native-session.test.mjs src/app/api/sheets/native-setup/route.test.mjs src/app/api/auth/native/native-oauth.test.mjs src/app/api/sheets/native-existing/route.test.mjs src/app/api/sheets/append/route.test.mjs src/app/api/cashflow/legacy-summary/route.test.mjs src/lib/google/receipt-files.test.ts src/app/api/sheets/disconnect/route.test.mjs src/lib/ledger/connected.test.ts src/app/api/ledger/route.test.mjs src/app/api/ledger/statement/route.test.mjs src/lib/google/create-claim.test.ts src/lib/ledger/google-io.test.mjs src/app/api/ledger/setup/route.test.mjs",
+    "test:oauth-callback": "node --experimental-test-module-mocks --experimental-transform-types --loader ./scripts/ts-loader.mjs --test src/app/api/auth/callback/route.test.mjs",
     "eval": "node --experimental-transform-types --loader ./scripts/ts-loader.mjs scripts/eval.ts",
     "grant": "node --env-file=.env.local scripts/grant.mjs",
     "demo:live": "node demo/record-live.mjs",
-    "android:strings": "node scripts/gen-android-strings.mjs",
-    "expo:web:copy": "npm run export:web --prefix apps/expo-compat && node scripts/copy-expo-web.mjs"
+    "expo:web:copy": "npm run export:web --prefix apps/expo-compat && node scripts/copy-expo-web.mjs",
+    "local:api": "NODE_ENV=development ZIPPP_LOCAL_FINANCE=1 node --experimental-transform-types --loader ./scripts/ts-loader.mjs scripts/local-finance-server.mjs",
+    "test:local-api": "node --experimental-transform-types --loader ./scripts/ts-loader.mjs --test src/lib/local-finance/service.test.mjs src/lib/local-finance/wallet-date.test.mjs src/lib/local-finance/cash-adjustment.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.23.0",

@@ -1,0 +1,11 @@
+{
+  "money-outcomes": {
+    "steps": [
+      {"title": "Opening balances", "role": "context", "delta": "Before any lunch entry.", "balances": [100000, 0, 100000, 0]},
+      {"title": "Confirm lunch expense", "role": "action", "delta": "Rp20,000 leaves Cash and counts as spending.", "balances": [80000, 0, 80000, 20000]},
+      {"title": "Confirm income", "role": "confirmed", "delta": "Rp10,000 enters Cash; spending does not change.", "balances": [90000, 0, 90000, 20000]},
+      {"title": "Move money to savings", "role": "client", "delta": "Rp5,000 leaves Cash and enters Savings. Total funds stay the same.", "balances": [85000, 5000, 90000, 20000]},
+      {"title": "Correct lunch to Rp18,000", "role": "action", "delta": "Rp2,000 returns to Cash and is removed from spending.", "balances": [87000, 5000, 92000, 18000]}
+    ]
+  }
+}

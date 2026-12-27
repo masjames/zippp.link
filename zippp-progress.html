@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZIPPP project progress</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffbf7;
+      --surface: #f6f1e9;
+      --line: #e8dfd5;
+      --ink: #1f3529;
+      --quiet: #62665b;
+      --accent: #a64e2e;
+      --sage: #dce3d2;
+      --peach: #fae9df;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 64rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 3rem; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem; }
+    .wordmark { font-weight: 850; letter-spacing: .12em; }
+    .muted { color: var(--quiet); }
+    h1, h2, p { margin: 0; }
+    p { line-height: 1.6; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; }
+    h1 { margin: .45em 0 .25em; font-size: clamp(2.65rem, 7vw, 5rem); line-height: 1; letter-spacing: -.05em; }
+    h2 { font-size: 1.8rem; margin-bottom: .65rem; }
+    .intro { max-width: 41rem; font-size: 1.08rem; }
+    .current { background: var(--surface); padding: clamp(1.1rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 1.3rem; margin: 2rem 0; }
+    .current h2 { margin-top: .7rem; }
+    .status { display: inline-block; padding: .25rem .65rem; border-radius: .5rem; font-size: .82rem; font-weight: 650; background: var(--surface); color: var(--ink); }
+    .done { background: var(--sage); }
+    .active { background: var(--peach); color: #783721; }
+    label { display: block; font-weight: 650; }
+    progress { display: block; width: 100%; height: .75rem; margin: .65rem 0 1.35rem; appearance: none; border: 0; border-radius: 1rem; background: var(--line); accent-color: var(--accent); }
+    progress::-webkit-progress-bar { background: var(--line); border-radius: 1rem; }
+    progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem; }
+    progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
+    .open-items { display: grid; gap: .85rem; padding-left: 1.25rem; margin: .55rem 0 0; }
+    .open-items p { margin-top: .15rem; }
+    details { margin-top: 1.1rem; border-top: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 650; padding-top: 1rem; }
+    details ul { margin-bottom: 0; padding-left: 1.25rem; line-height: 1.75; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .milestones { list-style: none; padding: 0; margin: 0; }
+    .milestones li { display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; gap: .3rem .65rem; border-top: 1px solid var(--line); padding: .85rem 0; }
+    .milestones p { grid-column: 2 / -1; }
+    .milestones strong { min-width: 0; }
+    footer { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+    @media (max-width: 390px) {
+      .milestones li { grid-template-columns: 2.3rem minmax(0, 1fr); }
+      .milestones .status { grid-column: 2; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="wordmark">ZIPPP</span>
+      <span class="muted">Snapshot · <time datetime="2026-11-22">22 November 2026</time></span>
+    </header>
+
+    <h1>Project progress</h1>
+    <p class="intro">All 12 tracked plans are complete. The app is verified with synthetic data; the M3 milestone audit is next.</p>
+
+    <section class="current" aria-labelledby="current-title">
+      <span class="status active">Audit pending</span>
+      <h2 id="current-title">M3 · Local app workflows</h2>
+      <label for="m3-progress">10 of 10 local app plans complete</label>
+      <progress id="m3-progress" value="10" max="10">10 of 10</progress>
+      <strong>What’s next</strong>
+      <ul class="open-items">
+        <li>
+          <strong>Audit M3 with GSD</strong>
+          <p>Check the evidence against each M3 requirement and record any gaps before closing the milestone. The audit has not started.</p>
+        </li>
+        <li>
+          <strong>Unblock M4</strong>
+          <p>Real data integration needs Google Cloud Console access and OAuth registration.</p>
+        </li>
+      </ul>
+      <details>
+        <summary>See the ten completed plans</summary>
+        <ul>
+          <li>Accounts and transfers</li>
+          <li>Transaction corrections and undo</li>
+          <li>Cash flow settings and bill creation and payment</li>
+          <li>Savings goals and contributions</li>
+          <li>Settings, coaching choices, and well-being check-ins</li>
+          <li>CSV/XLSX import, review, and duplicate handling</li>
+          <li>Navigation, loading, empty, error, offline, and data freshness states</li>
+          <li>Mobile welcome and setup, verified on Android with Maestro</li>
+          <li><a href=".planning/phases/03-application-workflows/03-09-SUMMARY.md">Screen comparisons</a> for all 18 screens at 360 × 715 and 390 × 844</li>
+          <li><a href=".planning/phases/03-application-workflows/03-10-SUMMARY.md">Unpaid payment editing</a>, verified on Android and the local API without posting a transaction</li>
+        </ul>
+      </details>
+    </section>
+
+    <section aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Full roadmap</h2>
+      <ol class="milestones">
+        <li><span class="muted">M0</span><strong>Project setup</strong><span class="status done">Verified</span><p>Project workflow and tracking established.</p></li>
+        <li><span class="muted">M1</span><strong>Local finance flows</strong><span class="status done">Verified</span><p>Manual expenses and mocked receipts work against the persistent local API. Retries preserve a single accepted record.</p></li>
+        <li><span class="muted">M2</span><strong>Brand v3 and web UI SDK</strong><span class="status done">Verified</span><p>The app uses the Brand v3 palette. UI SDK was tested on the web account picker.</p></li>
+        <li><span class="muted">M3</span><strong>Local app workflows</strong><span class="status active">Audit pending</span><p>Screen comparisons and unpaid payment editing are verified. All ten plans are complete.</p></li>
+        <li><span class="muted">M4</span><strong>Real data integration</strong><span class="status">Blocked</span><p>Waiting for Google Cloud Console access and OAuth registration before verifying sign-in, user-owned Sheets and Drive, sync, and cache behavior.</p></li>
+        <li><span class="muted">M5</span><strong>Native capabilities</strong><span class="status">Upcoming</span><p>Verify camera, permissions, Android notification capture, and iOS on devices.</p></li>
+        <li><span class="muted">M6</span><strong>Marketing website</strong><span class="status">Upcoming</span><p>Improve the separate landing experience, search visibility, and performance.</p></li>
+        <li><span class="muted">M7</span><strong>Release hardening</strong><span class="status">Upcoming</span><p>Verify security, accessibility, reliability, performance, and commercial free-tier feasibility.</p></li>
+      </ol>
+    </section>
+    <footer class="muted">Status snapshot from the <a href=".planning/ROADMAP.md">roadmap</a> and <a href=".planning/STATE.md">project tracker</a>.</footer>
+  </main>
+</body>
+</html>

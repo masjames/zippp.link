@@ -1,0 +1,18 @@
+[
+  {
+    "dropped": true,
+    "sameKeyAsFirst": true,
+    "revision": 2,
+    "replayed": false,
+    "balance": 3799887,
+    "matchingExpenses": 1
+  },
+  {
+    "dropped": false,
+    "sameKeyAsFirst": true,
+    "revision": 2,
+    "replayed": true,
+    "balance": 3799887,
+    "matchingExpenses": 1
+  }
+]

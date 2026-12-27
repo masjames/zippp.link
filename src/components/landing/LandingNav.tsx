@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import RegionSelect from "../RegionSelect";
-import { COMPETITORS, competitorHref } from "@/lib/competitors";
-import { masterHref, PERSONAS, personaHref } from "@/lib/personas";
+import { LISTED_COMPETITORS, competitorHref } from "@/lib/competitors";
+import { masterHref, LISTED_PERSONAS, personaHref } from "@/lib/personas";
 import type { Region } from "@/lib/region";
 import type { T } from "@/lib/t";
 
@@ -31,7 +31,7 @@ export default function LandingNav({
             </a>
             <div className="hidden items-center gap-1 md:flex">
                 <NavDropdown label={t("nav.useCases")}>
-                    {PERSONAS.map((p) => (
+                    {LISTED_PERSONAS.map((p) => (
                         <a
                             key={p.id}
                             href={personaHref(p.id, region)}
@@ -41,8 +41,9 @@ export default function LandingNav({
                         </a>
                     ))}
                 </NavDropdown>
-                <NavDropdown label={t("nav.compare")}>
-                    {COMPETITORS.map((c) => (
+                {LISTED_COMPETITORS.length ? (
+<NavDropdown label={t("nav.compare")}>
+                    {LISTED_COMPETITORS.map((c) => (
                         <a
                             key={c.id}
                             href={competitorHref(c.id, region)}
@@ -52,6 +53,7 @@ export default function LandingNav({
                         </a>
                     ))}
                 </NavDropdown>
+                ) : null}
                 <a
                     href={testimonialsHref}
                     className="rounded-lg px-3 py-2 font-semibold text-body hover:text-brand"

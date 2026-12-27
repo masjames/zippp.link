@@ -1,7 +1,7 @@
+import { disconnectSessionSheet } from "@/lib/google/disconnect";
 import { NextResponse } from "next/server";
 import { clearSession } from "@/lib/google/session";
 import { deleteTokens } from "@/lib/google/token-store";
-import { deleteWorkspace } from "@/lib/google/workspace-store";
 import { resolveRequestUser } from "@/lib/auth/request-user";
 import { revokeDevice } from "@/lib/auth/device-store";
 
@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 
 export async function GET(req: Request) {
   await deleteTokens();
-  await deleteWorkspace();
+  await disconnectSessionSheet();
   const url = new URL("/", req.url);
   url.searchParams.set("auth", "logged_out");
   const res = NextResponse.redirect(url);
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
   // the most important part, and it must happen even if a remote store is down.
   try {
     await deleteTokens();
-    await deleteWorkspace();
+    await disconnectSessionSheet();
   } catch (err) {
     console.error(
       JSON.stringify({

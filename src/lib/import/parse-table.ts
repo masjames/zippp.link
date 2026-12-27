@@ -21,6 +21,7 @@ export interface ParseTableLimits {
     maxZipRatio?: number;
     maxRows?: number;
     maxCols?: number;
+    rejectExtraRows?: boolean;
 }
 
 export const DEFAULT_LIMITS: Required<ParseTableLimits> = {
@@ -30,6 +31,7 @@ export const DEFAULT_LIMITS: Required<ParseTableLimits> = {
     maxZipRatio: 100, // Maximum compression ratio
     maxRows: 2000,
     maxCols: 50,
+    rejectExtraRows: false,
 };
 
 export class TableParseError extends Error {
@@ -197,6 +199,9 @@ export function parseCsvTable(buffer: Buffer, limits: Required<ParseTableLimits>
         throw new TableParseError("EMPTY", "CSV file is empty");
     }
 
+    if (limits.rejectExtraRows && rawRecords.length > limits.maxRows) {
+        throw new TableParseError("TOO_LARGE", "Too many rows");
+    }
     const rows: RawRow[] = [];
     let maxColsSeen = 0;
 
@@ -246,6 +251,9 @@ export async function parseXlsxTable(buffer: Buffer, limits: Required<ParseTable
         throw new TableParseError("EMPTY", "Workbook sheet is empty");
     }
 
+    if (limits.rejectExtraRows && parsedRows.length > limits.maxRows) {
+        throw new TableParseError("TOO_LARGE", "Too many rows");
+    }
     // Filter out trailing completely empty rows
     const rows: RawRow[] = [];
     let maxColsSeen = 0;

@@ -6,7 +6,11 @@ import { balance, refundScan, spend } from "@/lib/billing/ledger";
 import { LOW_CREDITS_WARN } from "@/lib/billing/config";
 import { getPlanUsage, recordCapture } from "@/lib/billing/plan";
 import { billingConfigured, command } from "@/lib/billing/redis";
-import { appendRows, SheetsApiError, SheetsAuthError } from "@/lib/google/sheets";
+import { appendRows, readColumnValues, SheetsApiError, SheetsAuthError } from "@/lib/google/sheets";
+import { receiptAlreadyInSheet } from "@/lib/google/receipt-presence";
+import { invalidateLedgerCache } from "@/lib/google/ledger-cache";
+import { verifyReceiptFile } from "@/lib/google/receipt-files";
+import type { RequestUser } from "@/lib/auth/request-user";
 import { buildAppendRows, PAYMENT_OPTIONS } from "@/lib/google/templates";
 import { loadWorkspaceForUser } from "@/lib/google/workspace-store";
 import { hasScanOwner } from "@/lib/mobile/scan-store";
@@ -19,6 +23,7 @@ export const runtime = "nodejs";
 const MAX_LINE_ITEMS = 200;
 const MAX_TEXT = 500;
 const RESULT_CACHE_TTL = 24 * 60 * 60;
+const inflight = new Set<string>();
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -33,6 +38,8 @@ type AppendBody = {
   scanId?: string;
   /** Web drafts are bound to the Google account that created them. */
   expectedUserId?: unknown;
+  /** Drive file id returned by POST /api/receipts/file for this scanId. */
+  photoFileId?: unknown;
 };
 
 function isFiniteNumber(v: unknown): v is number {
@@ -133,6 +140,20 @@ export async function POST(req: Request) {
     if (!issued) return fail("SCAN_NOT_ISSUED", 400);
   }
 
+  // One append per user and receipt at a time in this process. Retries wait for
+  // the first attempt instead of racing it into a second row.
+  const lockKey = `${userId}:${scanId}`;
+  if (inflight.has(lockKey)) return fail("APPEND_IN_PROGRESS", 409);
+  inflight.add(lockKey);
+  try {
+    return await appendOnce(user, body, receipt, scanId);
+  } finally {
+    inflight.delete(lockKey);
+  }
+}
+
+async function appendOnce(user: RequestUser, body: AppendBody, receipt: Receipt, scanId: string) {
+  const userId = user.userId;
   if (billingConfigured()) {
     try {
       const cached = (await command([
@@ -169,6 +190,28 @@ export async function POST(req: Request) {
     return fail("NO_WORKSPACE", 400);
   }
 
+  // The Sheet is the durable idempotency record. If this Receipt ID is already
+  // there, a prior attempt wrote it: report success without a second row or charge.
+  try {
+    const present = await receiptAlreadyInSheet(workspace, scanId, userId, readColumnValues);
+    if (present) {
+      return NextResponse.json({
+        ok: true,
+        rows_written: 0,
+        spreadsheet_title: workspace.spreadsheet_title,
+        sheet_tab: workspace.sheet_tab,
+        scanId,
+        credits_remaining: null,
+        plan_used_pct: null,
+        duplicate: true,
+      });
+    }
+  } catch (err) {
+    if (err instanceof SheetsAuthError) return fail("GOOGLE_RECONSENT", 401);
+    // Unknown ledger state: never append blindly.
+    return fail("APPEND_UNCONFIRMED", 503);
+  }
+
   const staff = typeof body.staff === "string" ? body.staff.trim().slice(0, 120) : "";
   if (staff && workspace.staff_names.length > 0 && !workspace.staff_names.includes(staff)) {
     return fail("STAFF_INVALID", 400);
@@ -202,6 +245,20 @@ export async function POST(req: Request) {
     return fail("PLAN_LIMIT", 402, { used_pct: 100 });
   }
 
+  // Link a receipt photo only after Drive confirms it is this user's file for this receipt.
+  let photo: string | undefined;
+  if (body.photoFileId !== undefined && body.photoFileId !== null) {
+    if (typeof body.photoFileId !== "string") return fail("PHOTO_INVALID", 400);
+    try {
+      const file = await verifyReceiptFile(userId, scanId, body.photoFileId);
+      if (!file) return fail("PHOTO_INVALID", 400);
+      photo = file.webViewLink;
+    } catch (err) {
+      if (err instanceof SheetsAuthError) return fail("GOOGLE_RECONSENT", 401);
+      return fail("PHOTO_UNCONFIRMED", 503);
+    }
+  }
+
   const captured_at = new Date().toISOString();
 
   let rows;
@@ -215,6 +272,7 @@ export async function POST(req: Request) {
       outlet,
       captured_at,
       receipt_id: scanId,
+      photo,
       payment: payment ?? undefined,
       purpose: purpose ?? undefined,
       customer: customer ?? undefined,
@@ -253,6 +311,7 @@ export async function POST(req: Request) {
       safeRows,
       userId
     );
+    await invalidateLedgerCache(userId, workspace.spreadsheet_id);
 
     let planAfter = null;
     if (planUsage) {
@@ -302,6 +361,8 @@ export async function POST(req: Request) {
 
     return NextResponse.json(successBody);
   } catch (err) {
+    // The write may have landed: drop cached reads so the next summary rereads the Sheet.
+    await invalidateLedgerCache(userId, workspace.spreadsheet_id);
     if (chargedUserId && chargedScanId) {
       try {
         await refundScan(chargedUserId, chargedScanId);

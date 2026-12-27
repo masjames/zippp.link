@@ -1,0 +1,153 @@
+{
+  "ecosystem": {
+    "rows": [
+      {
+        "label": "Who uses it",
+        "cards": [
+          {"title": "Rani", "role": "client", "body": "Record everyday money, reconcile balances, and remember what is due.", "glyph": "user", "label": "Personal"},
+          {"title": "Dimas", "role": "client", "body": "Work on permitted shared assets and goals.", "glyph": "users", "label": "Space mate"},
+          {"title": "ZIPPP operator", "role": "ops", "body": "Manage beta invites, support, and credit operations without reading private files.", "glyph": "shield-check", "label": "Operations"}
+        ]
+      },
+      {
+        "label": "What people do in ZIPPP",
+        "cards": [
+          {"title": "Check balances and spending", "role": "client", "body": "Open Home to see balances, spending and recent activity.", "glyph": "house"},
+          {"title": "See what’s left after bills", "role": "pending", "body": "Check which bills are due and what may be left until payday.", "glyph": "calendar-days"},
+          {"title": "Record or correct something", "role": "action", "body": "Add income or an expense, fix an entry, or move money between wallets.", "glyph": "target"}
+        ]
+      },
+      {
+        "label": "Where the records belong",
+        "cards": [
+          {"title": "Google Sheets", "role": "confirmed", "body": "Canonical accepted personal records.", "glyph": "googlesheets", "label": "User-owned"},
+          {"title": "Google Drive", "role": "confirmed", "body": "Original receipt photos.", "glyph": "googledrive", "label": "User-owned"},
+          {"title": "Space records", "role": "ops", "body": "Separate server records for shared assets and goals.", "glyph": "database", "label": "Not a personal ledger"}
+        ]
+      }
+    ]
+  },
+  "home-paths": {
+    "root": {
+      "title": "Confirmed Home",
+      "role": "confirmed",
+      "body": "Check balances, spending, recent activity and upcoming bills. The paths below group tasks, not direct taps.",
+      "glyph": "house",
+      "refs": [
+        {"label": "Retry and confirmation", "target": "fig-retry"}
+      ]
+    },
+    "groups": [
+      {
+        "role": "client",
+        "glyph": "calendar-days",
+        "title": "Understand and plan",
+        "nodes": [
+          {"name": "Spending and Accounts", "detail": "See what changed and where money is held."},
+          {"name": "Cash flow", "detail": "Check the cycle, plan bills or confirm payment."},
+          {"name": "Savings", "detail": "Move money to a goal without spending it."}
+        ],
+        "refs": [
+          {"label": "Transfers and savings", "target": "fig-move-money"},
+          {"label": "Bills", "target": "fig-bills"}
+        ]
+      },
+      {
+        "role": "action",
+        "glyph": "receipt",
+        "title": "Record or correct",
+        "nodes": [
+          {"name": "Expense or income", "detail": "Confirm one validated ledger command."},
+          {"name": "Capture → Inbox → Review", "detail": "From photo to explicit approval."},
+          {"name": "Activity", "detail": "Statement import, search/filter, edit or confirm undo."}
+        ],
+        "refs": [
+          {"label": "Manual entry", "target": "fig-manual-entry"},
+          {"label": "Receipt", "target": "fig-receipt-story"},
+          {"label": "Statement", "target": "fig-statement"},
+          {"label": "Correction", "target": "fig-correction"}
+        ]
+      },
+      {
+        "role": "context",
+        "glyph": "settings",
+        "title": "Settings and sharing",
+        "nodes": [
+          {"name": "Settings", "detail": "Language, coaching, check-in, Android reminders."},
+          {"name": "Space and join", "detail": "Invite, sign in, accept; check role per action."},
+          {"name": "Web billing or leave", "detail": "Checkout only if approved. Disconnect or sign out; keep files."}
+        ],
+        "refs": [
+          {"label": "Space access", "target": "fig-space-access"},
+          {"label": "Web checkout", "target": "fig-billing"},
+          {"label": "Disconnect", "target": "fig-disconnect"}
+        ]
+      }
+    ]
+  },
+  "prototype-home": {
+    "screens": [
+      {"id":"home","title":"Today / Home","body":"Start here. Today’s spending opens Activity; money left to payday opens Cash flow. Tap an upcoming bill for details.","alt":"Prototype Home with today’s spending, money left to payday and upcoming electricity and internet bills."},
+      {"id":"money","title":"Money","body":"Use the Money tab for wallet balances, spending, savings and a shortcut to record income.","alt":"Prototype Money hub with a balance across wallets and sections for cash flow, savings and spending."},
+      {"id":"cashflow","title":"Cash flow","body":"Read the sample forecast after bills. Open a bill or the add-bill form. Payday is set from Settings.","alt":"Prototype Cash flow with the amount left until payday and rows for upcoming bills."}
+    ]
+  },
+  "sitemap": {
+    "root": {"title": "ZIPPP surfaces", "role": "context", "body": "Public information and private workspace are separate. The prototype is not a connected route.", "glyph": "route"},
+    "groups": [
+      {"role": "context", "glyph": "globe", "title": "Public and operator", "nodes": [{"name": "/ and /id", "detail": "EN/ID marketing"}, {"name": "/privacy and legal", "detail": "Disclosure"}, {"name": "/admin", "detail": "Operator only; non-admin gets 404"}]},
+      {
+        "role": "client",
+        "glyph": "monitor",
+        "title": "App entry",
+        "nodes": [
+          {"name": "/rn", "detail": "Connected Expo Web; Android uses the Expo native host"},
+          {"name": "/demo", "detail": "Preview, local fixture, or connected UI mode"},
+          {"name": "Welcome → Initial setup", "detail": "Bottom navigation hidden"}
+        ]
+      },
+      {"role": "client", "glyph": "house", "title": "Home group", "nodes": [{"name": "Home, Expense, Income"}, {"name": "Activity → Transaction details / Statement import"}, {"name": "Spending details, Accounts"}, {"name": "Settings, Coaching, Well-being"}]},
+      {"role": "pending", "glyph": "camera", "title": "Capture group", "nodes": [{"name": "Capture receipt"}, {"name": "Inbox → Receipt Review", "detail": "Focused review flow"}]},
+      {"role": "client", "glyph": "calendar-days", "title": "Cash flow group", "nodes": [{"name": "Cash flow"}, {"name": "Bill details, Savings goal"}]},
+      {"role": "ops", "glyph": "users", "title": "Supporting routes", "nodes": [{"name": "/space and /join", "detail": "Space and invite acceptance"}, {"name": "/topup", "detail": "Web only"}]}
+    ]
+  },
+  "release": {
+    "rows": [
+      {
+        "label": "Development evidence · Not channel authorization",
+        "cards": [
+          {"title": "Local fixture", "role": "context", "body": "Synthetic M1/M3 flows and deterministic mocks. No real Google proof.", "glyph": "database", "label": "Recorded"},
+          {"title": "Connected development", "role": "context", "body": "M4 Sheet/Drive test-account evidence. No live receipt approval/import proof, no release binary.", "glyph": "googlesheets", "label": "Recorded"},
+          {"title": "Local Web candidate", "role": "confirmed", "body": "07-03 complete. Local /rn candidate; not an approved HTTPS Preview.", "glyph": "monitor", "label": "SHIP-01 · Complete"}
+        ]
+      },
+      {
+        "label": "First release target · Invite-only Web",
+        "cards": [
+          {"title": "Gated Web beta", "role": "pending", "body": "Prove connected OCR review and approval, other release journeys, safe retries, parallel writers, isolation, and shutoff/rollback on approved HTTPS Preview. Owner approval required before invites.", "glyph": "shield-alert", "label": "SHIP-02 · Open"}
+        ]
+      },
+      {
+        "label": "Separate channel gates · Neither is cleared",
+        "cards": [
+          {"title": "Android beta can follow", "role": "pending", "body": "Signed, non-debuggable build on physical hardware against isolated Preview. Distribution needs its own decision. Production mobile stays off; iOS deferred.", "glyph": "android", "label": "SHIP-03 · Open"},
+          {"title": "Public Web authorization", "role": "pending", "body": "OAuth, hosting, durable storage/encryption, quotas, support/deletion, and rollback; separate owner approval. No public rollout.", "glyph": "globe", "label": "SHIP-04 · Open by channel"}
+        ]
+      }
+    ]
+  },
+  "space-model": {
+    "rows": [
+      {"label": "Scope root", "cards": [{"title": "Space record", "role": "ops", "body": "A named shared scope with an owner; not a shared personal ledger.", "glyph": "users"}]},
+      {
+        "label": "Records associated with that Space",
+        "cards": [
+          {"title": "Members", "role": "ops", "body": "Owner and member roles; checked on every action.", "glyph": "user"},
+          {"title": "Invitations", "role": "ops", "body": "Expire and require signed-in acceptance.", "glyph": "key-round"},
+          {"title": "Permitted assets and goals", "role": "ops", "body": "Separate server records. No link granting access to personal Sheet or Drive.", "glyph": "target"}
+        ]
+      }
+    ]
+  }
+}

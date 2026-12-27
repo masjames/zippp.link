@@ -60,3 +60,7 @@ android/app/release/
 *.jks
 *.keystore
 keystore.properties
+
+# Installed GSD runtime (reinstall from the pinned setup script)
+/.codex/*
+!/.codex/config.toml

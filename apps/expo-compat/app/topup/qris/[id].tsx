@@ -1,9 +1,11 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { copy, useAppLanguage } from "../../../src/copy";
 import { SignInCard } from "../../../src/components/AccountActions";
-import { PreviewShell } from "../../../src/components/PreviewShell";
+import { PageShell, pageStyles } from "../../../src/components/PageShell";
+import { Button } from "../../../src/ui";
+import { money } from "../../../src/demo/model";
 import { loadSession, type SessionState } from "../../../src/home-data";
 
 type Order = { id: string; amount: number; credits: number; status: "pending" | "succeeded" | "failed" | "expired" | "canceled"; expiresAt: number; checkoutUrl: string };
@@ -40,20 +42,18 @@ export default function QrisStatusScreen() {
 
   const settled = order?.status === "succeeded";
   const dead = order?.status === "expired" || order?.status === "failed" || order?.status === "canceled";
-  return <PreviewShell language={language}>
-    <Text accessibilityRole="header" style={styles.title}>{copy("app.topup.title", language)}</Text>
-    {session.kind === "loading" ? <Text style={styles.body}>{copy("app.home.loading", language)}</Text> : null}
+  const t = (key: string) => copy(key, language);
+  return <PageShell title={t("app.topup.title")} language={language}>
+    {session.kind === "loading" ? <Text style={pageStyles.body}>{t("app.home.loading")}</Text> : null}
     {session.kind === "signedOut" ? <SignInCard language={language} /> : null}
-    {session.kind === "error" ? <Text style={styles.error}>{copy("app.error.failed", language)}</Text> : null}
-    {session.kind === "signedIn" && order ? <View style={styles.card}>
-      <Text style={styles.body}>{copy(settled ? "app.qris.paid" : dead ? "app.qris.expired" : "app.qris.waiting", language)}</Text>
-      <Text style={styles.amount}>Rp {order.amount.toLocaleString("id-ID")}</Text>
-      {settled ? <Text style={styles.muted}>{copy("app.qris.credits", language).replace("{count}", String(order.credits))}</Text> : null}
-      {!settled && !dead ? <Pressable accessibilityRole="link" onPress={() => { if (typeof window !== "undefined") window.location.assign(order.checkoutUrl); }} style={styles.button}><Text style={styles.buttonText}>{copy("app.qris.open", language)}</Text></Pressable> : null}
-      <Pressable accessibilityRole="button" onPress={() => router.replace(settled ? "/" : "/topup")} style={[styles.button, styles.secondary]}><Text style={styles.secondaryText}>{copy(settled ? "app.qris.backSnap" : "app.qris.backTopup", language)}</Text></Pressable>
+    {session.kind === "error" ? <Text accessibilityRole="alert" style={pageStyles.error}>{t("app.error.failed")}</Text> : null}
+    {session.kind === "signedIn" && order ? <View style={pageStyles.card}>
+      <Text accessibilityLiveRegion="polite" style={pageStyles.strong}>{t(settled ? "app.qris.paid" : dead ? "app.qris.expired" : "app.qris.waiting")}</Text>
+      <Text style={pageStyles.amount}>{money(order.amount, language)}</Text>
+      {settled ? <Text style={pageStyles.body}>{t("app.qris.credits").replace("{count}", String(order.credits))}</Text> : null}
+      {!settled && !dead ? <Button label={t("app.qris.open")} size="large" onPress={() => { if (typeof window !== "undefined") window.location.assign(order.checkoutUrl); }} /> : null}
+      <Button variant="secondary" label={t(settled ? "app.qris.backSnap" : "app.qris.backTopup")} onPress={() => router.replace(settled ? "/demo" : "/topup")} />
     </View> : null}
-    {session.kind === "signedIn" && !order ? <Text style={error ? styles.error : styles.muted}>{error || copy("app.qris.waiting", language)}</Text> : null}
-  </PreviewShell>;
+    {session.kind === "signedIn" && !order ? <Text style={error ? pageStyles.error : pageStyles.body}>{error || t("app.qris.waiting")}</Text> : null}
+  </PageShell>;
 }
-
-const styles = StyleSheet.create({ title: { color: "#180c0b", fontSize: 30, fontWeight: "800" }, card: { gap: 14, borderRadius: 16, backgroundColor: "#fff", padding: 20 }, body: { color: "#180c0b", fontSize: 18, fontWeight: "700" }, amount: { color: "#180c0b", fontSize: 26, fontWeight: "800" }, muted: { color: "#64514c" }, button: { borderRadius: 999, backgroundColor: "#f04c24", padding: 15, alignItems: "center" }, buttonText: { color: "#170b08", fontWeight: "700" }, secondary: { backgroundColor: "#f3f0ef" }, secondaryText: { color: "#180c0b", fontWeight: "700" }, error: { color: "#a52117", fontWeight: "600" } });

@@ -1,0 +1,881 @@
+[
+  {
+    "id": "ecosystem",
+    "title": "From everyday money to records you own",
+    "type": "strata",
+    "section": "§1 · Start here",
+    "family": "Product at a glance",
+    "requirements": [
+      {
+        "label": "§1 · Data and product rules",
+        "target": "1-start-here"
+      },
+      {
+        "label": "§3 · People",
+        "target": "3-people-and-complete-journey-map"
+      },
+      {
+        "label": "F7.5–F7.7",
+        "target": "f7-preferences-spaces-and-billing"
+      }
+    ],
+    "source": "sources/orientation.json",
+    "output": "rendered/atlas.html#fig-ecosystem",
+    "alt": "Three tiers show people, actions in ZIPPP, and ownership. Personal records are in Google Sheets, photos are in Drive, and Space has separate shared records.",
+    "caption": "ZIPPP helps people record, check, and plan without asking for a bank login. A mate and an operator have different, limited roles."
+  },
+  {
+    "id": "journey",
+    "title": "The 11-stage journey",
+    "type": "journey",
+    "section": "§3 · Journey map",
+    "family": "Journey map",
+    "requirements": [
+      {
+        "label": "§3 · Journey map",
+        "target": "journey-map"
+      },
+      {
+        "label": "§13 · Channel gates",
+        "target": "channel-gates"
+      }
+    ],
+    "source": "sources/journey.json",
+    "output": "rendered/atlas.html#fig-journey",
+    "alt": "A left-to-right map from discovering ZIPPP to leaving it, with prototype screenshots grouped by task. Discover and Top up have no prototype screen.",
+    "caption": "Follow Rani across 11 stages. All 30 prototype screens are grouped by task. The arrows show the order of the story, not a required sequence of taps."
+  },
+  {
+    "id": "journey-start",
+    "title": "1–3 · Start",
+    "type": "journey-detail",
+    "section": "§3 · Journey map",
+    "family": "Journey detail",
+    "requirements": [
+      {
+        "label": "§3 · Journey map",
+        "target": "journey-map"
+      },
+      {
+        "label": "F1.1",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      },
+      {
+        "label": "F9.3",
+        "target": "f9-admin-and-operator"
+      },
+      {
+        "label": "F1.2–F1.5",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      },
+      {
+        "label": "F1.10",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      },
+      {
+        "label": "F1.6–F1.10",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      }
+    ],
+    "source": "sources/journey.json",
+    "output": "rendered/atlas.html#fig-journey-start",
+    "alt": "Compare aim, action, touchpoint, likely friction, response, and success for Discover, Sign in, Set up.",
+    "caption": "Understand consent and make the first workbook choice deliberate. Possible friction is a hypothesis, not observed research."
+  },
+  {
+    "id": "journey-record",
+    "title": "4–6 · Record and check",
+    "type": "journey-detail",
+    "section": "§3 · Journey map",
+    "family": "Journey detail",
+    "requirements": [
+      {
+        "label": "§3 · Journey map",
+        "target": "journey-map"
+      },
+      {
+        "label": "F2",
+        "target": "f2-record-money-and-understand-the-result"
+      },
+      {
+        "label": "F3",
+        "target": "f3-capture-a-receipt-now-review-it-later"
+      },
+      {
+        "label": "F3",
+        "target": "f3-capture-a-receipt-now-review-it-later"
+      },
+      {
+        "label": "F2.8",
+        "target": "f2-record-money-and-understand-the-result"
+      },
+      {
+        "label": "US-10, US-13",
+        "target": "epic-e3-home-and-monitoring"
+      }
+    ],
+    "source": "sources/journey.json",
+    "output": "rendered/atlas.html#fig-journey-record",
+    "alt": "Compare aim, action, touchpoint, likely friction, response, and success for Record, Review, Monitor.",
+    "caption": "Saving facts is distinct from capturing or previewing them. Possible friction is a hypothesis, not observed research."
+  },
+  {
+    "id": "journey-plan",
+    "title": "7–9 · Plan and share",
+    "type": "journey-detail",
+    "section": "§3 · Journey map",
+    "family": "Journey detail",
+    "requirements": [
+      {
+        "label": "§3 · Journey map",
+        "target": "journey-map"
+      },
+      {
+        "label": "F6",
+        "target": "f6-transfer-save-and-pay-bills"
+      },
+      {
+        "label": "F7.4",
+        "target": "f7-preferences-spaces-and-billing"
+      },
+      {
+        "label": "F5",
+        "target": "f5-find-correct-or-undo"
+      },
+      {
+        "label": "F7.5–F7.7",
+        "target": "f7-preferences-spaces-and-billing"
+      }
+    ],
+    "source": "sources/journey.json",
+    "output": "rendered/atlas.html#fig-journey-plan",
+    "alt": "Compare aim, action, touchpoint, likely friction, response, and success for Plan, Correct, Share.",
+    "caption": "Plan and share without mistaking a forecast or a Space for your personal ledger. Possible friction is a hypothesis, not observed research."
+  },
+  {
+    "id": "journey-leave",
+    "title": "10–11 · Top up or leave",
+    "type": "journey-detail",
+    "section": "§3 · Journey map",
+    "family": "Journey detail",
+    "requirements": [
+      {
+        "label": "§3 · Journey map",
+        "target": "journey-map"
+      },
+      {
+        "label": "F7.8",
+        "target": "f7-preferences-spaces-and-billing"
+      },
+      {
+        "label": "F8",
+        "target": "f8-leave-safely"
+      }
+    ],
+    "source": "sources/journey.json",
+    "output": "rendered/atlas.html#fig-journey-leave",
+    "alt": "Compare aim, action, touchpoint, likely friction, response, and success for Top up, Leave.",
+    "caption": "Buying credits is conditional. Disconnecting or logging out preserves Google files. Possible friction is a hypothesis, not observed research."
+  },
+  {
+    "id": "entry",
+    "title": "From public site to a confirmed Home",
+    "type": "flow",
+    "section": "§4 · End-to-end flow",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F1",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      },
+      {
+        "label": "F2.8, F2.10",
+        "target": "f2-record-money-and-understand-the-result"
+      },
+      {
+        "label": "US-10, US-13",
+        "target": "epic-e3-home-and-monitoring"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-entry",
+    "alt": "Marketing links to Web or Android. Authenticate, select or create owned workbook, create first account if needed, read workspace, then show Home. Denial and failed reads do not show example data.",
+    "caption": "The main path ends at Home only after the user has a valid session, an explicitly selected workbook, and a confirmed read."
+  },
+  {
+    "id": "home-paths",
+    "title": "Where to go after Home",
+    "type": "tree",
+    "section": "§4 · End-to-end flow",
+    "family": "Navigation",
+    "requirements": [
+      {
+        "label": "§4 · Task-by-task paths",
+        "target": "task-by-task-paths-and-branches"
+      },
+      {
+        "label": "§8 · Screens",
+        "target": "8-screens-and-routes"
+      }
+    ],
+    "source": "sources/orientation.json",
+    "output": "rendered/atlas.html#fig-home-paths",
+    "alt": "From confirmed Home, first understand balances and spending, then plan bills or savings, record or correct money, or open settings and sharing.",
+    "caption": "Start with what is true about your money. Use the task links to plan, record or make a correction. This is a product map, not a promise of a direct tap or release approval."
+  },
+  {
+    "id": "money-outcomes",
+    "title": "What moves, and what stays put",
+    "type": "money",
+    "section": "§4 · Core money outcomes",
+    "family": "Financial outcomes",
+    "requirements": [
+      {
+        "label": "§4 · Core money outcomes",
+        "target": "core-money-outcomes"
+      },
+      {
+        "label": "F2.5–F2.6",
+        "target": "f2-record-money-and-understand-the-result"
+      },
+      {
+        "label": "F5.3",
+        "target": "f5-find-correct-or-undo"
+      },
+      {
+        "label": "F6.1–F6.2",
+        "target": "f6-transfer-save-and-pay-bills"
+      }
+    ],
+    "source": "sources/money.json",
+    "output": "rendered/atlas.html#fig-money-outcomes",
+    "alt": "Starting Cash Rp100,000. Expense lowers it to Rp80,000, income raises it to Rp90,000, transfer moves Rp5,000 to Savings, and correcting lunch to Rp18,000 leaves Cash Rp87,000. Total funds and spending are calculated side by side.",
+    "caption": "Each row starts from the previous row’s values. Expense increases spending; moving money to savings does not."
+  },
+  {
+    "id": "receipt-story",
+    "title": "Taking the photo does not spend any money",
+    "type": "story",
+    "section": "§5 · Receipt approval",
+    "family": "Illustrative storyboard",
+    "requirements": [
+      {
+        "label": "F3",
+        "target": "f3-capture-a-receipt-now-review-it-later"
+      },
+      {
+        "label": "US-18–US-24 · Receipts",
+        "target": "epic-e5-receipts"
+      },
+      {
+        "label": "§13 · Live receipt gate",
+        "target": "channel-gates"
+      }
+    ],
+    "source": "sources/receipt.json",
+    "output": "rendered/atlas.html#fig-receipt-story",
+    "alt": "Rani captures lunch from camera or gallery. Pending and review leave Cash at Rp100,000. After she approves and the write is confirmed, there is one expense and Cash is Rp80,000.",
+    "caption": "Rani’s Cash stays at Rp100,000 while her Rp20,000 lunch receipt is pending. One confirmed approval changes it to Rp80,000."
+  },
+  {
+    "id": "receipt-ocr",
+    "title": "Read the receipt, fill the form, then ask for approval",
+    "type": "flow",
+    "section": "§6 · F3 · Extraction reuse",
+    "family": "Production release scope · Integration unverified",
+    "requirements": [
+      {"label":"Extraction reuse and release boundary","target":"receipt-extraction-reuse"},
+      {"label":"F3 · Receipt review","target":"f3-capture-a-receipt-now-review-it-later"},
+      {"label":"SHIP-02 · Open","target":"channel-gates"}
+    ],
+    "source": "sources/receipt.json",
+    "output": "rendered/atlas.html#fig-receipt-ocr",
+    "alt": "Existing OCR reads the photo and checks extracted values. This release must prefill the editable pending review. Only explicit approval via the connected ledger can create one expense.",
+    "caption": "Reuse the old automatic prefill, not the old receipt-to-rows write. The current connected path still uses manual review."
+  },
+  {
+    "id": "nextjs-receipt-scan",
+    "title": "How Next.js reads and checks a receipt",
+    "type": "flow",
+    "section": "§9 · Next.js receipt extraction and verification",
+    "family": "API and provider flow · Production release scope",
+    "requirements": [
+      {"label":"Existing Next.js API and connected boundary","target":"nextjs-receipt-extraction-and-verification"},
+      {"label":"F3 · Review and approval","target":"receipt-extraction-reuse"},
+      {"label":"SHIP-02 · Preview evidence","target":"channel-gates"}
+    ],
+    "source": "sources/receipt.json",
+    "output": "rendered/atlas.html#fig-nextjs-receipt-scan",
+    "alt": "Next.js accepts the receipt image. PaddleOCR reads text, DeepSeek structures it, and a verifier checks it. DeepSeek Vision can run in parallel, reread weak results, or act as a fallback before Gemini. The connected flow must return a user-scoped review draft without writing money or exposing raw debug data.",
+    "caption": "Reuse the deployed reader. The provider flow produces editable values and flags; financial approval is a separate ledger command."
+  },
+  {
+    "id": "receipt-capture",
+    "title": "Capture and review: photo first, no expense",
+    "type": "lanes",
+    "section": "§5 · Receipt approval",
+    "family": "Responsibility handoffs",
+    "requirements": [
+      {
+        "label": "F3.1–F3.6, F3.9",
+        "target": "f3-capture-a-receipt-now-review-it-later"
+      },
+      {
+        "label": "§5 · Receipt reference table",
+        "target": "5-receipt-approval-swimlane"
+      },
+      {
+        "label": "Sign-in, workbook, and load setup",
+        "target": "fig-setup"
+      }
+    ],
+    "source": "sources/receipt.json",
+    "output": "rendered/atlas.html#fig-receipt-capture",
+    "alt": "The user chooses a photo; Expo checks permission and strips metadata; ZIPPP binds the upload; Drive stores the image; operational storage retains scoped retry state; the server returns a pending status to the app for review.",
+    "caption": "Start with a connected workspace. Follow the numbered handoffs from photo choice to a pending item in the Inbox."
+  },
+  {
+    "id": "receipt-approve",
+    "title": "Approval: the Sheet confirms the expense",
+    "type": "lanes",
+    "section": "§5 · Receipt approval",
+    "family": "Responsibility handoffs",
+    "requirements": [
+      {
+        "label": "F3.7–F3.10",
+        "target": "f3-capture-a-receipt-now-review-it-later"
+      },
+      {
+        "label": "NF-REL-01–03",
+        "target": "reliability-and-integrity"
+      },
+      {
+        "label": "SHIP-02",
+        "target": "channel-gates"
+      }
+    ],
+    "source": "sources/receipt.json",
+    "output": "rendered/atlas.html#fig-receipt-approve",
+    "alt": "User approval goes through Expo to ZIPPP. Scoped durable coordination guards the command; Google Sheets stores and reads back one linked expense; server invalidates cache and returns confirmed data to the user.",
+    "caption": "The user crosses the confirmation boundary. A lost reply remains pending; replay and cross-instance coordination still require release proof."
+  },
+  {
+    "id": "setup",
+    "title": "Connect deliberately, then reopen the same workbook",
+    "type": "flow",
+    "section": "§6 · F1",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F1",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      },
+      {
+        "label": "US-06–US-09",
+        "target": "epic-e2-workbook-setup"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-setup",
+    "alt": "Web cookie or verifier-bound Android handoff follows valid Google consent. User chooses owned compatible Sheet or creates one once. Existing tabs stay intact and failed consent or load never shows example figures.",
+    "caption": "Sign-in establishes identity. Workbook ownership and explicit selection are separate checks before any personal balances load."
+  },
+  {
+    "id": "workspace",
+    "title": "A failed read must not look like a zero balance",
+    "type": "states",
+    "section": "§6 · F1",
+    "family": "Workspace states",
+    "requirements": [
+      {
+        "label": "F1.10",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      },
+      {
+        "label": "US-10, US-13",
+        "target": "epic-e3-home-and-monitoring"
+      },
+      {
+        "label": "NF-PRF-02",
+        "target": "performance-and-quota"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-workspace",
+    "alt": "Loading can become ready on successful read, unavailable on first failure, or stale on a later failure with a same-scope snapshot. Retry loads again; changing workspace cannot show old data.",
+    "caption": "Only a previously confirmed snapshot for the same scope can be shown as stale. No snapshot means unavailable. A scope change never reuses old values."
+  },
+  {
+    "id": "manual-entry",
+    "title": "One confirmation saves one manual entry",
+    "type": "flow",
+    "section": "§6 · F2",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F2",
+        "target": "f2-record-money-and-understand-the-result"
+      },
+      {
+        "label": "US-14–US-17",
+        "target": "epic-e4-manual-entry"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-manual-entry",
+    "alt": "Choose entry type, complete fields, save for server validation, and see the confirmed snapshot. No account means Initial setup; invalid form stays open; cancel does not write.",
+    "caption": "Expense reduces the chosen account and counts as spending. Income credits the chosen account without changing spending."
+  },
+  {
+    "id": "statement",
+    "title": "A statement preview is not an import",
+    "type": "flow",
+    "section": "§6 · F4",
+    "family": "Statement states",
+    "requirements": [
+      {
+        "label": "F4",
+        "target": "f4-select-statement-rows-to-import"
+      },
+      {
+        "label": "US-26–US-29",
+        "target": "epic-e6-statements"
+      },
+      {
+        "label": "SHIP-02",
+        "target": "channel-gates"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-statement",
+    "alt": "Validate file and entitlement, preview by user/workbook/account, select new rows, confirm, then recheck duplicate context and normalized statement key. Expired or changed preview requires review again.",
+    "caption": "Select only new, valid rows. On confirmation, ZIPPP rechecks duplicates and the destination before writing."
+  },
+  {
+    "id": "correction",
+    "title": "Correct the saved entry, or explicitly undo it",
+    "type": "flow",
+    "section": "§6 · F5",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F5",
+        "target": "f5-find-correct-or-undo"
+      },
+      {
+        "label": "US-30–US-34",
+        "target": "epic-e7-activity-and-correction"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-correction",
+    "alt": "Find a transaction, view stored details, edit with current version or confirm undo. Moving an expense refunds old account and debits new; undo reverses once.",
+    "caption": "Show the stored values before changing them. A stale edit must not silently overwrite a newer value."
+  },
+  {
+    "id": "move-money",
+    "title": "A transfer moves funds, not spending",
+    "type": "flow",
+    "section": "§6 · F6",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F6.1–F6.2",
+        "target": "f6-transfer-save-and-pay-bills"
+      },
+      {
+        "label": "US-36",
+        "target": "epic-e8-accounts-and-transfers"
+      },
+      {
+        "label": "US-43–US-44",
+        "target": "epic-e10-savings"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-move-money",
+    "alt": "Choose different accounts and sufficient funds. Transfer is between distinct accounts; a contribution moves funds from non-savings to savings. Confirmed balance changes offset one another.",
+    "caption": "Savings contributions are transfers to savings. Neither action is new income or spending."
+  },
+  {
+    "id": "bills",
+    "title": "Scheduling a bill changes the forecast, not Cash",
+    "type": "flow",
+    "section": "§6 · F6",
+    "family": "Bill states",
+    "requirements": [
+      {
+        "label": "F6.3–F6.6",
+        "target": "f6-transfer-save-and-pay-bills"
+      },
+      {
+        "label": "F7.4",
+        "target": "f7-preferences-spaces-and-billing"
+      },
+      {
+        "label": "US-37–US-42",
+        "target": "epic-e9-cash-flow-and-bills"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-bills",
+    "alt": "Schedule or edit unpaid bill without a transaction. Select account and confirm payment to write one expense. Reject stale edits and insufficient funds; optional Android reminders are not proof of delivery.",
+    "caption": "Mark paid is a separate, confirmed expense. The next monthly occurrence is scheduled only once."
+  },
+  {
+    "id": "space-access",
+    "title": "An invitation opens a Space, not a personal workbook",
+    "type": "flow",
+    "section": "§6 · F7",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F7.5–F7.7",
+        "target": "f7-preferences-spaces-and-billing"
+      },
+      {
+        "label": "US-48–US-52",
+        "target": "epic-e12-spaces"
+      },
+      {
+        "label": "Open decision 11",
+        "target": "14-open-decisions"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-space-access",
+    "alt": "Owner creates Space and sends expiring invite; mate signs in and accepts valid invite; owner and member actions are authorized for shared assets/goals only. No private Sheet or Drive access.",
+    "caption": "The invite shares access only to permitted Space records. The server checks membership and role on every Space action."
+  },
+  {
+    "id": "billing",
+    "title": "Only confirmed Web payment grants credit",
+    "type": "flow",
+    "section": "§12 · Billing",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F7.8",
+        "target": "f7-preferences-spaces-and-billing"
+      },
+      {
+        "label": "§12 · Existing billing contract",
+        "target": "existing-billing-contract"
+      },
+      {
+        "label": "NF-REL-04",
+        "target": "reliability-and-integrity"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-billing",
+    "alt": "Approved Web entry point uses existing server order flow; authoritative confirmation gates idempotent grants and spending remains atomic. Canceled/unconfirmed orders grant nothing; no native checkout.",
+    "caption": "Existing provider and entitlement contracts stay on the server. Beta top-up visibility is still an owner question."
+  },
+  {
+    "id": "disconnect",
+    "title": "Leave the session or link, keep the Google files",
+    "type": "flow",
+    "section": "§6 · F8",
+    "family": "Access states",
+    "requirements": [
+      {
+        "label": "F8",
+        "target": "f8-leave-safely"
+      },
+      {
+        "label": "US-56–US-57",
+        "target": "epic-e14-leave"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-disconnect",
+    "alt": "Settings leads to disconnect or logout. Clear appropriate matching link/session data, cache, previews and identity-scoped drafts; preserve Sheet rows and Drive photos. Revoked device cannot restore; sign in or reconnect when returning.",
+    "caption": "Disconnect unlinks the selected workbook. Logout ends the session. Both protect the next user from seeing old financial state."
+  },
+  {
+    "id": "admin",
+    "title": "Operators manage invitations and credits, not personal data",
+    "type": "flow",
+    "section": "§6 · F9",
+    "family": "Workflow",
+    "requirements": [
+      {
+        "label": "F9",
+        "target": "f9-admin-and-operator"
+      },
+      {
+        "label": "US-66–US-69",
+        "target": "epic-e17-operator"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-admin",
+    "alt": "Only authorized operators can create one-time email-bound tester invites or grant credits by idempotency key. A reason adds one notice and sends email; email failure does not block grant. No operator Sheet or Drive access.",
+    "caption": "Administrative permission is checked on the server. Non-admins get 404, including signed-out requests."
+  },
+  {
+    "id": "retry",
+    "title": "An uncertain reply is not a confirmed write",
+    "type": "states",
+    "section": "§9 · Request integrity",
+    "family": "Write states",
+    "requirements": [
+      {
+        "label": "NF-REL-01–03",
+        "target": "reliability-and-integrity"
+      },
+      {
+        "label": "US-58–US-60",
+        "target": "epic-e15-reliability"
+      },
+      {
+        "label": "SHIP-02",
+        "target": "channel-gates"
+      }
+    ],
+    "source": "sources/flows.json",
+    "output": "rendered/atlas.html#fig-retry",
+    "alt": "After a lost reply the app stays pending. Same scope, key and fingerprint can replay confirmed result; changed fingerprint or wrong scope is rejected. If required coordination is unsafe, fail closed.",
+    "caption": "Retry the same operation on the same user and workbook; never apply its effect twice."
+  },
+  {
+    "id": "prototype-home",
+    "title": "From Today to the money decisions that matter",
+    "type": "prototype",
+    "section": "§1 · Start here",
+    "family": "Primary design reference · Prototype screenshots",
+    "requirements": [
+      {"label":"§8 · All 30 prototype screens","target":"prototype-relationship-and-limits"},
+      {"label":"US-10–US-13 · Home and monitoring","target":"epic-e3-home-and-monitoring"},
+      {"label":"F6 · Transfer, save and pay bills","target":"f6-transfer-save-and-pay-bills"}
+    ],
+    "source": "sources/orientation.json",
+    "output": "rendered/atlas.html#fig-prototype-home",
+    "alt": "Three actual prototype screens: Today shows spending and what is due; Money groups balances, savings and spending; Cash flow helps plan for upcoming bills.",
+    "caption": "The prototype starts from everyday questions, not from the camera. The screenshots show illustrative data; Expo’s navigation and release scope are separate."
+  },
+  {
+    "id": "sitemap",
+    "title": "Public routes and connected screen groups",
+    "type": "tree",
+    "section": "§8 · Screens and routes",
+    "family": "Screen sitemap",
+    "requirements": [
+      {
+        "label": "§8 · Screen and route inventory",
+        "target": "8-screens-and-routes"
+      },
+      {
+        "label": "F1",
+        "target": "f1-connect-a-sheet-and-reopen-a-workspace"
+      },
+      {
+        "label": "F7",
+        "target": "f7-preferences-spaces-and-billing"
+      },
+      {
+        "label": "F9",
+        "target": "f9-admin-and-operator"
+      }
+    ],
+    "source": "sources/orientation.json",
+    "output": "rendered/atlas.html#fig-sitemap",
+    "alt": "Public Next routes and separate operator, Space, and Web top-up routes sit apart from connected Expo. The app groups core screens under Home, receipt tasks under Capture, and Bill and Goal under Cash flow; setup hides bottom navigation.",
+    "caption": "Route families are separate from in-app screens. The app uses bottom tabs on mobile and a sidebar when wide."
+  },
+  {
+    "id": "release",
+    "title": "Evidence advances; it does not authorize release",
+    "type": "strata",
+    "section": "§13 · Evidence and release gates",
+    "family": "Evidence and permission",
+    "requirements": [
+      {
+        "label": "§13 · Channel gates",
+        "target": "channel-gates"
+      },
+      {
+        "label": "§13 · Milestone evidence",
+        "target": "milestone-evidence-do-not-overstate"
+      },
+      {
+        "label": "§1 · Current decisions",
+        "target": "current-decisions"
+      }
+    ],
+    "source": "sources/orientation.json",
+    "output": "rendered/atlas.html#fig-release",
+    "alt": "Local fixture, connected development, and local Web candidate are evidence, not rollout permissions. SHIP-02 plus owner approval gates invite-only Web; SHIP-03 on signed physical Android is separate; public Web requires SHIP-04 public conditions and separate owner approval.",
+    "caption": "Invite-only Web is the first target. It does not wait for Android. Android and public Web each need their own decision and required proof."
+  },
+  {
+    "id": "system-context",
+    "title": "Customers own their files; ZIPPP coordinates access",
+    "type": "eraser",
+    "section": "§9 · System boundary",
+    "family": "Systems and ownership",
+    "requirements": [
+      {
+        "label": "§9 · System boundary",
+        "target": "system-boundary"
+      },
+      {
+        "label": "NF-PRV-01",
+        "target": "privacy"
+      }
+    ],
+    "source": "sources/systems.json",
+    "output": "rendered/system-context.png",
+    "alt": "System context. Public marketing links to ZIPPP, and a customer uses the connected app. ZIPPP delegates consent to Google OAuth, reads and writes the customer’s Google Sheet, and stores receipt images in the customer’s Drive.",
+    "caption": "The customer’s files are the durable record. Public marketing and simulated environments do not carry connected balances."
+  },
+  {
+    "id": "services",
+    "title": "Application clients, API, and storage boundaries",
+    "type": "eraser",
+    "section": "§9 · System boundary",
+    "family": "Systems and ownership",
+    "requirements": [
+      {
+        "label": "§9 · Technology and service boundaries",
+        "target": "technology-and-service-boundaries"
+      },
+      {
+        "label": "§9 · Operational data",
+        "target": "operational-data-and-environment"
+      },
+      {
+        "label": "Open decision 11",
+        "target": "14-open-decisions"
+      }
+    ],
+    "source": "sources/systems.json",
+    "output": "rendered/services.png",
+    "alt": "Expo Web and Android connect to Next.js. Server checks identity, ownership, entitlement and roles. Google Sheets and Drive are on the user-owned side; scoped operational state, Space, and billing are separate ZIPPP records.",
+    "caption": "The API enforces the workbook, Space, and entitlement boundaries. Only the user’s Sheet is authoritative for accepted personal money."
+  },
+  {
+    "id": "command",
+    "title": "From confirmed intent to a canonical read-back",
+    "type": "eraser",
+    "section": "§9 · Main request path",
+    "family": "Systems and ownership",
+    "requirements": [
+      {
+        "label": "§9 · Main request path",
+        "target": "main-request-path"
+      },
+      {
+        "label": "NF-REL-01–03",
+        "target": "reliability-and-integrity"
+      },
+      {
+        "label": "Retry transitions",
+        "target": "fig-retry"
+      }
+    ],
+    "source": "sources/systems.json",
+    "output": "rendered/command.png",
+    "alt": "The Expo command enters Next.js, which authenticates and binds the user and workbook, checks ownership, entitlement, version and operation fingerprint, and requires safe coordination before a RAW write. The Sheet is read back, cache refreshed or invalidated, and a confirmed snapshot returned.",
+    "caption": "Validation and safe coordination precede the write. A lost reply stays pending until the same scoped operation is resolved."
+  },
+  {
+    "id": "workbook",
+    "title": "The personal workbook: how records link",
+    "type": "eraser",
+    "section": "§9 · Workbook data model",
+    "family": "Systems and ownership",
+    "requirements": [
+      {
+        "label": "§9 · Exact workbook columns",
+        "target": "personal-workbook-data-model"
+      },
+      {
+        "label": "F3.10",
+        "target": "f3-capture-a-receipt-now-review-it-later"
+      },
+      {
+        "label": "F4.4–F4.6",
+        "target": "f4-select-statement-rows-to-import"
+      },
+      {
+        "label": "F6.1, F6.4",
+        "target": "f6-transfer-save-and-pay-bills"
+      }
+    ],
+    "source": "sources/systems.json",
+    "output": "rendered/workbook.png",
+    "alt": "Crow’s-foot ERD. A transaction has one source or selected account and zero or one transfer destination. A receipt and transaction are optionally paired. A payment may link to one bill; a monthly payment may reference its next bill. Receipt photo is optional in Drive; statement rows are deduplicated by statement key.",
+    "caption": "Accounts and transactions are central. Receipts and bills link only where applicable; a statement row is input, not a stored tab."
+  },
+  {
+    "id": "space-model",
+    "title": "Space records sit outside the personal workbook",
+    "type": "strata",
+    "section": "§9 · Space data model",
+    "family": "Separate server records",
+    "requirements": [
+      {
+        "label": "F7.5–F7.7",
+        "target": "f7-preferences-spaces-and-billing"
+      },
+      {
+        "label": "Open decision 11",
+        "target": "14-open-decisions"
+      }
+    ],
+    "source": "sources/orientation.json",
+    "output": "rendered/atlas.html#fig-space-model",
+    "alt": "SpaceRecord is associated with members, invites, and permitted assets and goals. There is no relationship that grants access to personal transactions, Sheets, or Drive.",
+    "caption": "Membership and invitations scope access to a Space. The policy boundary around shared asset/goal records remains an open decision."
+  },
+  {
+    "id":"money-cards-sketch", "title":"Money: from similar rows to clear categories", "type":"mockup",
+    "section":"§14 · Feedback sketches", "family":"Sketch 1 · Bagas feedback · Points 1, 2, 6",
+    "requirements":[{"label":"Bagas’s Money feedback","target":"feedback-money-cash-and-restarting"}],
+    "source":"sources/feedback-mockups.json", "output":"rendered/atlas.html#fig-money-cards-sketch",
+    "alt":"Before: wallet balance, forecast, savings and spending have similar rows. After: the wallet balance stays prominent; available money and spending have separate cards; savings appears separately outside the cycle.",
+    "caption":"Keep the wallet balance as the headline. Make forecast, spending and savings answer separate questions."
+  },
+  {
+    "id":"cycle-picker-sketch", "title":"Switch the period without changing today’s balance", "type":"mockup",
+    "section":"§14 · Feedback sketches", "family":"Sketch 2 · Bagas feedback · Point 3",
+    "requirements":[{"label":"Bagas’s cycle feedback","target":"feedback-money-cash-and-restarting"}],
+    "source":"sources/feedback-mockups.json", "output":"rendered/atlas.html#fig-cycle-picker-sketch",
+    "alt":"A period picker can switch from this cycle to a previous cycle or month. Example spending totals change; today’s wallet balance remains the same.",
+    "caption":"Show which numbers belong to a selected period and which still describe today. This is one possible design."
+  },
+  {
+    "id":"bills-forecast-sketch", "title":"Show the bills behind money left to use", "type":"mockup",
+    "section":"§14 · Feedback sketches", "family":"Sketch 3 · Bagas feedback · Points 4, 5",
+    "requirements":[{"label":"Bagas’s forecast feedback","target":"feedback-money-cash-and-restarting"}],
+    "source":"sources/feedback-mockups.json", "output":"rendered/atlas.html#fig-bills-forecast-sketch",
+    "alt":"Across wallets now: Rp2,840,000. Electricity and internet total Rp800,000. The forecast leaves Rp2,040,000 until payday. Scheduled bills are not confirmed expenses.",
+    "caption":"Put the subtraction where the forecast is shown. Let the reader open the exact bills included."
+  },
+  {
+    "id":"wallet-history-sketch", "title":"Follow Cash from wallet to transaction", "type":"mockup",
+    "section":"§14 · Feedback sketches", "family":"Sketch 4 · Bagas feedback · Points 7, 9",
+    "requirements":[{"label":"Bagas’s wallet and edit feedback","target":"feedback-money-cash-and-restarting"}],
+    "source":"sources/feedback-mockups.json", "output":"rendered/atlas.html#fig-wallet-history-sketch",
+    "alt":"Choose Cash, open activity filtered to Cash, then inspect one transaction. Edit wallet remains separate. Date and time editing is a reported gap to verify.",
+    "caption":"Make it easy to see recorded Cash activity before changing a balance. Check the reported date and time issue separately."
+  },
+  {
+    "id":"cash-reset-sketch", "title":"Restart after a gap without inventing purchases", "type":"mockup",
+    "section":"§14 · Feedback sketches", "family":"Sketch 5 · Bagas feedback · Point 8",
+    "requirements":[{"label":"Bagas’s reconciliation feedback","target":"feedback-money-cash-and-restarting"}],
+    "source":"sources/feedback-mockups.json", "output":"rendered/atlas.html#fig-cash-reset-sketch",
+    "alt":"Example: Cash has Rp100,000 recorded but only Rp70,000 counted. Review the Rp30,000 difference, then optionally confirm a neutral adjustment. Reporting treatment is undecided.",
+    "caption":"A counted balance can help someone start again. It does not tell ZIPPP which purchases happened."
+  },
+  {
+    "id":"gentle-reminder-sketch", "title":"Offer a reminder without making it an obligation", "type":"mockup",
+    "section":"§14 · Feedback sketches", "family":"Sketch 6 · Adit’s idea · Point 10",
+    "requirements":[{"label":"Reminder idea and feedback","target":"feedback-money-cash-and-restarting"}],
+    "source":"sources/feedback-mockups.json", "output":"rendered/atlas.html#fig-gentle-reminder-sketch",
+    "alt":"Example of optional reminder settings and a simple invitation to check in. Start off; let users opt in, dismiss or disable reminders. No streak or penalty.",
+    "caption":"Adit’s follow-up idea: invite someone to return, without implying that they failed by taking a break."
+  }
+]

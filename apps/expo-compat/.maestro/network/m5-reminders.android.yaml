@@ -1,0 +1,29 @@
+# M5: a bill with a reminder, then notifications on (Android permission prompt). Starts on Home.
+appId: com.anonymous.zipppexpocompat
+name: M5 reminders - bill with reminder, allow notifications
+---
+- tapOn: '^Cash flow$'
+- tapOn: '^Add a bill or invoice$'
+- tapOn: '^Payment$'
+- inputText: 'Internet'
+- tapOn: '^Amount$'
+- inputText: '280000'
+- tapOn: '^Due date$'
+- inputText: ${new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10)}
+- pressKey: Enter
+- tapOn: '^Save bill$'
+- extendedWaitUntil:
+    visible: '^Internet$'
+    timeout: 30000
+- tapOn:
+    id: 'header-settings'
+- tapOn: '^Toggle notifications$'
+- extendedWaitUntil:
+    visible: '^Allow$|^Reminders arrive at 9:00.*'
+    timeout: 20000
+- tapOn:
+    text: '^Allow$'
+    optional: true
+- extendedWaitUntil:
+    visible: '^Reminders arrive at 9:00.*'
+    timeout: 30000

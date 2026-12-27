@@ -1,0 +1,70 @@
+# Passed on emulator-5554 2026-11-24 (uploads: 1, one Receipts row). Logic also unit-tested in tests/upload-once.test.mjs.
+# Start connected-ledger-fixture.mjs with FAIL_RECEIPT_PHOTO_ONCE=1 AUTO_APPROVE=1, push a JPEG to /sdcard/Pictures, then run this flow;
+# /results must show uploads: 1 and one Receipts row.
+appId: com.anonymous.zipppexpocompat
+name: Photo retry reuses the Drive upload
+---
+- extendedWaitUntil:
+    visible: '^Sign in with Google$'
+    timeout: 180000
+- tapOn: '^Sign in with Google$'
+# The fixture runs with AUTO_APPROVE=1: opening the page approves it. Come back and use the manual check.
+- extendedWaitUntil:
+    notVisible: '^Sign in with Google$'
+    timeout: 20000
+    optional: true
+- launchApp:
+    appId: com.anonymous.zipppexpocompat
+    stopApp: false
+- extendedWaitUntil:
+    visible: '^I finished signing in$|^Create my Sheet$'
+    timeout: 60000
+- tapOn:
+    text: '^I finished signing in$'
+    optional: true
+- extendedWaitUntil:
+    visible: '^Create my Sheet$'
+    timeout: 60000
+- tapOn: '^Create my Sheet$'
+- extendedWaitUntil:
+    visible: '^Set up my money$'
+    timeout: 30000
+- tapOn: '^Set up my money$'
+- tapOn: '^Account name$'
+- inputText: 'BCA'
+- tapOn: '^Opening balance$'
+- inputText: '500000'
+- pressKey: Enter
+- tapOn: '^Add account and continue$'
+- extendedWaitUntil:
+    visible: '^Spent today$'
+    timeout: 30000
+- tapOn: '^Capture / record$'
+- tapOn: '^Choose photo$'
+- extendedWaitUntil:
+    visible: 'Photo taken.*'
+    timeout: 20000
+- tapOn:
+    text: 'Photo taken.*'
+    index: 0
+# The picker sometimes opens a preview first.
+- tapOn:
+    text: '^Select$'
+    optional: true
+- extendedWaitUntil:
+    visible: '^This change wasn’t saved to your Google Sheet.*'
+    timeout: 30000
+- tapOn: '^Choose photo$'
+- extendedWaitUntil:
+    visible: 'Photo taken.*'
+    timeout: 20000
+- tapOn:
+    text: 'Photo taken.*'
+    index: 0
+# The picker sometimes opens a preview first.
+- tapOn:
+    text: '^Select$'
+    optional: true
+- extendedWaitUntil:
+    visible: '^1 awaiting review$'
+    timeout: 30000

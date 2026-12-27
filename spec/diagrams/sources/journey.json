@@ -1,0 +1,208 @@
+{
+  "journey": {
+    "groups": [
+      {"label": "Start", "detail": "journey-start", "stops": [
+        {"n": 1, "screens": [], "note": "The public site and invite link sit outside the prototype."},
+        {"n": 2, "screens": ["welcome"], "note": "The Google button opens a sample Sheet picker. No Google sign-in runs."},
+        {"n": 3, "screens": ["choose", "setup", "ready", "addaccount"], "note": "Sheet setup is simulated. Add account was captured separately: its entry button is unwired."}
+      ]},
+      {"label": "Record and check", "detail": "journey-record", "stops": [
+        {"n": 4, "screens": ["what", "amount", "income", "capture"], "note": "Manual expenses, income, and receipt capture are separate paths."},
+        {"n": 5, "screens": ["receipts", "review"], "note": "Review uses sample receipts. Approve and discard don’t write to Google."},
+        {"n": 6, "screens": ["home", "money", "accounts", "spending", "activity", "range"], "note": "Today is also the starting point for everyday use. You don’t need to record something first."}
+      ]},
+      {"label": "Plan and share", "detail": "journey-plan", "stops": [
+        {"n": 7, "screens": ["cashflow", "bill", "editbill", "payday", "savings", "addsave", "editgoal"], "note": "Bills, payday, and savings have separate paths. The forecast uses sample amounts."},
+        {"n": 8, "screens": ["transaction", "edittx", "editwallet"], "note": "Open a transaction from Activity or a wallet from Wallet balances."},
+        {"n": 9, "screens": ["space"], "note": "Optional. The invite button shows a message but doesn’t send an invite."}
+      ]},
+      {"label": "Top up or leave", "detail": "journey-leave", "stops": [
+        {"n": 10, "screens": [], "note": "Optional and Web-only. The prototype has no checkout."},
+        {"n": 11, "screens": ["settings", "privacy"], "note": "Sign out returns to Welcome. Disconnect shows a message without changing any files."}
+      ]}
+    ]
+  },
+  "journey-start": {
+    "role": "client",
+    "stages": [
+      {
+        "n": 1,
+        "name": "Discover",
+        "glyph": "globe",
+        "goal": "Decide if ZIPPP is useful and safe.",
+        "action": "Read the public site or open an invite.",
+        "touchpoint": "zippp.link, /id, /?invite=<code>",
+        "friction": "Curiosity about who sees data or asks for bank access.",
+        "response": "Explain ownership and no bank login. Promote only gated features.",
+        "success": "No private data or public link to private Preview.",
+        "refs": [
+          {"label": "F1.1", "target": "f1-connect-a-sheet-and-reopen-a-workspace"},
+          {"label": "F9.3", "target": "f9-admin-and-operator"}
+        ]
+      },
+      {
+        "n": 2,
+        "name": "Sign in",
+        "glyph": "google",
+        "goal": "Sign in without a new password.",
+        "action": "Review Google consent and return.",
+        "touchpoint": "/rn, Google consent, or Android system browser",
+        "friction": "Scope requests may feel unclear or be denied.",
+        "response": "Explain drive.file first. Denial or incomplete consent stays at sign-in.",
+        "success": "A valid session opens the app; no sample account on failure.",
+        "moment": "The user understands consent before granting it.",
+        "refs": [
+          {"label": "F1.2–F1.5", "target": "f1-connect-a-sheet-and-reopen-a-workspace"},
+          {"label": "F1.10", "target": "f1-connect-a-sheet-and-reopen-a-workspace"}
+        ]
+      },
+      {
+        "n": 3,
+        "name": "Set up",
+        "glyph": "googlesheets",
+        "goal": "Start with my own balance.",
+        "action": "Select or explicitly create a Sheet; add a first account.",
+        "touchpoint": "Welcome, Initial setup, /api/ledger/setup",
+        "friction": "Fear of changing an existing Sheet or creating two.",
+        "response": "List only owned compatible Sheets. Reuse the matching create-once claim.",
+        "success": "Same workbook reconnects; no duplicate workbook or sample rows.",
+        "refs": [
+          {"label": "F1.6–F1.10", "target": "f1-connect-a-sheet-and-reopen-a-workspace"}
+        ]
+      }
+    ]
+  },
+  "journey-record": {
+    "role": "action",
+    "stages": [
+      {
+        "n": 4,
+        "name": "Record",
+        "glyph": "wallet",
+        "goal": "Record lunch quickly.",
+        "action": "Save a manual entry or photograph the receipt.",
+        "touchpoint": "Home, Expense/Income, Capture",
+        "friction": "In a hurry; camera might not work.",
+        "response": "Check whole rupiah; cancel writes nothing. Offer manual entry if camera is unavailable.",
+        "success": "A photo leaves Cash at Rp100,000 until approval.",
+        "refs": [
+          {"label": "F2", "target": "f2-record-money-and-understand-the-result"},
+          {"label": "F3", "target": "f3-capture-a-receipt-now-review-it-later"}
+        ]
+      },
+      {
+        "n": 5,
+        "name": "Review",
+        "glyph": "clipboard-check",
+        "goal": "Accept only facts I recognize.",
+        "action": "Check merchant, date, amount, and account.",
+        "touchpoint": "Inbox and Receipt Review",
+        "friction": "Blurry images or unknown fields.",
+        "response": "Leave unknowns blank. Save for later stays pending.",
+        "success": "Approved lunch creates one expense; retry does not debit twice.",
+        "moment": "A lost approval reply does not duplicate the expense.",
+        "refs": [
+          {"label": "F3", "target": "f3-capture-a-receipt-now-review-it-later"}
+        ]
+      },
+      {
+        "n": 6,
+        "name": "Monitor",
+        "glyph": "search",
+        "goal": "Check my balances against my Sheet.",
+        "action": "Open balances, Activity, or details; compare with the Sheet.",
+        "touchpoint": "Home, Activity, Transaction, Accounts",
+        "friction": "Relief if figures match; anxiety if they differ or are stale.",
+        "response": "Show last check. Initial failure is unavailable with Retry; later failure marks scoped old values stale.",
+        "success": "Home, Activity, and the Sheet agree after reload.",
+        "moment": "The first saved balance matches the Sheet.",
+        "refs": [
+          {"label": "F2.8", "target": "f2-record-money-and-understand-the-result"},
+          {"label": "US-10, US-13", "target": "epic-e3-home-and-monitoring"}
+        ]
+      }
+    ]
+  },
+  "journey-plan": {
+    "role": "confirmed",
+    "stages": [
+      {
+        "n": 7,
+        "name": "Plan",
+        "glyph": "calendar-days",
+        "goal": "Know what is due and what remains.",
+        "action": "Set a cycle, plan a bill or savings, or opt in to reminders.",
+        "touchpoint": "Cash flow, Bill, Goal, Android reminders",
+        "friction": "Concern about missing a due date.",
+        "response": "Forecast only until confirmed payment. Reminders are local and opt-in.",
+        "success": "Mark paid writes once; a scheduled reminder is not proof of delivery.",
+        "refs": [
+          {"label": "F6", "target": "f6-transfer-save-and-pay-bills"},
+          {"label": "F7.4", "target": "f7-preferences-spaces-and-billing"}
+        ]
+      },
+      {
+        "n": 8,
+        "name": "Correct",
+        "glyph": "rotate-ccw",
+        "goal": "Fix an amount or account.",
+        "action": "Find a saved entry, inspect it, and edit or confirm undo.",
+        "touchpoint": "Activity and Transaction details",
+        "friction": "Fear of breaking totals.",
+        "response": "Show saved details first. Reject stale versions and refresh.",
+        "success": "Moving an expense refunds the old account and debits the new one.",
+        "refs": [
+          {"label": "F5", "target": "f5-find-correct-or-undo"}
+        ]
+      },
+      {
+        "n": 9,
+        "name": "Share",
+        "glyph": "users",
+        "goal": "Work on household assets or goals safely.",
+        "action": "Create a Space and invite Dimas; Dimas signs in and accepts.",
+        "touchpoint": "Settings, Space, /join",
+        "friction": "Fear of exposing private Activity.",
+        "response": "Explain access before invite; check membership and role on every action.",
+        "success": "Personal Sheet and Drive are not visible to a mate.",
+        "refs": [
+          {"label": "F7.5–F7.7", "target": "f7-preferences-spaces-and-billing"}
+        ]
+      }
+    ]
+  },
+  "journey-leave": {
+    "role": "context",
+    "stages": [
+      {
+        "n": 10,
+        "name": "Top up",
+        "glyph": "coins",
+        "goal": "Add credit only if a paid Web feature is available and approved.",
+        "action": "Open Web top-up and complete the existing order.",
+        "touchpoint": "/topup, order API, credit balance",
+        "friction": "Concern about charges or uncertain payment.",
+        "response": "Credit only on server-confirmed payment. No purchase prompt for unavailable features.",
+        "success": "Canceled or unconfirmed orders grant nothing.",
+        "refs": [
+          {"label": "F7.8", "target": "f7-preferences-spaces-and-billing"}
+        ]
+      },
+      {
+        "n": 11,
+        "name": "Leave",
+        "glyph": "log-out",
+        "goal": "Leave without losing my records.",
+        "action": "Disconnect, log out, or follow separate deletion instructions.",
+        "touchpoint": "Settings and privacy/help",
+        "friction": "Fear of losing files or showing data to the next user.",
+        "response": "Explain what stays. Clear only matching cache, previews, and session/draft state as applicable.",
+        "success": "Sheet rows and Drive photos stay; the next user never sees prior totals or pending writes.",
+        "moment": "Safe disconnection leaves the original Google files intact.",
+        "refs": [
+          {"label": "F8", "target": "f8-leave-safely"}
+        ]
+      }
+    ]
+  }
+}

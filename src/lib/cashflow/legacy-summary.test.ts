@@ -51,3 +51,15 @@ test("formats minor units without losing large amounts or AUD cents", () => {
     assert.match(formatCurrencyTotal({ currency: "AUD", minor: "4250" }, "en-AU"), /42\.50/);
     assert.throws(() => formatCurrencyTotal({ currency: "USD", minor: "1" }, "en-US"));
 });
+
+test("falls back to exact digit grouping when Intl cannot format BigInt (Hermes)", () => {
+    const original = Intl.NumberFormat;
+    (Intl as { NumberFormat: unknown }).NumberFormat = function () { throw new TypeError("BigInt unsupported"); };
+    try {
+        assert.equal(formatCurrencyTotal({ currency: "IDR", minor: "25000" }, "en-US"), "Rp25,000");
+        assert.equal(formatCurrencyTotal({ currency: "IDR", minor: "900719925474099300001" }, "id-ID"), "Rp 900.719.925.474.099.300.001");
+        assert.equal(formatCurrencyTotal({ currency: "AUD", minor: "1250" }, "en-US"), "A$12.50");
+    } finally {
+        (Intl as { NumberFormat: unknown }).NumberFormat = original;
+    }
+});

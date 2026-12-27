@@ -1,0 +1,128 @@
+[
+  {
+    "screen": "welcome",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 5.192,
+    "pixelsOver25": 3.63
+  },
+  {
+    "screen": "setup",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.215,
+    "pixelsOver25": 2.35
+  },
+  {
+    "screen": "home",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.796,
+    "pixelsOver25": 2.65
+  },
+  {
+    "screen": "expense",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.24,
+    "pixelsOver25": 2.05
+  },
+  {
+    "screen": "receipt",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.21,
+    "pixelsOver25": 2.22
+  },
+  {
+    "screen": "inbox",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.238,
+    "pixelsOver25": 2.3
+  },
+  {
+    "screen": "receiptReview",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 3.292,
+    "pixelsOver25": 3.54
+  },
+  {
+    "screen": "income",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 1.89,
+    "pixelsOver25": 1.91
+  },
+  {
+    "screen": "activity",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 3.372,
+    "pixelsOver25": 3.23
+  },
+  {
+    "screen": "transaction",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.895,
+    "pixelsOver25": 2.74
+  },
+  {
+    "screen": "spending",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.634,
+    "pixelsOver25": 2.34
+  },
+  {
+    "screen": "accounts",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 3.477,
+    "pixelsOver25": 2.98
+  },
+  {
+    "screen": "plans",
+    "width": 400,
+    "height": 903,
+    "meanChannelError": 4.821,
+    "pixelsOver25": 4.27
+  },
+  {
+    "screen": "bill",
+    "width": 400,
+    "height": 963,
+    "meanChannelError": 3.509,
+    "pixelsOver25": 3.6
+  },
+  {
+    "screen": "goal",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 3.156,
+    "pixelsOver25": 3.01
+  },
+  {
+    "screen": "coaching",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 2.935,
+    "pixelsOver25": 2.84
+  },
+  {
+    "screen": "settings",
+    "width": 400,
+    "height": 1193,
+    "meanChannelError": 5.076,
+    "pixelsOver25": 4.48
+  },
+  {
+    "screen": "wellbeing",
+    "width": 400,
+    "height": 844,
+    "meanChannelError": 4.023,
+    "pixelsOver25": 3.93
+  }
+]

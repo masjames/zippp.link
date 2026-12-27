@@ -1,0 +1,20 @@
+{
+  "entities": [
+    {"tag":"Shape","id":"app","x":205,"y":20,"width":370,"height":68,"color":"client","texts":[{"text":"**ZIPPP on your phone or laptop**","fontSize":21}]},
+    {"tag":"Shape","id":"server","x":157,"y":123,"width":466,"height":94,"color":"action","texts":[{"text":"**ZIPPP finds your Google Sheet**","fontSize":21},{"text":"The server checks that it’s yours.","fontSize":18}]},
+    {"tag":"Shape","id":"read","x":22,"y":267,"width":348,"height":148,"color":"client","texts":[{"text":"**Look at your money**","fontSize":22},{"text":"Open ZIPPP or tap Refresh. If your Sheet hasn’t changed, show a temporary copy from the server.","fontSize":18}]},
+    {"tag":"Shape","id":"write","x":410,"y":267,"width":348,"height":148,"color":"action","texts":[{"text":"**Change an entry**","fontSize":22},{"text":"**Add** a new expense","fontSize":18},{"text":"**Fix** a saved expense","fontSize":18},{"text":"**Undo** an expense and correct the balance","fontSize":18}]},
+    {"tag":"Shape","id":"fresh","x":22,"y":453,"width":348,"height":126,"color":"client","texts":[{"text":"**Need a fresh copy?**","fontSize":21},{"text":"ZIPPP reads the latest entries from your Sheet and shows them.","fontSize":18}]},
+    {"tag":"Shape","id":"guard","x":410,"y":453,"width":348,"height":126,"color":"ops","texts":[{"text":"**One save at a time**","fontSize":21},{"text":"Proposed: Upstash gives each save a turn. If ZIPPP isn’t sure what saved, it waits and checks.","fontSize":18}]},
+    {"tag":"Shape","id":"sheet","x":157,"y":636,"width":466,"height":110,"color":"confirmed","texts":[{"text":"**Your Google Sheet**","fontSize":24},{"text":"This is where your saved entries live. ZIPPP shows Saved only after confirmation.","fontSize":18}]}
+  ],
+  "connections": [
+    {"from":"app","to":"server","fromPort":"bottom","toPort":"top"},
+    {"from":"server","to":"read","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"server","to":"write","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"read","to":"fresh","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"write","to":"guard","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"fresh","to":"sheet","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"guard","to":"sheet","fromPort":"bottom","toPort":"top","color":"action"}
+  ]
+}

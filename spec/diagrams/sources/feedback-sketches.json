@@ -1,0 +1,115 @@
+{
+  "money-cards-sketch": {
+    "layout":"compare",
+    "panels":[
+      {"tag":"Before · Prototype","title":"Money","blocks":[
+        {"kind":"hero","role":"confirmed","label":"Across 3 wallets","value":"Rp2,840,000"},
+        {"kind":"rows","rows":[
+          {"label":"Wallets","value":"Rp2,840,000"}, {"label":"Left to 25 Dec","value":"Rp2,040,000"}, {"label":"Saved","value":"Rp1,500,000"}, {"label":"Spending","value":"Rp346,000"}
+        ]}
+      ]},
+      {"tag":"After · Concept","title":"Money","blocks":[
+        {"kind":"hero","role":"confirmed","label":"What I have now · Across wallets","value":"Rp2,840,000"},
+        {"kind":"cards","rows":[
+          {"role":"pending","label":"I can use","value":"Rp2,040,000","detail":"Until 25 Dec, after bills"}, {"role":"action","label":"I already spent","value":"Rp346,000","detail":"This cycle"}
+        ]},
+        {"kind":"divider","label":"Set aside · Outside the cycle"},
+        {"kind":"hero","role":"client","label":"Savings","value":"Rp1,500,000"}
+      ]}
+    ],
+    "note":"The numbers didn’t change. The categories and time frames are now easier to tell apart. These amounts are not meant to be added together."
+  },
+  "cycle-picker-sketch": {
+    "layout":"compare",
+    "panels":[
+      {"tag":"1 · Open the period picker","title":"Money · This cycle","blocks":[
+        {"kind":"hero","role":"confirmed","label":"Wallet balance today","value":"Rp2,840,000"},
+        {"kind":"control","role":"client","label":"This cycle ▾"},
+        {"kind":"rows","rows":[{"label":"Spending this cycle","value":"Rp346,000"}]},
+        {"kind":"notice","label":"Picker options","detail":"This cycle · Previous cycle · Choose month"}
+      ]},
+      {"tag":"2 · Choose a previous period","title":"Money · Previous cycle","blocks":[
+        {"kind":"hero","role":"confirmed","label":"Wallet balance today","value":"Rp2,840,000"},
+        {"kind":"control","role":"client","label":"Previous cycle ▾"},
+        {"kind":"rows","rows":[{"label":"Spending last cycle","value":"Rp410,000"}]},
+        {"kind":"notice","label":"Savings are still current","detail":"The period picker is for reviewing past activity; it doesn’t move money."}
+      ]}
+    ],
+    "note":"One possible period rule: switch the activity totals, not today’s balances. Confirm the scope of the picker before building it. No three-number header is assumed."
+  },
+  "bills-forecast-sketch": {
+    "layout":"flow",
+    "panels":[
+      {"tag":"Read the math","title":"Available until 25 Dec","blocks":[
+        {"kind":"rows","rows":[{"label":"Across wallets now","value":"Rp2,840,000"},{"role":"pending","label":"Minus bills due before payday","value":"−Rp800,000"}]},
+        {"kind":"hero","role":"confirmed","label":"Left until 25 Dec","value":"Rp2,040,000"},
+        {"kind":"control","role":"client","label":"See bills included"}
+      ]},
+      {"tag":"Check what’s included","title":"Bills to pay","blocks":[
+        {"kind":"rows","rows":[{"label":"Electricity","detail":"2 Dec · Upcoming","value":"Rp450,000"},{"label":"Internet","detail":"5 Dec · Upcoming","value":"Rp350,000"}]},
+        {"kind":"hero","role":"pending","label":"Included in the forecast","value":"Rp800,000"},
+        {"kind":"notice","label":"Due, not spent","detail":"These are scheduled bills, not confirmed expenses."}
+      ]}
+    ],
+    "note":"The bills view explains why available money is lower than the wallet balance. It doesn’t deduct the bills a second time."
+  },
+  "wallet-history-sketch": {
+    "layout":"flow",
+    "panels":[
+      {"tag":"1 · Choose a wallet","title":"Wallet balances","blocks":[
+        {"kind":"rows","rows":[{"label":"BCA","value":"Bank"},{"label":"GoPay","value":"Wallet"},{"role":"client","label":"Cash","value":"Selected"}]},
+        {"kind":"control","role":"action","label":"View Cash transactions"},
+        {"kind":"notice","label":"Edit wallet is separate","detail":"The pencil still edits wallet details."}
+      ]},
+      {"tag":"2 · Review Cash activity","title":"Activity","blocks":[
+        {"kind":"control","role":"client","label":"Wallet filter: Cash"},
+        {"kind":"rows","rows":[{"label":"Lunch","detail":"Today, 12:10","value":"Rp50,000"},{"label":"Parking","detail":"Yesterday, 17:45","value":"Rp5,000"}]},
+        {"kind":"notice","label":"Open a transaction","detail":"Check one entry without mixing in BCA or GoPay."}
+      ]},
+      {"tag":"3 · Verify date editing","title":"Edit transaction","blocks":[
+        {"kind":"field","role":"client","label":"Account","value":"Cash"},
+        {"kind":"field","role":"pending","label":"Date / time","value":"Check edit access"},
+        {"kind":"notice","label":"Reported by Bagas","detail":"He could change the account but not the date or time. Check both in the prototype and Expo."}
+      ]}
+    ],
+    "note":"Filtering to Cash helps manual reconciliation. Date and time editing are a separate issue to verify, not a promised fix."
+  },
+  "cash-reset-sketch": {
+    "layout":"flow",
+    "panels":[
+      {"tag":"1 · Count","title":"Reconcile Cash","blocks":[
+        {"kind":"rows","rows":[{"label":"Recorded balance","value":"Rp100,000"}]},
+        {"kind":"field","role":"client","label":"Cash counted","value":"Rp70,000"},
+        {"kind":"control","role":"action","label":"Review difference"}
+      ]},
+      {"tag":"2 · Review","title":"Compare balances","blocks":[
+        {"kind":"hero","role":"pending","label":"Difference · Counted cash is lower","value":"Rp30,000"},
+        {"kind":"notice","label":"Not a new purchase","detail":"No merchant, transaction date, or expense category is inferred."},
+        {"kind":"control","role":"action","label":"Confirm adjustment"},
+        {"kind":"control","role":"context","label":"Cancel · No change"}
+      ]},
+      {"tag":"3 · If confirmed","title":"Cash activity","blocks":[
+        {"kind":"rows","rows":[{"label":"Balance adjustment","value":"−Rp30,000"}]},
+        {"kind":"hero","role":"confirmed","label":"Adjusted balance","value":"Rp70,000"},
+        {"kind":"notice","role":"pending","label":"Open: reporting treatment","detail":"Decide how adjustments appear in spending totals before implementation."}
+      ]}
+    ],
+    "note":"Entering a counted balance is a preview. Only explicit confirmation would record the adjustment. The user can move forward without reconstructing every missed purchase."
+  },
+  "gentle-reminder-sketch": {
+    "layout":"compare",
+    "panels":[
+      {"tag":"A · User chooses","title":"Reminder settings","blocks":[
+        {"kind":"notice","label":"A gentle check-in","detail":"Separate from bill reminders."},
+        {"kind":"control","role":"context","label":"Tracking reminder: Off"},
+        {"kind":"notice","role":"client","label":"User can opt in or turn it off","detail":"Permission and frequency would be separate choices."}
+      ]},
+      {"tag":"B · Only if enabled","title":"Example nudge","blocks":[
+        {"kind":"notice","role":"client","label":"Ready to check in?","detail":"Pick up from where you are today."},
+        {"kind":"control","role":"action","label":"Open ZIPPP"},
+        {"kind":"notice","label":"Easy to dismiss or disable","detail":"No lost streak or judgment about missing entries."}
+      ]}
+    ],
+    "note":"Adit’s idea, welcomed by Bagas. A soft notification or subtle app icon cue is for exploration, not current release scope."
+  }
+}

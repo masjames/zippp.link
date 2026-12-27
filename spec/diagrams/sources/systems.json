@@ -1,0 +1,128 @@
+{
+  "system-context": {
+    "diagram": {
+      "entities": [
+        {"tag": "Shape", "id": "site", "x": 24, "y": 24, "width": 245, "height": 94, "color": "context", "texts": [{"text": "**Public site**"}, {"text": "No private balances"}], "icon": "globe"},
+        {"tag": "Shape", "id": "user", "x": 366, "y": 24, "width": 256, "height": 94, "color": "client", "texts": [{"text": "**Customer**"}, {"text": "Uses connected app"}], "icon": "user"},
+        {"tag": "Shape", "id": "app", "x": 350, "y": 174, "width": 288, "height": 96, "color": "action", "texts": [{"text": "**ZIPPP application**"}, {"text": "Private workspace"}], "icon": "layers"},
+        {"tag": "Group", "id": "google", "x": 345, "y": 387, "width": 595, "height": 181, "color": "confirmed", "title": {"text": "User-owned"}},
+        {"tag": "Shape", "id": "oauth", "x": 24, "y": 447, "width": 245, "height": 96, "color": "client", "texts": [{"text": "**Google OAuth**"}, {"text": "Identity and consent"}], "icon": "google"},
+        {"tag": "Shape", "id": "sheets", "x": 366, "y": 447, "width": 256, "height": 96, "color": "confirmed", "texts": [{"text": "**Google Sheets**"}, {"text": "Canonical personal ledger"}], "icon": "googlesheets", "containerId": "google"},
+        {"tag": "Shape", "id": "drive", "x": 657, "y": 447, "width": 256, "height": 96, "color": "confirmed", "texts": [{"text": "**Google Drive**"}, {"text": "Receipt images"}], "icon": "googledrive", "containerId": "google"}
+      ],
+      "connections": [
+        {"from": "site", "to": "app", "fromPort": "bottom", "toPort": "left", "label": "Links to"},
+        {"from": "user", "to": "app", "fromPort": "bottom", "toPort": "top"},
+        {"from": "app", "to": "oauth", "fromPort": "bottom", "toPort": "top", "label": "Authenticate", "points": [{"x":385,"y":270},{"x":385,"y":336},{"x":146,"y":336},{"x":146,"y":447}]},
+        {"from": "app", "to": "sheets", "fromPort": "bottom", "toPort": "top", "label": "Read / write", "points": [{"x":494,"y":270},{"x":494,"y":447}]},
+        {"from": "app", "to": "drive", "fromPort": "bottom", "toPort": "top", "label": "Store photo", "points": [{"x":604,"y":270},{"x":604,"y":336},{"x":785,"y":336},{"x":785,"y":447}]}
+      ]
+    },
+    "equivalent": [
+      {"title": "ZIPPP and the customer", "role": "client", "body": "Public site links to the connected app; it never displays private balances. The customer authorizes access with Google OAuth.", "glyph": "monitor"},
+      {"title": "Canonical financial record", "role": "confirmed", "body": "ZIPPP reads and writes accepted personal records in the customer’s Google Sheet. Receipt images go to the customer’s Drive.", "glyph": "googlesheets"},
+      {"title": "Not connected evidence", "role": "context", "body": "Synthetic fixtures do not use Google. The separate HTML prototype has sample data and simulated handlers, not connected writes.", "glyph": "file-text"}
+    ]
+  },
+  "services": {
+    "diagram": {
+      "entities": [
+        {"tag": "Shape", "id": "web", "x": 150, "y": 26, "width": 244, "height": 78, "color": "client", "texts": [{"text": "**Expo Web · /rn**"}, {"text": "Same-origin session"}], "icon": "expo"},
+        {"tag": "Shape", "id": "android", "x": 532, "y": 26, "width": 244, "height": 78, "color": "client", "texts": [{"text": "**Expo Android**"}, {"text": "Device-bound bearer"}], "icon": "android"},
+        {"tag": "Shape", "id": "api", "x": 332, "y": 176, "width": 270, "height": 100, "color": "action", "texts": [{"text": "**Next.js API**"}, {"text": "Identity, scope, entitlement"}], "icon": "nextdotjs"},
+        {"tag": "Group", "id": "customer", "x": 24, "y": 380, "width": 286, "height": 293, "color": "confirmed", "title": {"text": "User-owned Google files"}},
+        {"tag": "Shape", "id": "sheets", "x": 44, "y": 440, "width": 245, "height": 80, "color": "confirmed", "texts": [{"text": "**Sheets**"}, {"text": "Canonical accepted ledger"}], "icon": "googlesheets", "containerId": "customer"},
+        {"tag": "Shape", "id": "drive", "x": 44, "y": 566, "width": 245, "height": 80, "color": "confirmed", "texts": [{"text": "**Drive**"}, {"text": "Receipt image bytes"}], "icon": "googledrive", "containerId": "customer"},
+        {"tag": "Group", "id": "support", "x": 343, "y": 380, "width": 570, "height": 293, "color": "ops", "title": {"text": "ZIPPP server records · Separate scopes"}},
+        {"tag": "Shape", "id": "ops", "x": 363, "y": 440, "width": 308, "height": 85, "color": "ops", "texts": [{"text": "**Upstash Redis**"}, {"text": "Cache and durable claims"}], "icon": "redis", "containerId": "support"},
+        {"tag": "Shape", "id": "space", "x": 363, "y": 566, "width": 247, "height": 80, "color": "ops", "texts": [{"text": "**Space store**"}, {"text": "Shared assets and goals"}], "icon": "users", "containerId": "support"},
+        {"tag": "Shape", "id": "billing", "x": 633, "y": 566, "width": 258, "height": 80, "color": "ops", "texts": [{"text": "**Credit ledger**"}, {"text": "Server-owned; Web checkout"}], "icon": "coins", "containerId": "support"}
+      ],
+      "connections": [
+        {"to": "api", "color": "context", "fromPort": "bottom", "toPort": "left", "label": "HTTPS JSON", "from": "web"},
+        {"to": "api", "color": "context", "fromPort": "bottom", "toPort": "right", "label": "HTTPS JSON", "from": "android"},
+        {"to": "customer", "color": "context", "fromPort": "bottom", "toPort": "top", "label": "Read / write", "from": "api"},
+        {"to": "support", "color": "context", "fromPort": "bottom", "toPort": "top", "label": "Coordinate", "from": "api"}
+      ]
+    },
+    "equivalent": [
+      {"title": "Expo → Next.js", "role": "client", "body": "Web uses same-origin HTTPS JSON and a secure cookie. Android uses system-browser sign-in and HTTPS JSON with a bearer session. Vercel hosts the existing Web app and Next.js API.", "glyph": "expo"},
+      {"title": "Personal Google data", "role": "confirmed", "body": "Server authenticates, binds the selected workbook, and checks roles or entitlement. The Google adapter reads/writes the Sheet and stores photos in Drive.", "glyph": "googledrive"},
+      {"title": "Operational vs. shared vs. billing", "role": "ops", "body": "Upstash holds encrypted tokens and scoped session/workbook metadata. Disposable cache and temporary previews are separate from durable claims/retry coordination. Space and billing are separate server records; the Space policy boundary remains open.", "glyph": "redis"}
+    ]
+  },
+  "command": {
+    "diagram": {
+      "entities": [
+        {"tag": "Shape", "id": "client", "x": 24, "y": 24, "width": 253, "height": 86, "color": "client", "texts": [{"text": "**1 · Client**"}, {"text": "Confirm and send command"}], "icon": "smartphone"},
+        {"tag": "Shape", "id": "context", "x": 354, "y": 24, "width": 252, "height": 86, "color": "action", "texts": [{"text": "**2 · API context**"}, {"text": "Authenticate; bind workbook"}], "icon": "nextdotjs"},
+        {"tag": "Shape", "id": "guard", "x": 685, "y": 24, "width": 253, "height": 86, "color": "action", "texts": [{"text": "**3 · Validate**"}, {"text": "Authorize; check version"}], "icon": "shield-check"},
+        {"tag": "Shape", "id": "coord", "x": 685, "y": 197, "width": 253, "height": 98, "color": "ops", "texts": [{"text": "**4 · Coordinate**"}, {"text": "Check key and fingerprint"}], "icon": "redis"},
+        {"tag": "Shape", "id": "stop", "x": 354, "y": 197, "width": 252, "height": 98, "color": "blocked", "texts": [{"text": "**Reject write**"}, {"text": "Safe coordination unavailable"}], "icon": "shield-alert"},
+        {"tag": "Shape", "id": "adapter", "x": 685, "y": 378, "width": 253, "height": 98, "color": "action", "texts": [{"text": "**5 · Google adapter**"}, {"text": "Apply and write RAW"}], "icon": "layers"},
+        {"tag": "Shape", "id": "sheet", "x": 354, "y": 378, "width": 252, "height": 98, "color": "confirmed", "texts": [{"text": "**6 · User’s Sheet**"}, {"text": "Canonical rows and _zippp_ops"}], "icon": "googlesheets"},
+        {"tag": "Shape", "id": "reply", "x": 24, "y": 378, "width": 253, "height": 98, "color": "confirmed", "texts": [{"text": "**7 · Confirmed**"}, {"text": "Read back; refresh cache"}], "icon": "badge-check"}
+      ],
+      "connections": [
+        {"to": "context", "color": "context", "fromPort": "right", "toPort": "left", "from": "client"},
+        {"to": "guard", "color": "context", "fromPort": "right", "toPort": "left", "from": "context"},
+        {"to": "coord", "color": "context", "fromPort": "bottom", "toPort": "top", "label": "Require safe write", "from": "guard"},
+        {"to": "stop", "color": "blocked", "fromPort": "left", "toPort": "right", "from": "coord"},
+        {"to": "adapter", "color": "context", "fromPort": "bottom", "toPort": "top", "label": "New safe action", "from": "coord"},
+        {"to": "sheet", "color": "context", "fromPort": "left", "toPort": "right", "from": "adapter"},
+        {"from": "sheet", "to": "reply", "fromPort": "left", "toPort": "right"}
+      ]
+    },
+    "equivalent": [
+      {"title": "Authorize before applying", "role": "action", "body": "Bind to the authenticated user’s selected workbook. Validate command, readable structure, version, ownership and any applicable entitlement or role.", "glyph": "shield-check"},
+      {"title": "Coordinate or stop", "role": "ops", "body": "A matching operation key and fingerprint can replay its result; changed fingerprints fail. If safe coordination is unavailable, reject. Apply new commands through the Google adapter with RAW values.", "glyph": "rotate-ccw"},
+      {"title": "Return confirmed data", "role": "confirmed", "body": "Use canonical Sheet read-back, invalidate or refresh scoped cache, then return snapshot and IDs. Current process-local lock/Drive revision check is not sufficient SHIP-02 proof.", "glyph": "googlesheets"}
+    ]
+  },
+  "workbook": {
+    "diagram": {
+      "entities": [
+        {"tag": "Group", "id": "owner", "x": 18, "y": 20, "width": 948, "height": 535, "color": "confirmed", "title": {"text": "Personal Google Sheet · Canonical"}},
+        {
+          "tag": "DatabaseTable",
+          "id": "tx",
+          "x": 348,
+          "y": 100,
+          "width": 270,
+          "color": "confirmed",
+          "label": "Transactions",
+          "fields": [
+            {"name": "ID", "meta": "key"},
+            {"name": "Account ID", "meta": "ref"},
+            {"name": "To account ID", "meta": "ref"},
+            {"name": "Receipt ID", "meta": "ref"},
+            {"name": "Bill ID", "meta": "ref"},
+            {"name": "Next bill ID", "meta": "ref"},
+            {"name": "Statement key", "meta": "dedupe"},
+            {"name": "Version"}
+          ],
+          "icon": "receipt",
+          "containerId": "owner"
+        },
+        {"tag": "DatabaseTable", "id": "acct", "x": 43, "y": 101, "width": 188, "color": "confirmed", "label": "Accounts", "fields": [{"name": "ID", "meta": "key"}, {"name": "Kind"}, {"name": "Balance"}], "icon": "wallet", "containerId": "owner"},
+        {"tag": "DatabaseTable", "id": "rcpt", "x": 735, "y": 189, "width": 205, "color": "confirmed", "label": "Receipts", "fields": [{"name": "ID", "meta": "key"}, {"name": "Transaction ID", "meta": "ref"}, {"name": "Photo", "meta": "Drive ref"}, {"name": "Status"}], "icon": "image", "containerId": "owner"},
+        {"tag": "DatabaseTable", "id": "bill", "x": 43, "y": 360, "width": 188, "color": "confirmed", "label": "Bills", "fields": [{"name": "ID", "meta": "key"}, {"name": "Paid"}, {"name": "Version"}], "icon": "calendar-days", "containerId": "owner"},
+        {"tag": "Shape", "id": "statement", "x": 348, "y": 590, "width": 270, "height": 92, "color": "context", "texts": [{"text": "**Statement row**"}, {"text": "Not a Sheet tab"}], "icon": "file-spreadsheet"},
+        {"tag": "Shape", "id": "photo", "x": 720, "y": 590, "width": 234, "height": 92, "color": "confirmed", "texts": [{"text": "**Drive photo**"}, {"text": "Optional file link"}], "icon": "googledrive"}
+      ],
+      "connections": [
+        {"tag": "DatabaseRelationship", "from": "acct", "to": "tx", "startArrowhead": "crowFootOnlyOne", "endArrowhead": "crowFootZeroOrMany", "fromField": "ID", "toField": "Account ID"},
+        {"from": "acct", "to": "tx", "fromPort": "bottom", "toPort": "left", "toField": "To account ID", "startArrowhead": "crowFootZeroOrOne", "endArrowhead": "crowFootZeroOrMany", "points": [{"x":137,"y":256},{"x":137,"y":290},{"x":282,"y":290},{"x":282,"y":236},{"x":348,"y":236}]},
+        {"tag": "DatabaseRelationship", "from": "tx", "to": "rcpt", "startArrowhead": "crowFootZeroOrOne", "endArrowhead": "crowFootZeroOrOne", "fromField": "Receipt ID", "toField": "Transaction ID"},
+        {"tag": "DatabaseRelationship", "from": "tx", "to": "bill", "startArrowhead": "crowFootZeroOrOne", "endArrowhead": "crowFootZeroOrOne", "fromField": "Bill ID", "toField": "ID"},
+        {"from": "statement", "to": "tx", "fromPort": "top", "toPort": "bottom", "lineStyle": "dashed", "label": "Select and import"},
+        {"from": "rcpt", "to": "photo", "fromPort": "bottom", "toPort": "top", "startArrowhead": "crowFootZeroOrOne", "endArrowhead": "crowFootZeroOrOne"}
+      ]
+    },
+    "equivalent": [
+      {"title": "Accounts ↔ Transactions", "role": "confirmed", "body": "Each transaction has one selected/source account. A transfer has one distinct destination; other transactions have none. Either account can appear on zero to many transactions.", "glyph": "wallet"},
+      {"title": "Receipts, bills, and Drive", "role": "confirmed", "body": "Receipt ID and Transaction ID pair optionally; pending receipts have no expense. A receipt may reference a Drive photo. An optional paid bill has one payment; the payment may also point to the next recurring bill.", "glyph": "receipt"},
+      {"title": "Statement input, not a tab", "role": "context", "body": "A statement row can produce at most one transaction through selected import. Statement key deduplicates. Settings, Journal, and _zippp_ops remain in the workbook, as listed in the schema reference.", "glyph": "file-spreadsheet"}
+    ]
+  }
+}

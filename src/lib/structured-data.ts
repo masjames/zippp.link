@@ -1,6 +1,6 @@
 import { businessInfo } from "./business";
 import { COMPETITORS } from "./competitors";
-import { PERSONAS, personaHref } from "./personas";
+import { LISTED_PERSONAS, personaHref } from "./personas";
 import { absoluteUrl, SITE_URL } from "./site";
 import type { Lang, Region } from "./region";
 import type { T } from "./t";
@@ -9,10 +9,7 @@ import type { T } from "./t";
 export function masterJsonLd(t: T, lang: Lang, region: Region) {
     const business = businessInfo();
     const home = region === "id" ? "/id" : "/";
-    const slogan =
-        lang === "id"
-            ? "Hari gini nyatet struk masih manual?"
-            : "You still do manual recap?";
+    const slogan = t("seo.slogan");
     const faqs = [1, 2, 3, 4, 5].map((i) => ({
         "@type": "Question",
         name: t(`landing.faq.q${i}`),
@@ -22,22 +19,7 @@ export function masterJsonLd(t: T, lang: Lang, region: Region) {
         },
     }));
 
-    const featureList =
-        lang === "id"
-            ? [
-                  "Foto nota dan invoice ke Google Sheets",
-                  "Cek dulu sebelum baris dikirim",
-                  "Integrasi Google Sheets dan Google Drive",
-                  "Template pembelian, pengeluaran, penjualan, reimbursement",
-                  "Kredit prabayar",
-              ]
-            : [
-                  "Receipt and invoice photo capture into Google Sheets",
-                  "Human check before rows are appended",
-                  "Google Sheets and Google Drive integration",
-                  "Templates for purchasing, expenses, sales, reimbursement",
-                  "Prepaid credits",
-              ];
+    const featureList = [1, 2, 3, 4, 5].map((n) => t(`seo.feature${n}`));
 
     return {
         "@context": "https://schema.org",
@@ -127,7 +109,7 @@ export function masterJsonLd(t: T, lang: Lang, region: Region) {
             {
                 "@type": "ItemList",
                 name: t("footer.useCases"),
-                itemListElement: PERSONAS.map((p, i) => ({
+                itemListElement: LISTED_PERSONAS.map((p, i) => ({
                     "@type": "ListItem",
                     position: i + 1,
                     name: t(`landing.who.${p.whoKey}.title`),

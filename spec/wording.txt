@@ -12,17 +12,17 @@ Prices are regional: Indonesian copy (id) quotes IDR, English (intl) quotes USD.
 ---
 
 ## meta.title.en
-You still do manual recap? · zippp
+See your money clearly, without budgeting · zippp
 ## meta.title.id
-Hari gini nyatet struk masih manual? · zippp
+Lihat uangmu dengan jelas, tanpa anggaran · zippp
 ## meta.description.en
-Still doing a manual recap into Sheets? Kitchen buys, daily spend, sales notes, reimbursement — photo the paper, rows show up in your Google Sheet.
+Accounts, spending and bills in one calm place, saved in a Google Sheet you own. Start on the web.
 ## meta.description.id
-Hari gini nyatet struk masih manual? Belanja dapur, pengeluaran harian, struk penjualan, reimbursement — foto kertasnya, barisnya langsung di Google Sheet kamu.
+Rekening, pengeluaran, dan tagihan di satu tempat yang tenang, tersimpan di Google Sheet milikmu. Mulai dari web.
 ## meta.ogAlt.en
-zippp — You still do manual recap?
+zippp: See your money clearly, without the work of budgeting.
 ## meta.ogAlt.id
-zippp — Hari gini nyatet struk masih manual?
+zippp: Lihat uangmu dengan jelas, tanpa repot bikin anggaran.
 ## nav.how.en
 How it works
 ## nav.how.id
@@ -54,9 +54,9 @@ Indonesia
 Indonesia
 
 ## landing.hero.title.en
-You still do *manual recap*?
+See your money clearly, *without the work of budgeting.*
 ## landing.hero.title.id
-Hari gini nyatet struk masih *manual*?
+Lihat uangmu dengan jelas, *tanpa repot bikin anggaran.*
 ## landing.hero.title1.en
 You still do *manual recap*?
 ## landing.hero.title1.id
@@ -66,9 +66,9 @@ Hari gini nyatet struk masih *manual*?
 ## landing.hero.title2.id
 
 ## landing.hero.body.en
-Kitchen buys, personal spend, daily sales, reimbursement. Snap the paper — or upload a photo or PDF. Rows land in the Google Sheet you already use.
+Your accounts, spending and bills in one calm place, saved in a Google Sheet you own. Start on the web.
 ## landing.hero.body.id
-Belanja dapur, pengeluaran pribadi, rekap penjualan, reimbursement. Jepret struknya — atau unggah foto atau PDF. Barisnya masuk Google Sheet yang sudah kamu pakai.
+Rekening, pengeluaran, dan tagihan di satu tempat yang tenang, tersimpan di Google Sheet milikmu. Mulai dari web.
 ## landing.hero.cta.en
 Get started
 ## landing.hero.cta.id
@@ -152,13 +152,13 @@ Invite a friend
 ## landing.referral.title.id
 Ajak teman
 ## landing.referral.body.en
-Friend tops up — you get 20% back as credit.
+When a friend tops up, you get 20% back as credit.
 ## landing.referral.body.id
 Teman isi saldo, kamu dapat 20% kredit balik.
 ## landing.referral.soonBody.en
-Invite friends for credit back — coming soon.
+Invite friends for credit back. Coming soon.
 ## landing.referral.soonBody.id
-Ajak teman dapat kredit balik — segera hadir.
+Ajak teman dapat kredit balik. Segera hadir.
 ## common.comingSoon.en
 Coming soon
 ## common.comingSoon.id
@@ -205,41 +205,41 @@ Questions
 ## landing.faq.title.id
 Pertanyaan
 ## landing.faq.q1.en
-Can zippp see my other files?
+Where is my money data stored?
 ## landing.faq.q1.id
-Apakah zippp bisa melihat file saya yang lain?
+Data keuanganku disimpan di mana?
 ## landing.faq.a1.en
-No. zippp only opens the sheet it makes for you.
+In a Google Sheet in your own Google Drive. zippp reads and writes that Sheet when you use the app. Receipt photos go to your Drive too.
 ## landing.faq.a1.id
-Nggak. zippp cuma buka sheet yang dia bikin buat kamu.
+Di Google Sheet di Google Drive kamu sendiri. zippp membaca dan menulis Sheet itu saat kamu memakai aplikasinya. Foto struk juga masuk ke Drive kamu.
 ## landing.faq.q2.en
-What if it reads something wrong?
+Do I need to connect my bank?
 ## landing.faq.q2.id
-Bagaimana jika ada yang salah baca?
+Perlu sambungkan rekening bank?
 ## landing.faq.a2.en
-You check before send. Fix it on the card, or fix it later in the sheet.
+No. You record spending yourself or import a bank statement file. zippp never asks for your bank login.
 ## landing.faq.a2.id
-Kamu cek dulu sebelum kirim. Bisa dibetulkan di kartu, atau nanti di sheet.
+Tidak. Kamu catat sendiri atau impor file mutasi rekening. zippp tidak pernah minta login bank kamu.
 ## landing.faq.q3.en
-Does it work with handwritten notes?
+Does it work on iPhone?
 ## landing.faq.q3.id
-Apakah bisa untuk catatan tulisan tangan?
+Bisa di iPhone?
 ## landing.faq.a3.en
-Printed receipts read best. Messy handwriting is why the check step exists.
+The first release is for the web. Android and iPhone are coming soon.
 ## landing.faq.a3.id
-Struk cetak paling gampang. Tulisan tangan yang jelek ya buat itu ada langkah cek.
+Rilis pertama tersedia di web. Android dan iPhone segera hadir.
 ## landing.faq.q4.en
-Who sees my receipt?
+What if I edit the Sheet myself?
 ## landing.faq.q4.id
-Siapa yang melihat resi saya?
+Kalau aku ubah Sheet-nya sendiri?
 ## landing.faq.a4.en
-The photo goes to Baidu AI Studio (PaddleOCR) to read text, then DeepSeek to structure it. Gemini is the backup if those fail. None of them see your Google account or your sheet. The photo is not kept after the read.
+Keep the ZIPPP tab names and column headers as they are. Avoid editing the Sheet while ZIPPP is saving, and refresh ZIPPP after making changes in Sheets.
 ## landing.faq.a4.id
-Fotonya ke Baidu AI Studio (PaddleOCR) buat dibaca, lalu DeepSeek buat disusun. Gemini cadangan kalau dua itu gagal. Mereka nggak melihat akun Google atau sheet Anda. Setelah dibaca, fotonya nggak disimpan.
+Jangan ubah nama tab dan judul kolom ZIPPP. Hindari mengedit Sheet saat ZIPPP sedang menyimpan, lalu muat ulang ZIPPP setelah mengubah data di Sheets.
 ## landing.foot.title.en
-Save time logging your receipts!
+Start with a Sheet *you own.*
 ## landing.foot.title.id
-Hemat waktu mencatat strukmu!
+Mulai dengan Sheet *milikmu sendiri.*
 ## landing.foot.cta.en
 Sign in with Google
 ## landing.foot.cta.id
@@ -661,6 +661,218 @@ Gagal menyiapkan sheet Anda.
 Sign out
 ## app.auth.signout.id
 Keluar
+## app.native.googleTitle.en
+Connect your Google account
+## app.native.googleTitle.id
+Hubungkan akun Google
+## app.native.googleInstructions.en
+Sign in securely in your browser, then return to ZIPPP.
+## app.native.googleInstructions.id
+Masuk dengan aman di browser, lalu kembali ke ZIPPP.
+## app.native.googleWaiting.en
+Finish signing in in your browser. Return here to check your connection.
+## app.native.googleWaiting.id
+Selesaikan proses masuk di browser. Kembali ke sini untuk memeriksa koneksi.
+## app.native.googleConnected.en
+Google account connected
+## app.native.googleConnected.id
+Akun Google terhubung
+## app.native.oauthReturn.en
+Return to ZIPPP
+## app.native.oauthReturn.id
+Kembali ke ZIPPP
+## app.native.oauthReturnHelp.en
+Continue in the ZIPPP app. This page does not need to stay open.
+## app.native.oauthReturnHelp.id
+Lanjutkan di aplikasi ZIPPP. Halaman ini boleh ditutup.
+## app.native.title.en
+Pair your device
+## app.native.title.id
+Pasangkan perangkat
+## app.native.dev.en
+Local development only. Use a test account.
+## app.native.dev.id
+Khusus pengembangan lokal. Gunakan akun uji.
+## app.native.instructions.en
+Sign in to ZIPPP in the browser and get a pairing code from Settings. Enter the code here.
+## app.native.instructions.id
+Masuk ke ZIPPP di browser dan ambil kode pemasangan dari Pengaturan. Masukkan kodenya di sini.
+## app.native.code.en
+Pairing code
+## app.native.code.id
+Kode pemasangan
+## app.native.pair.en
+Pair device
+## app.native.pair.id
+Pasangkan perangkat
+## app.native.invalidCode.en
+This code is invalid or expired. Get a new one in Settings.
+## app.native.invalidCode.id
+Kode ini tidak valid atau sudah kedaluwarsa. Ambil kode baru di Pengaturan.
+## app.native.checking.en
+Checking this device…
+## app.native.checking.id
+Memeriksa perangkat ini…
+## app.native.connected.en
+Device paired
+## app.native.connected.id
+Perangkat terpasang
+## app.native.createSheetHelp.en
+Create a My spending Sheet in your Google account.
+## app.native.createSheetHelp.id
+Buat Sheet Pengeluaran di akun Google kamu.
+## app.native.sheetExists.en
+This workspace or Sheet name already exists. Check the connection before trying again.
+## app.native.sheetExists.id
+Ruang atau nama Sheet ini sudah ada. Periksa koneksi sebelum mencoba lagi.
+## app.native.reconsent.en
+Grant ZIPPP access to Google Sheets in the browser, then check the connection here.
+## app.native.reconsent.id
+Beri ZIPPP akses ke Google Sheets di browser, lalu periksa koneksinya di sini.
+## app.native.findSheet.en
+Find my sheet
+## app.native.findSheet.id
+Cari sheet saya
+## app.native.noOwnedSheets.en
+No ZIPPP sheets owned by this account are available.
+## app.native.noOwnedSheets.id
+Tidak ada sheet ZIPPP milik akun ini yang tersedia.
+## app.native.sheetUnsupported.en
+This sheet does not have the My spending layout.
+## app.native.sheetUnsupported.id
+Sheet ini tidak menggunakan format Pengeluaran.
+## app.native.sheetMissing.en
+ZIPPP could not find this sheet in your Google account.
+## app.native.sheetMissing.id
+ZIPPP tidak menemukan sheet ini di akun Google kamu.
+## app.native.noSheet.en
+This workspace has no connected Sheet yet.
+## app.native.noSheet.id
+Belum ada Sheet yang terhubung ke ruang ini.
+## app.native.refresh.en
+Check connection
+## app.native.refresh.id
+Periksa koneksi
+## app.native.error.en
+Could not verify this device. Check the local server and try again.
+## app.native.error.id
+Perangkat ini belum bisa diverifikasi. Periksa server lokal, lalu coba lagi.
+## app.native.expenseTitle.en
+Record expense
+## app.native.expenseTitle.id
+Catat pengeluaran
+## app.native.amount.en
+Amount (IDR)
+## app.native.amount.id
+Jumlah (IDR)
+## app.native.merchant.en
+Where (optional)
+## app.native.merchant.id
+Di mana (opsional)
+## app.native.saveExpense.en
+Save to my Sheet
+## app.native.saveExpense.id
+Simpan ke Sheet saya
+## app.native.expenseSaved.en
+Saved to your Sheet.
+## app.native.expenseSaved.id
+Tersimpan di Sheet kamu.
+## app.native.expenseInvalid.en
+Enter a whole amount above zero.
+## app.native.expenseInvalid.id
+Masukkan jumlah bulat di atas nol.
+## app.native.expenseUnconfirmed.en
+We could not confirm this was saved. Try again. It will not be added twice.
+## app.native.expenseUnconfirmed.id
+Kami belum bisa memastikan ini tersimpan. Coba lagi. Catatan tidak akan tercatat dua kali.
+## app.native.noCredits.en
+You have no credits left for new entries.
+## app.native.noCredits.id
+Kredit kamu habis untuk catatan baru.
+## app.native.lastSynced.en
+Updated
+## app.native.lastSynced.id
+Diperbarui
+## app.native.stale.en
+Showing your last saved copy. Your Sheet could not be reached.
+## app.native.stale.id
+Menampilkan salinan terakhir. Sheet kamu belum bisa dijangkau.
+## app.native.disconnect.en
+Disconnect Sheet
+## app.native.disconnect.id
+Putuskan Sheet
+## app.native.disconnectHelp.en
+Your Sheet and receipts stay in your Google account.
+## app.native.disconnectHelp.id
+Sheet dan resi tetap ada di akun Google kamu.
+## app.agent.confirmPress.en
+Allow the assistant to press "{label}"?
+## app.agent.confirmPress.id
+Izinkan asisten menekan "{label}"?
+## app.connect.signInBody.en
+Sign in with Google. Your accounts and spending stay in a Google Sheet you own.
+## app.connect.signInBody.id
+Masuk dengan Google. Akun dan pengeluaranmu tetap di Google Sheet milikmu.
+## app.connect.checkSignIn.en
+I finished signing in
+## app.connect.checkSignIn.id
+Saya sudah masuk
+## app.connect.setupTitle.en
+Choose where to keep your money
+## app.connect.setupTitle.id
+Pilih tempat menyimpan keuanganmu
+## app.connect.setupBody.en
+ZIPPP saves your accounts, spending and plans in a Google Sheet you own.
+## app.connect.setupBody.id
+ZIPPP menyimpan akun, pengeluaran, dan rencanamu di Google Sheet milikmu.
+## app.connect.useExisting.en
+Use {name}
+## app.connect.useExisting.id
+Pakai {name}
+## app.connect.nameLabel.en
+Sheet name
+## app.connect.nameLabel.id
+Nama Sheet
+## app.connect.defaultName.en
+My money
+## app.connect.defaultName.id
+Keuanganku
+## app.connect.create.en
+Create my Sheet
+## app.connect.create.id
+Buat Sheet saya
+## app.connect.createNote.en
+This creates one Google Sheet in your Drive.
+## app.connect.createNote.id
+Ini membuat satu Google Sheet di Drive kamu.
+## app.connect.error.en
+Could not reach ZIPPP. Check your connection and try again.
+## app.connect.error.id
+Tidak dapat terhubung ke ZIPPP. Periksa koneksi, lalu coba lagi.
+## app.connect.unreadable.en
+Your Sheet has a value ZIPPP cannot read in {tab}, row {row}. Fix it in Google Sheets, then refresh.
+## app.connect.unreadable.id
+Ada nilai di Sheet yang tidak bisa dibaca ZIPPP di {tab}, baris {row}. Perbaiki di Google Sheets, lalu muat ulang.
+## app.connect.photoInDrive.en
+Photo saved in your Google Drive.
+## app.connect.photoInDrive.id
+Foto tersimpan di Google Drive kamu.
+## app.native.addPhoto.en
+Add receipt photo
+## app.native.addPhoto.id
+Tambah foto resi
+## app.native.photoAdded.en
+Photo attached. It will be saved to your Drive.
+## app.native.photoAdded.id
+Foto terlampir. Foto akan disimpan di Drive kamu.
+## app.native.removePhoto.en
+Remove photo
+## app.native.removePhoto.id
+Hapus foto
+## app.native.photoInvalid.en
+This photo could not be used. Take a new photo under 5 MB.
+## app.native.photoInvalid.id
+Foto ini tidak bisa dipakai. Ambil foto baru di bawah 5 MB.
 ## app.nav.back.en
 Back
 ## app.nav.back.id
@@ -1065,9 +1277,9 @@ When they top up, you get 20% back in credit.
 ## app.referral.body.id
 Saat mereka isi saldo, Anda dapat 20% kembali dalam kredit.
 ## app.referral.soonBody.en
-Invite friends for credit back — coming soon.
+Invite friends for credit back. Coming soon.
 ## app.referral.soonBody.id
-Ajak teman dapat kredit balik — segera hadir.
+Ajak teman dapat kredit balik. Segera hadir.
 ## app.referral.link.en
 Your invite link
 ## app.referral.link.id
@@ -1126,9 +1338,9 @@ Back to top up
 ## app.qris.backTopup.id
 Kembali ke isi saldo
 ## app.qris.backSnap.en
-Back to Snap
+Back to Home
 ## app.qris.backSnap.id
-Kembali ke Snap
+Kembali ke Beranda
 ## app.invite.mismatch.en
 This invitation is for {email}. Sign out and sign in with that Google account to claim it.
 ## app.invite.mismatch.id
@@ -1931,6 +2143,10 @@ Buat sheet
 Back
 ## app.sheets.name.back.id
 Kembali
+## app.sheets.createUnconfirmed.en
+ZIPPP couldn’t confirm whether the sheet was created. Check your Google Sheets before trying again.
+## app.sheets.createUnconfirmed.id
+ZIPPP belum bisa memastikan sheet sudah dibuat. Periksa Google Sheets sebelum mencoba lagi.
 ## app.sheets.name.duplicate.en
 That name is already used. Pick another.
 ## app.sheets.name.duplicate.id
@@ -2105,9 +2321,9 @@ Pakai struk demo
 ## app.wa.mock.demoPhoto.id
 📷 demo-receipt.jpg
 ## app.wa.mock.fixtureNote.en
-Demo numbers — not from a real photo.
+Demo numbers, not from a real photo.
 ## app.wa.mock.fixtureNote.id
-Angka demo — bukan dari foto asli.
+Angka demo, bukan dari foto asli.
 ## app.wa.mock.discarded.en
 Discarded. Send another photo when ready.
 ## app.wa.mock.discarded.id
@@ -2200,8 +2416,14 @@ Harga
 Pricing
 ## legal.pricing.title.id
 Harga
+## legal.pricing.updated.en
+25 November 2026
+## legal.pricing.updated.id
+25 November 2026
 ## legal.pricing.body.en
-zippp is prepaid. You buy credits, and one credit is one receipt sent to your Google Sheet. Reading a photo is free. A credit is only spent when the rows land in your sheet.
+These credits are for the separate receipt-reading service. The connected personal ledger does not use credits for manual entries, receipt photo review, or statement import. Do not buy credits for those features.
+
+For receipt reading, credits are prepaid. Reading a photo is free. A credit is only spent when the receipt is sent to your Sheet.
 
 # Credits
 
@@ -2228,7 +2450,9 @@ When someone you invite tops up, you receive 20% of their top-up as credit. They
 
 See the [refund policy]({refundHref}).
 ## legal.pricing.body.id
-zippp dibayar di muka. Anda membeli kredit, dan satu kredit berarti satu resi yang dikirim ke Google Sheet Anda. Membaca foto gratis. Kredit hanya terpakai saat barisnya masuk ke sheet.
+Kredit ini untuk layanan pembacaan struk yang terpisah. Pencatatan manual, pemeriksaan foto struk, dan impor mutasi di aplikasi keuangan pribadi tidak memakai kredit. Anda tidak perlu membeli kredit untuk fitur tersebut.
+
+Kredit untuk pembacaan struk dibayar di muka. Membaca foto tidak dikenai biaya. Kredit hanya terpakai saat struk dikirim ke Sheet Anda.
 
 # Kredit
 
@@ -2265,12 +2489,16 @@ Syarat
 Terms of service
 ## legal.terms.title.id
 Syarat layanan
+## legal.terms.updated.en
+25 November 2026
+## legal.terms.updated.id
+25 November 2026
 ## legal.terms.body.en
 These terms apply when you use zippp at zippp.link. By signing in you agree to them. If you do not agree, do not use the service.
 
 # What zippp does
 
-zippp reads a photo of a receipt or invoice, shows you what it read, and appends the rows to a Google Sheet you choose. The sheet stays yours. zippp does not keep a copy of your receipts or your rows.
+zippp helps you record and review everyday money in a Google Sheet you own. In the connected app, you can record entries, save receipt photos to your Google Drive for manual review, and review rows from statement files before importing them. A separate receipt-reading service may be available; it is not part of connected photo review.
 
 # Your account
 
@@ -2278,15 +2506,15 @@ You sign in with a Google account. You are responsible for that account and for 
 
 # Credits and payment
 
-Credits are prepaid. One credit is one receipt sent to your sheet. Credits expire {ttlDays} days after purchase, cannot be transferred to another account, and cannot be exchanged for cash except as described in the [refund policy]({refundHref}). Prices are on the [pricing page]({pricingHref}) and can change; a change never affects credits you already hold.
+Credits are prepaid and apply only to the separate receipt-reading service. One credit is one receipt sent to your Sheet through that service. Credits expire {ttlDays} days after purchase, cannot be transferred to another account, and cannot be exchanged for cash except as described in the [refund policy]({refundHref}). Prices are on the [pricing page]({pricingHref}) and can change; a change never affects credits you already hold.
 
 # Accuracy
 
-Reading is automatic and can be wrong. You check every receipt before it is sent. Once a row is in your sheet, correcting it is your responsibility. zippp is not an accounting system and does not give tax or financial advice.
+Check receipt details and statement rows before accepting them. Automatic reading in the separate receipt-reading service can be wrong. Once a row is in your Sheet, correcting it is your responsibility. zippp is not an accounting system and does not give tax or financial advice.
 
 # Fair use
 
-Do not upload documents you have no right to process. Do not try to read anything other than receipts and invoices, break the service, or resell access. We may suspend an account that does this.
+Upload only supported files you have the right to use. Do not break the service or resell access. We may suspend an account that does this.
 
 # Data
 
@@ -2294,7 +2522,7 @@ How we handle your data is in the [privacy policy]({privacyHref}). It is part of
 
 # Availability
 
-zippp relies on Google, our OCR and model providers, and our hosting. It can be slow or unavailable. We do our best, but we do not promise uptime. A failed read never spends a credit; a failed send refunds the credit automatically.
+zippp relies on Google and our hosting. The separate receipt-reading service also relies on OCR and model providers. We do not promise uptime. In that service, a failed read never spends a credit; a failed send refunds the credit automatically.
 
 # Liability
 
@@ -2302,7 +2530,7 @@ zippp is provided as is. To the extent allowed by law, our liability to you is l
 
 # Ending the service
 
-You can stop at any time: sign out in Settings and your tokens are deleted from our servers. We can end or change the service with notice on this page. Unused credits in a lot that is still valid will be refunded if we shut down.
+You can disconnect your Sheet or sign out in Settings. See the [privacy policy]({privacyHref}) to revoke Google access or request deletion. Your Sheet and Drive receipt photos stay yours. We can end or change the service with notice on this page. Unused credits in a lot that is still valid will be refunded if we shut down.
 
 # Law
 
@@ -2316,7 +2544,7 @@ Syarat ini berlaku saat Anda memakai zippp di zippp.link. Dengan masuk ke layana
 
 # Apa yang dilakukan zippp
 
-zippp membaca foto resi atau faktur, menampilkan hasil bacaannya, lalu menambahkan barisnya ke Google Sheet yang Anda pilih. Sheet tetap milik Anda. zippp tidak menyimpan salinan resi atau baris Anda.
+zippp membantu Anda mencatat dan memeriksa keuangan sehari-hari di Google Sheet milik Anda. Di aplikasi yang terhubung ke Sheet, Anda bisa mencatat transaksi, menyimpan foto struk di Google Drive untuk diperiksa manual, dan memeriksa baris mutasi sebelum mengimpornya. Layanan pembacaan struk, jika tersedia, terpisah dari fitur pemeriksaan foto ini.
 
 # Akun Anda
 
@@ -2324,15 +2552,15 @@ Anda masuk dengan akun Google. Anda bertanggung jawab atas akun itu dan semua or
 
 # Kredit dan pembayaran
 
-Kredit dibayar di muka. Satu kredit adalah satu resi yang dikirim ke sheet. Kredit kedaluwarsa {ttlDays} hari setelah dibeli, tidak bisa dipindahkan ke akun lain, dan tidak bisa ditukar uang kecuali seperti dijelaskan di [kebijakan refund]({refundHref}). Harga ada di [halaman harga]({pricingHref}) dan bisa berubah; perubahan tidak memengaruhi kredit yang sudah Anda miliki.
+Kredit dibayar di muka dan hanya berlaku untuk layanan pembacaan struk yang terpisah. Satu kredit berarti satu struk yang dikirim ke Sheet lewat layanan tersebut. Kredit kedaluwarsa {ttlDays} hari setelah dibeli, tidak bisa dipindahkan ke akun lain, dan tidak bisa ditukar uang kecuali seperti dijelaskan di [kebijakan refund]({refundHref}). Harga ada di [halaman harga]({pricingHref}) dan bisa berubah; perubahan tidak memengaruhi kredit yang sudah Anda miliki.
 
 # Akurasi
 
-Pembacaan bersifat otomatis dan bisa salah. Anda memeriksa setiap resi sebelum dikirim. Setelah baris masuk ke sheet, perbaikannya menjadi tanggung jawab Anda. zippp bukan sistem akuntansi dan tidak memberi nasihat pajak atau keuangan.
+Periksa detail struk dan baris mutasi sebelum menyetujuinya. Pembacaan otomatis dalam layanan pembacaan struk bisa salah. Setelah baris masuk ke Sheet, perbaikannya menjadi tanggung jawab Anda. zippp bukan sistem akuntansi dan tidak memberi nasihat pajak atau keuangan.
 
 # Penggunaan wajar
 
-Jangan unggah dokumen yang tidak berhak Anda proses. Jangan mencoba membaca selain resi dan faktur, merusak layanan, atau menjual ulang akses. Akun yang melakukannya bisa kami tangguhkan.
+Unggah hanya file yang didukung dan berhak Anda gunakan. Jangan merusak layanan atau menjual ulang akses. Kami dapat menangguhkan akun yang melanggar.
 
 # Data
 
@@ -2340,7 +2568,7 @@ Cara kami menangani data Anda ada di [kebijakan privasi]({privacyHref}). Kebijak
 
 # Ketersediaan
 
-zippp bergantung pada Google, penyedia OCR dan model, serta hosting kami. Layanan bisa lambat atau tidak tersedia. Kami berusaha sebaik mungkin, tetapi tidak menjanjikan uptime. Pembacaan yang gagal tidak memakai kredit; pengiriman yang gagal mengembalikan kredit secara otomatis.
+zippp bergantung pada Google dan penyedia hosting. Layanan pembacaan struk yang terpisah juga bergantung pada penyedia OCR dan model. Kami tidak menjamin layanan selalu tersedia. Di layanan tersebut, pembacaan yang gagal tidak memakai kredit dan pengiriman yang gagal mengembalikan kredit secara otomatis.
 
 # Tanggung jawab
 
@@ -2348,7 +2576,7 @@ zippp disediakan apa adanya. Sejauh diizinkan hukum, tanggung jawab kami kepada 
 
 # Mengakhiri layanan
 
-Anda bisa berhenti kapan saja: keluar di Pengaturan dan token Anda dihapus dari server kami. Kami bisa mengakhiri atau mengubah layanan dengan pemberitahuan di halaman ini. Kredit yang belum terpakai dan masih berlaku akan dikembalikan jika kami tutup.
+Anda bisa memutuskan sambungan Sheet atau keluar di Pengaturan. Lihat [kebijakan privasi]({privacyHref}) untuk mencabut akses Google atau meminta penghapusan data. Sheet dan foto struk di Drive tetap milik Anda. Kami bisa mengakhiri atau mengubah layanan dengan pemberitahuan di halaman ini. Kredit yang belum terpakai dan masih berlaku akan dikembalikan jika kami tutup.
 
 # Hukum
 
@@ -2366,195 +2594,93 @@ Privasi
 Privacy policy
 ## legal.privacy.title.id
 Kebijakan privasi
+## legal.privacy.updated.en
+25 November 2026
+## legal.privacy.updated.id
+25 November 2026
 ## legal.privacy.body.en
-Short version: we read the photo you take, we write the rows you accept to your Google Sheet, and we keep only what running your account and credits needs. We do not sell your data, we do not use it for ads, and we do not use it to train AI models.
+Your Google Sheet is the record of your personal finances in zippp. We read its rows to show your accounts, balances, spending and plans, and write changes you confirm. Receipt photos you add in the connected app are saved in your own Google Drive. We do not sell your data.
 
-# Google user data we receive
+# Google data and permissions
 
-- Your Google account id and email address. We use them to identify your account, to send the emails you ask for, and to check admin access on our server.
-- A Google OAuth refresh token. It is the key that lets zippp write to the sheet you connect, and it is encrypted on our servers.
-- The spreadsheet id and tab names of the sheet you connect, plus its first row. We read the first row to map your columns.
-- With the Drive file permission, only files zippp created or you picked here: we read the file id and name to find your [zippp] sheet.
+- spreadsheets lets zippp read and edit Google Sheets. We use it to set up or check compatible workbooks, read the data rows and settings in your connected Sheet, and save changes you confirm.
+- drive.file lets zippp access files it creates or that you choose to open with it. We use it to find eligible workbooks, check for changes, and save and link receipt photos in your Drive. This is not access to your whole Drive.
+- userinfo.email lets us identify your Google account and email. We use them to sign you in, keep your workspace separate, and handle account support and server-side access checks. We do not request Gmail or contacts access.
 
-We do not read your data rows and we do not browse your Drive.
+Google OAuth tokens are stored encrypted on our server and are not sent to your browser. We do not use Google user data for advertising, profiling, or training AI models. Use and transfer of data received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including Limited Use.
 
-# How we use it, per permission
+# Receipts and statements
 
-- spreadsheets: write the rows you accept, and the header row when zippp creates the sheet. Read the first row and the tab names only.
-- drive.file: find or create your [zippp] spreadsheet, so you do not have to paste a link.
-- userinfo.email: identify you, keep sessions separate, send account emails, and decide admin access on the server.
+In the connected app, the receipt photo goes through zippp to your Google Drive. We do not keep a separate server copy of the photo. The expense is recorded only after you fill in and approve its details. If you import a statement, zippp reads the file to show a preview and sends only the rows you confirm to your Sheet. Statement previews expire after 15 minutes.
 
-We do not use Google user data for advertising or profiling, and we do not use it to train AI models.
+The connected app does not send Sheet rows, receipt photos or statements to OCR or AI providers. There is a separate receipt-reading service. If you use it, Baidu AI Studio (PaddleOCR), DeepSeek or Google Gemini may process the photo you submit or text from it. That service does not fetch your connected Sheet or Drive files. If you explicitly donate a photo in that service, the photo and failure reason can be stored in the operator’s Google Drive. You can ask us to delete it.
 
-# What never goes to an AI provider
+# What zippp keeps
 
-The photo you take is not Google user data, and the two paths stay apart in code:
+- Account and session information, encrypted Google credentials, and Sheet connection details such as the spreadsheet ID, title, and mappings if used. Our payment and credit records are separate from your personal ledger.
+- Temporary copies of Sheet values and statement previews, scoped on our servers to your account and Sheet. These expire and are encrypted when stored remotely. They are not a second ledger. Your browser may store a pending change on this device so it can retry it.
+- Operational records needed to run the service, protect accounts, and resolve failed requests. If you use shared Spaces, zippp stores membership, invitations and entries you add to that Space separately from your personal Sheet.
 
-- The photo goes to Baidu AI Studio (PaddleOCR) to read text, then to DeepSeek to structure it. Gemini is the backup if those fail.
-- Those providers receive only that one photo, or the text read from it. They never receive your Google account data, your sheet contents, your spreadsheet id, or your Drive files.
-- The read path does not load your Google token at all.
+# Service providers
 
-# Who we share data with
+- Google handles Sheets, Drive and sign-in. Vercel hosts zippp and its server logs. Upstash stores operational records and encrypted credentials and temporary financial data.
+- Mailtrap sends account email. Optional Telegram features send account, order or device information for the alerts and bot functions you enable, not receipt photos or Sheet values.
+- Paddle and Kasera Pay handle separate credit purchases. They receive the order and contact information needed for payment, not your Sheet rows or Drive files. We do not store your card number or wallet credentials.
+- Vercel Analytics and PostHog may record page views and basic device information. We do not send your Sheet values, receipt amounts or form entries to those tools.
 
-We do not sell your data, and we do not share it with advertisers or data brokers. We share it only with the providers that run zippp, and only as far as each one needs it:
-
-- Google. The Sheets and Drive calls described above.
-- Vercel. Hosting and server logs.
-- Upstash. Encrypted storage for your account record, token, sheet setup, and credit ledger.
-- Mailtrap. Sends the emails you ask for, to the address on your account.
-- Telegram. Admin alerts with order number, email, and amount. No sheet contents.
-- Paddle and Kasera Pay. Payments. They do not receive Google user data.
-
-If the law requires disclosure, we disclose and we tell you unless we are barred from telling you. If zippp changes operator through a sale or merger, records move with it under this policy.
-
-# How we protect it
-
-- TLS for every request and every API call.
-- OAuth tokens are encrypted at rest with AES-256-GCM, using a key held only in server environment variables. Tokens never reach your browser.
-- Least privilege: three permissions, spreadsheets, drive.file, and your email address. No Gmail, no full Drive, no contacts.
-- Admin pages check the signed-in email on the server and return 404 for anyone else.
-- Analytics record page views and basic device information. Text you type, receipt values, and sheet contents are not sent.
-- Production records are reachable only by the operator.
-
-# Limited Use
-
-zippp's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
-
-# What we store
-
-- Your Google account id and email.
-- Your Google OAuth tokens, encrypted at rest. The permissions above say what each one allows.
-- Your sheet setup: spreadsheet id, tab names, column map, staff names, outlets.
-- Your credit ledger: top ups, spends, refunds, referral rewards, and payment order records.
-- Extraction logs: timings and which provider answered. No receipt values and no images.
-- Correction counts when you accept a card: a short one-way hash of your user id, which fields you edited, and whether they were flagged. No values and no images.
-
-# What we do not store
-
-- Receipt photos. The image is processed and dropped. It lives in your browser only until the rows are sent.
-- Receipt rows. They go to your Google Sheet and nowhere else.
-- Card numbers or wallet credentials. Payments are handled by the payment provider.
-
-# Optional photo donation
-
-If a photo cannot be read, zippp may offer to save it to help improve reading. This happens only if you tap yes. The image and the failure reason are stored in the operator's Google Drive, in the folder [zippp] donations, with no link to your account or your sheet. You can ask us to delete it.
-
-# Hosting and payments
-
-zippp runs on Vercel. Account records are stored in Upstash Redis. Indonesian top ups go through Kasera Pay (QRIS), with a manual GoPay transfer as a fallback. International top ups go through Paddle. Payments reach neither our servers nor our database as card or account numbers. Admin alerts go through Telegram and contain order number, email, and amount. Vercel Analytics and PostHog record page views and basic device information.
+We do not share your data with advertisers or data brokers. We may disclose it when legally required. If the operator changes in a sale or merger, records transfer under this policy.
 
 # Cookies
 
-A session cookie keeps you signed in. A region cookie remembers which language and currency you saw. A referral cookie remembers an invite code for 30 days. No advertising cookies.
+A session cookie keeps you signed in. A region cookie remembers your region. A referral cookie can remember an invite code for up to 30 days. We do not use advertising cookies.
 
-# Deleting your data
+# Disconnect, sign out, or request deletion
 
-Sign out in Settings: the stored token and your sheet setup are deleted from our servers at once. To remove zippp's access at Google as well, remove it at [Google permissions](https://myaccount.google.com/permissions). To delete your account record and the credit ledger, email us from the Google address on the account (see the contact page). Rows in your sheet are yours and are never deleted by zippp.
-
-# Telegram (optional)
-
-If you link Telegram from Settings, we send your email address, scan quota, sheet title, and device pairing notices to Telegram so the bot can answer /saldo and send alerts. Telegram stores those messages on its servers. You can disconnect Telegram at any time in Settings. We do not send receipt images through Telegram in this version.
-
-# Changes
-
-We update this page when something changes and show the date at the top.
+Disconnect Sheet in Settings unlinks the Sheet from zippp; it does not delete your Google Sheet, rows or Drive receipt photos. Signing out ends the session on that browser or device. To revoke zippp’s access at Google, use [Google permissions](https://myaccount.google.com/permissions). To request account and data deletion, contact us from the email used with zippp. Some payment records may need to be retained as required by law. You manage and can delete your own files in Google Drive.
 
 # Contact
 
 {operator}. See [contact]({contactHref}).
 
 ## legal.privacy.body.id
-Versi singkat: kami membaca foto yang Anda ambil, menulis baris yang Anda setujui ke Google Sheet Anda, dan hanya menyimpan yang diperlukan untuk akun dan kredit Anda. Kami tidak menjual data Anda, tidak memakainya untuk iklan, dan tidak memakainya untuk melatih model AI.
+Google Sheet Anda adalah tempat pencatatan keuangan pribadi di zippp. Kami membaca barisnya untuk menampilkan rekening, saldo, pengeluaran, dan rencana, lalu menyimpan perubahan yang Anda setujui. Foto struk yang Anda tambahkan di aplikasi tersimpan di Google Drive milik Anda. Kami tidak menjual data Anda.
 
-# Data pengguna Google yang kami terima
+# Data Google dan izin akses
 
-- Id akun Google dan alamat email Anda. Kami memakainya untuk mengenali akun, mengirim email yang Anda minta, dan memeriksa akses admin di server kami.
-- Refresh token OAuth Google. Ini kunci agar zippp bisa menulis ke sheet yang Anda hubungkan, dan disimpan terenkripsi di server kami.
-- Id spreadsheet dan nama tab sheet yang Anda hubungkan, ditambah baris pertamanya. Baris pertama kami baca untuk memetakan kolom Anda.
-- Dengan izin file Drive, hanya file yang dibuat zippp atau yang Anda pilih di sini: kami membaca id dan nama file untuk menemukan sheet [zippp] Anda.
+- spreadsheets mengizinkan zippp membaca dan mengedit Google Sheets. Izin ini kami gunakan untuk menyiapkan atau memeriksa file yang kompatibel, membaca baris data dan pengaturan di Sheet yang terhubung, dan menyimpan perubahan yang Anda setujui.
+- drive.file mengizinkan zippp mengakses file yang dibuatnya atau yang Anda pilih untuk dibuka lewat zippp. Izin ini kami gunakan untuk menemukan file yang sesuai, memeriksa perubahan, serta menyimpan dan menautkan foto struk di Drive Anda. Kami tidak mendapat akses ke seluruh Drive Anda.
+- userinfo.email memungkinkan kami mengenali akun dan email Google Anda. Kami menggunakannya untuk proses masuk, memisahkan ruang kerja, membantu urusan akun, dan memeriksa akses di server. Kami tidak meminta akses Gmail atau kontak.
 
-Kami tidak membaca baris data Anda dan tidak menjelajahi Drive Anda.
+Token OAuth Google disimpan dalam bentuk terenkripsi di server kami dan tidak dikirim ke browser Anda. Kami tidak memakai data pengguna Google untuk iklan, pembuatan profil, atau pelatihan model AI. Penggunaan dan pengalihan data dari Google API mengikuti [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), termasuk aturan Limited Use.
 
-# Cara kami memakainya, per izin
+# Struk dan mutasi rekening
 
-- spreadsheets: menulis baris yang Anda setujui, dan baris header saat zippp membuat sheet. Membaca baris pertama dan nama tab saja.
-- drive.file: menemukan atau membuat spreadsheet [zippp] Anda, jadi Anda tidak perlu menempel tautan.
-- userinfo.email: mengenali Anda, memisahkan sesi, mengirim email akun, dan menentukan akses admin di server.
+Di aplikasi yang terhubung ke Sheet, foto struk dikirim lewat zippp ke Google Drive Anda. Kami tidak menyimpan salinan foto terpisah di server. Pengeluaran baru dicatat setelah Anda mengisi dan menyetujui detailnya. Saat mengimpor mutasi, zippp membaca file untuk menampilkan pratinjau dan hanya mengirim baris yang Anda setujui ke Sheet. Pratinjau mutasi kedaluwarsa setelah 15 menit.
 
-Kami tidak memakai data pengguna Google untuk iklan atau profiling, dan tidak memakainya untuk melatih model AI.
+Aplikasi ini tidak mengirim baris Sheet, foto struk, atau file mutasi ke penyedia OCR atau AI. Jika Anda memakai layanan pembacaan struk yang terpisah, Baidu AI Studio (PaddleOCR), DeepSeek, atau Google Gemini dapat memproses foto yang Anda kirim atau teks hasil bacaannya. Layanan tersebut tidak mengambil file dari Sheet atau Drive yang Anda hubungkan. Jika Anda memilih mendonasikan foto di layanan itu, foto dan alasan kegagalannya dapat disimpan di Google Drive pengelola. Anda bisa meminta penghapusannya.
 
-# Yang tidak pernah masuk ke penyedia AI
+# Data yang disimpan zippp
 
-Foto yang Anda ambil bukan data pengguna Google, dan kedua jalur tetap terpisah di kode:
+- Informasi akun dan sesi, kredensial Google terenkripsi, serta detail sambungan Sheet seperti ID spreadsheet, judul, dan pemetaan kolom jika digunakan. Catatan pembayaran dan kredit terpisah dari catatan keuangan pribadi Anda.
+- Salinan sementara isi Sheet dan pratinjau mutasi, yang dipisahkan di server menurut akun dan Sheet. Data ini kedaluwarsa dan dienkripsi jika disimpan di luar memori server. Data ini bukan catatan keuangan kedua. Browser dapat menyimpan perubahan tertunda di perangkat ini agar dapat mencoba mengirimnya lagi.
+- Catatan operasional untuk menjalankan layanan, melindungi akun, dan menangani permintaan yang gagal. Jika Anda memakai Space bersama, zippp menyimpan keanggotaan, undangan, dan catatan yang Anda tambahkan ke Space itu secara terpisah dari Sheet pribadi.
 
-- Foto dikirim ke Baidu AI Studio (PaddleOCR) untuk dibaca, lalu ke DeepSeek untuk disusun. Gemini cadangan kalau dua itu gagal.
-- Penyedia itu hanya menerima satu foto tersebut, atau teks hasil bacaannya. Mereka tidak pernah menerima data akun Google Anda, isi sheet, id spreadsheet, atau file Drive Anda.
-- Jalur pembacaan tidak memuat token Google Anda sama sekali.
+# Penyedia layanan
 
-# Dengan siapa data dibagikan
+- Google menangani Sheets, Drive, dan proses masuk. Vercel menyediakan hosting dan log server. Upstash menyimpan catatan operasional serta kredensial dan data keuangan sementara yang dienkripsi.
+- Mailtrap mengirim email akun. Jika digunakan, fitur Telegram mengirim informasi akun, pesanan, atau perangkat untuk pemberitahuan dan fungsi bot yang diaktifkan, bukan foto struk atau isi Sheet.
+- Paddle dan Kasera Pay menangani pembelian kredit yang terpisah. Mereka menerima detail pesanan dan kontak yang diperlukan untuk pembayaran, bukan isi Sheet atau file Drive Anda. Kami tidak menyimpan nomor kartu atau kredensial dompet digital Anda.
+- Vercel Analytics dan PostHog dapat mencatat tampilan halaman dan informasi dasar perangkat. Kami tidak mengirim isi Sheet, nominal struk, atau isian formulir ke layanan analitik itu.
 
-Kami tidak menjual data Anda, dan tidak membagikannya ke pengiklan atau broker data. Kami hanya membagikannya ke penyedia yang menjalankan zippp, sebatas yang mereka perlukan:
-
-- Google. Panggilan Sheets dan Drive di atas.
-- Vercel. Hosting dan log server.
-- Upstash. Penyimpanan terenkripsi untuk catatan akun, token, pengaturan sheet, dan buku kredit.
-- Mailtrap. Mengirim email yang Anda minta, ke alamat akun Anda.
-- Telegram. Notifikasi admin berisi nomor pesanan, email, dan nominal. Tanpa isi sheet.
-- Paddle dan Kasera Pay. Pembayaran. Mereka tidak menerima data pengguna Google.
-
-Jika hukum mewajibkan pengungkapan, kami mengungkapkan dan memberi tahu Anda kecuali dilarang. Jika zippp berganti pengelola karena penjualan atau penggabungan, catatan berpindah bersama kebijakan ini.
-
-# Cara kami melindunginya
-
-- TLS untuk setiap permintaan dan setiap panggilan API.
-- Token OAuth dienkripsi saat disimpan dengan AES-256-GCM, kuncinya hanya ada di variabel lingkungan server. Token tidak pernah sampai ke browser Anda.
-- Hak minimum: tiga izin, spreadsheets, drive.file, dan alamat email Anda. Tanpa Gmail, tanpa Drive penuh, tanpa kontak.
-- Halaman admin memeriksa email yang masuk di server dan mengembalikan 404 untuk yang lain.
-- Analitik mencatat tampilan halaman dan informasi perangkat dasar. Teks yang Anda ketik, nilai resi, dan isi sheet tidak dikirim.
-- Catatan produksi hanya bisa diakses pengelola.
-
-# Limited Use
-
-Penggunaan dan pengalihan informasi yang diterima zippp dari Google API ke aplikasi lain mengikuti Google API Services User Data Policy, termasuk persyaratan Limited Use.
-
-# Yang kami simpan
-
-- Id akun Google dan email Anda.
-- Token OAuth Google Anda, terenkripsi saat disimpan. Izin di atas menjelaskan kegunaan masing-masing.
-- Pengaturan sheet: id spreadsheet, nama tab, peta kolom, nama staf, outlet.
-- Buku kredit Anda: isi saldo, pemakaian, refund, bonus referal, dan catatan pesanan pembayaran.
-- Log pembacaan: durasi dan penyedia yang menjawab. Tanpa nilai resi dan tanpa gambar.
-- Hitungan koreksi saat Anda menekan Terima: hash satu arah pendek dari id pengguna Anda, kolom mana yang diubah, dan apakah ditandai. Tanpa nilai dan tanpa gambar.
-
-# Yang tidak kami simpan
-
-- Foto resi. Gambar diproses lalu dibuang. Gambar hanya ada di browser Anda sampai baris terkirim.
-- Baris resi. Semua masuk ke Google Sheet Anda, tidak ke tempat lain.
-- Nomor kartu atau kredensial dompet. Pembayaran ditangani penyedia pembayaran.
-
-# Donasi foto (opsional)
-
-Jika foto tidak terbaca, zippp bisa menawarkan untuk menyimpannya demi memperbaiki pembacaan. Ini hanya terjadi jika Anda menekan ya. Gambar dan alasan kegagalan disimpan di Google Drive pengelola, di folder [zippp] donations, tanpa kaitan ke akun atau sheet Anda. Anda bisa minta kami menghapusnya.
-
-# Hosting dan pembayaran
-
-zippp berjalan di Vercel. Catatan akun disimpan di Upstash Redis. Isi saldo dari Indonesia lewat Kasera Pay (QRIS), dengan transfer GoPay manual sebagai cadangan. Isi saldo internasional lewat Paddle. Pembayaran tidak pernah sampai ke server atau basis data kami sebagai nomor kartu atau nomor rekening. Notifikasi admin lewat Telegram berisi nomor pesanan, email, dan nominal. Vercel Analytics dan PostHog mencatat tampilan halaman dan informasi perangkat dasar.
+Kami tidak membagikan data Anda kepada pengiklan atau perantara data. Kami dapat mengungkapkannya jika diwajibkan hukum. Jika pengelola berganti karena penjualan atau penggabungan, catatan dialihkan sesuai kebijakan ini.
 
 # Cookie
 
-Cookie sesi menjaga Anda tetap masuk. Cookie wilayah mengingat bahasa dan mata uang yang Anda lihat. Cookie referal mengingat kode undangan selama 30 hari. Tidak ada cookie iklan.
+Cookie sesi membuat Anda tetap masuk. Cookie wilayah mengingat wilayah Anda. Cookie rujukan dapat mengingat kode undangan hingga 30 hari. Kami tidak memakai cookie iklan.
 
-# Menghapus data Anda
+# Memutuskan sambungan, keluar, atau meminta penghapusan
 
-Keluar di Pengaturan: token yang tersimpan dan pengaturan sheet langsung dihapus dari server kami. Untuk mencabut akses zippp di Google juga, cabut di [izin Google](https://myaccount.google.com/permissions). Untuk menghapus catatan akun dan buku kredit, kirim email dari alamat Google yang dipakai di akun Anda (lihat halaman kontak). Baris di sheet Anda adalah milik Anda dan tidak pernah dihapus zippp.
-
-# Perubahan
-
-# Telegram (opsional)
-
-Jika Anda menghubungkan Telegram dari Pengaturan, kami mengirim alamat email, kuota scan, nama sheet, dan pemberitahuan perangkat ke Telegram agar bot dapat menjawab /saldo dan mengirim notifikasi. Telegram menyimpan pesan tersebut di servernya. Anda dapat memutuskan Telegram kapan saja di Pengaturan. Kami tidak mengirim gambar struk melalui Telegram pada versi ini.
-
-Kami memperbarui halaman ini saat ada perubahan dan menampilkan tanggalnya di atas.
+Memutuskan sambungan Sheet di Pengaturan tidak menghapus Sheet, baris data, atau foto struk dari Google Drive Anda. Keluar mengakhiri sesi di browser atau perangkat tersebut. Untuk mencabut akses zippp di Google, buka [izin Google](https://myaccount.google.com/permissions). Untuk meminta penghapusan akun dan data, hubungi kami dari email yang Anda gunakan untuk zippp. Beberapa catatan pembayaran mungkin perlu disimpan sesuai kewajiban hukum. Anda mengelola dan dapat menghapus file Anda sendiri di Google Drive.
 
 # Kontak
 
@@ -2927,13 +3053,13 @@ Personal spending
 ## landing.who.personal.title.id
 Pengeluaran pribadi
 ## landing.who.personal.body.en
-Snap each receipt as you go. Day and month totals stay in your sheet.
+Record spending as you go. Today, this week and the month stay in your own Sheet.
 ## landing.who.personal.body.id
-Jepret tiap struk sambil jalan. Total harian dan bulanan tetap di sheet kamu.
+Catat pengeluaran sambil jalan. Hari ini, minggu ini, dan bulan ini tetap di Sheet milikmu.
 ## landing.who.personal.template.en
-Expense template
+Spending in your Sheet
 ## landing.who.personal.template.id
-Template pengeluaran
+Pengeluaran di Sheet kamu
 ## landing.who.sales.title.en
 Daily sales recap
 ## landing.who.sales.title.id
@@ -2959,13 +3085,13 @@ Reimbursement template
 ## landing.who.reimburse.template.id
 Template reimbursement
 ## landing.faq.q5.en
-Where is my photo kept?
+Can I stop using zippp?
 ## landing.faq.q5.id
-Foto saya disimpan di mana?
+Bisa berhenti pakai zippp?
 ## landing.faq.a5.en
-If photo proof is on, the photo lands in your Google Drive under [zippp] Receipts and links from the row. If it is off, the photo is gone after the read.
+Yes. Disconnect in Settings. Your Sheet and receipt photos stay in your Google Drive.
 ## landing.faq.a5.id
-Kalau bukti foto nyala, fotonya masuk Google Drive kamu di [zippp] Receipts dan ketaut dari baris. Kalau mati, habis dibaca fotonya hilang.
+Bisa. Putuskan di Pengaturan. Sheet dan foto struk kamu tetap di Google Drive.
 ## sheet.summary.en
 Summary
 ## sheet.summary.id
@@ -3068,9 +3194,9 @@ Get started
 ## landing.persona.cta.id
 Mulai
 ## landing.persona.softNote.en
-This template is still rolling out. You can sign in now — purchasing and expense sheets are ready.
+This template is still rolling out. You can sign in now: purchasing and expense sheets are ready.
 ## landing.persona.softNote.id
-Template ini masih digulir. Boleh masuk dulu — sheet pembelian dan pengeluaran sudah siap.
+Template ini masih digulir. Boleh masuk dulu: sheet pembelian dan pengeluaran sudah siap.
 ## landing.persona.otherTitle.en
 Other jobs people run on zippp
 ## landing.persona.otherTitle.id
@@ -3080,9 +3206,9 @@ Kitchen purchasing receipts to Google Sheets
 ## landing.persona.resto.metaTitle.id
 Struk pembelian dapur ke Google Sheets
 ## landing.persona.resto.metaDesc.en
-Staff snap supplier notas. Line items hit your inventory sheet — no retyping.
+Staff snap supplier notas. Line items land in your inventory sheet, with no retyping.
 ## landing.persona.resto.metaDesc.id
-Staf jepret struk pemasok. Baris masuk sheet stok — tanpa ngetik ulang.
+Staf jepret struk pemasok. Baris masuk sheet stok, tanpa ngetik ulang.
 ## landing.persona.resto.title1.en
 Stop making purchasing retype every supplier nota
 ## landing.persona.resto.title1.id
@@ -3100,45 +3226,45 @@ For kitchen and shop purchasing
 ## landing.persona.resto.outcomeTitle.id
 Buat pembelian dapur dan toko
 ## landing.persona.resto.outcomeBody.en
-One credit when you accept. Failed reads are free. Your Sheet stays home base — zippp is just the intake.
+One credit when you accept. Failed reads are free. Your Sheet stays home base; zippp is just the intake.
 ## landing.persona.resto.outcomeBody.id
-Satu kredit kalau kamu terima. Bacaan gagal gratis. Sheet tetap markas — zippp cuma pintu masuknya.
+Satu kredit kalau kamu terima. Bacaan gagal gratis. Sheet tetap markas; zippp cuma pintu masuknya.
 ## landing.persona.resto.foot.en
 Next supplier nota: in the sheet in a minute.
 ## landing.persona.resto.foot.id
 Struk pemasok berikutnya: masuk sheet dalam semenit.
 ## landing.persona.personal.metaTitle.en
-Personal expense receipts to Google Sheets
+Track personal spending in a Google Sheet you own
 ## landing.persona.personal.metaTitle.id
-Struk pengeluaran pribadi ke Google Sheets
+Catat pengeluaran pribadi di Google Sheet milikmu
 ## landing.persona.personal.metaDesc.en
-Snap each spend. zippp adds lines to your expense sheet with day and month totals.
+Record spending in seconds, import bank statements, and keep every row in your own Google Sheet. Android and web.
 ## landing.persona.personal.metaDesc.id
-Jepret tiap pengeluaran. zippp nambahin baris ke sheet, lengkap total harian dan bulanan.
+Catat pengeluaran dalam hitungan detik, impor mutasi rekening, dan simpan tiap baris di Google Sheet milikmu. Android dan web.
 ## landing.persona.personal.title1.en
-Track spending in Sheets without typing every receipt
+Track your spending in a Sheet you own
 ## landing.persona.personal.title1.id
-Catat pengeluaran di Sheets tanpa ngetik tiap struk
+Catat pengeluaranmu di Sheet milikmu sendiri
 ## landing.persona.personal.title2.en
 
 ## landing.persona.personal.title2.id
 
 ## landing.persona.personal.body.en
-Snap as you go, check the read, keep day and month totals where you already look.
+Record an expense in seconds, snap receipts to review later, and see today, this week and the month at a glance.
 ## landing.persona.personal.body.id
-Jepret sambil jalan, cek bacaannya, biar total harian-bulanan tetap di tempat yang biasa kamu buka.
+Catat pengeluaran dalam hitungan detik, foto struk untuk diperiksa nanti, dan lihat hari ini, minggu ini, dan bulan ini sekilas.
 ## landing.persona.personal.outcomeTitle.en
-For personal spending
+Built for everyday spending
 ## landing.persona.personal.outcomeTitle.id
-Buat pengeluaran pribadi
+Dibuat untuk pengeluaran sehari-hari
 ## landing.persona.personal.outcomeBody.en
-Pay only for accepts. Credits last 30 days. No second ledger — just cleaner rows in your Sheet.
+No budget to set up and no bank login. Your Sheet is the record; zippp keeps it tidy.
 ## landing.persona.personal.outcomeBody.id
-Bayar cuma yang kamu terima. Kredit 30 hari. Bukan buku kedua — baris lebih rapi di Sheet kamu.
+Tanpa anggaran yang harus disusun dan tanpa login bank. Sheet kamu jadi catatannya; zippp yang merapikan.
 ## landing.persona.personal.foot.en
-Next receipt logged — no typing.
+Your next expense, logged in seconds.
 ## landing.persona.personal.foot.id
-Struk berikutnya tercatat — tanpa ngetik.
+Pengeluaran berikutnya, tercatat dalam hitungan detik.
 ## landing.persona.sales.metaTitle.en
 Daily sales recap from paper struks
 ## landing.persona.sales.metaTitle.id
@@ -3196,9 +3322,9 @@ For reimbursement
 ## landing.persona.reimburse.outcomeTitle.id
 Buat reimbursement
 ## landing.persona.reimburse.outcomeBody.en
-Share one sheet with finance. They see the lines and linked photos — not a scavenger hunt in chat.
+Share one sheet with finance. They see the lines and linked photos, not a scavenger hunt in chat.
 ## landing.persona.reimburse.outcomeBody.id
-Bagikan satu sheet ke finance. Mereka lihat baris dan foto tertaut — bukan buru-buru di chat.
+Bagikan satu sheet ke finance. Mereka lihat baris dan foto tertaut, bukan buru-buru di chat.
 ## landing.persona.reimburse.foot.en
 Send a claim pack, not a chat full of photos.
 ## landing.persona.reimburse.foot.id
@@ -3292,9 +3418,9 @@ Staff stop retyping supplier notas, and the kitchen sheet stays honest because e
 ## landing.impact.title.id
 Staf berhenti ngetik ulang struk belanja, sheet dapur lebih bisa dipercaya karena tiap baris dicek dulu
 ## landing.impact.body.en
-You only pay when you accept. Failed reads are free — so messy paper still gets tried.
+You only pay when you accept. Failed reads are free, so messy paper still gets tried.
 ## landing.impact.body.id
-Bayar cuma kalau kamu terima. Bacaan gagal gratis — jadi struk jelek tetap dicoba.
+Bayar cuma kalau kamu terima. Bacaan gagal gratis, jadi struk jelek tetap dicoba.
 ## landing.impact.stat.hours.value.en
 ~2 hrs
 ## landing.impact.stat.hours.value.id
@@ -3489,9 +3615,9 @@ Outlet and staff columns mean I can see who bought what without asking in the gr
 ## landing.stories.q10.quote.id
 Kolom outlet dan staf membuat saya tahu siapa beli apa tanpa tanya di grup.
 ## landing.stories.q10.result.en
-Who bought what — answered from the sheet, not the group chat.
+Who bought what, answered from the sheet, not the group chat.
 ## landing.stories.q10.result.id
-Siapa beli apa — jawabannya di sheet, bukan di grup.
+Siapa beli apa? Jawabannya di sheet, bukan di grup.
 ## landing.stories.q11.name.en
 Chloe A.
 ## landing.stories.q11.name.id
@@ -3505,9 +3631,9 @@ I already do taxes in Sheets. zippp just stops me typing coffee and Grab lines b
 ## landing.stories.q11.quote.id
 Pajak saya sudah di Sheets. zippp cuma biar saya berhenti ngetik baris kopi dan Grab manual.
 ## landing.stories.q11.result.en
-Expenses stay in Sheets — no new app to learn.
+Expenses stay in Sheets. No new app to learn.
 ## landing.stories.q11.result.id
-Pengeluaran tetap di Sheets — nggak perlu belajar app baru.
+Pengeluaran tetap di Sheets. Nggak perlu belajar app baru.
 ## landing.stories.q12.name.en
 Rina D.
 ## landing.stories.q12.name.id
@@ -3529,9 +3655,9 @@ From Aldan
 ## landing.founder.eyebrow.id
 Dari Aldan
 ## landing.founder.body.en
-Most shops already live in Google Sheets. I did not want another accounting app. I wanted paper to become rows — without quiet wrong numbers sneaking in.
+Most shops already live in Google Sheets. I did not want another accounting app. I wanted paper to become rows, without quiet wrong numbers sneaking in.
 ## landing.founder.body.id
-Kebanyakan toko sudah hidup di Google Sheets. Saya nggak mau bikin aplikasi akuntansi baru. Saya mau kertas jadi baris — tanpa angka salah yang nyelinap diam-diam.
+Kebanyakan toko sudah hidup di Google Sheets. Saya nggak mau bikin aplikasi akuntansi baru. Saya mau kertas jadi baris, tanpa angka salah yang nyelinap diam-diam.
 ## landing.founder.name.en
 Aldan Arkara
 ## landing.founder.name.id
@@ -3558,9 +3684,9 @@ Feature
 ## landing.vs.col.feature.id
 Fitur
 ## landing.vs.disclaimer.en
-Competitors change. This page mirrors what they say publicly — double-check their site before you switch.
+Competitors change. This page mirrors what they say publicly. Double-check their site before you switch.
 ## landing.vs.disclaimer.id
-Kompetitor berubah. Halaman ini ikut yang mereka tulis di publik — cek lagi situs mereka sebelum pindah.
+Kompetitor berubah. Halaman ini ikut yang mereka tulis di publik. Cek lagi situs mereka sebelum pindah.
 ## landing.vs.whyTitle.en
 Why people pick zippp
 ## landing.vs.whyTitle.id
@@ -5284,6 +5410,10 @@ Kotak masuk struk
 Review receipt
 ## demo.review.id
 Tinjau struk
+## demo.reviewAction.en
+Review
+## demo.reviewAction.id
+Tinjau
 ## demo.income.en
 Record income
 ## demo.income.id
@@ -5333,17 +5463,21 @@ DEMO ONLY
 ## demo.badge.id
 KHUSUS DEMO
 ## demo.notice.en
-No sign-in or server session. All accounts, data, and actions are simulated in memory; nothing is saved or sent.
+No sign-in or server session. Demo data stays in memory and is not sent. Your device may keep temporary photo copies.
 ## demo.notice.id
-Tidak ada proses masuk atau sesi server. Semua akun, data, dan tindakan hanya simulasi di memori; tidak ada yang disimpan atau dikirim.
+Tidak ada proses masuk atau sesi server. Data demo hanya ada di memori dan tidak dikirim. Perangkat dapat menyimpan salinan foto sementara.
 ## demo.promise.en
 See your money clearly, without the work of budgeting.
 ## demo.promise.id
 Lihat kondisi uangmu dengan jelas, tanpa repot membuat anggaran.
 ## demo.welcomeBody.en
-Explore a complete money experience with sample data.
+See spending, income, and balances in a sample workspace.
 ## demo.welcomeBody.id
-Jelajahi pengalaman keuangan lengkap dengan data contoh.
+Lihat pengeluaran, pemasukan, dan saldo di ruang kerja contoh.
+## demo.loadingPreview.en
+Loading the ZIPPP preview…
+## demo.loadingPreview.id
+Memuat pratinjau ZIPPP…
 ## demo.start.en
 Set up demo
 ## demo.start.id
@@ -5356,6 +5490,122 @@ Lewati ke beranda
 Your sample accounts are ready. No real account is connected.
 ## demo.setupBody.id
 Akun contoh sudah tersedia. Tidak ada akun sungguhan yang terhubung.
+## demo.connectedStart.en
+Set up my money
+## demo.connectedStart.id
+Atur keuanganku
+## demo.connectedWelcomeBody.en
+Your accounts, spending and plans, saved in your own Google Sheet.
+## demo.connectedWelcomeBody.id
+Akun, pengeluaran, dan rencanamu, tersimpan di Google Sheet milikmu.
+## demo.connectedRefresh.en
+Refresh from my Sheet
+## demo.connectedRefresh.id
+Muat ulang dari Sheet saya
+## demo.sheetLoading.en
+Opening your Google Sheet...
+## demo.sheetLoading.id
+Membuka Google Sheet Anda...
+## demo.sheetWorking.en
+Saving to your Google Sheet…
+## demo.sheetWorking.id
+Menyimpan ke Google Sheet Anda…
+## demo.sheetUnavailable.en
+Your Google Sheet couldn’t load. Refresh from your Sheet to try again.
+## demo.sheetUnavailable.id
+Google Sheet Anda tidak bisa dimuat. Muat ulang dari Sheet untuk mencoba lagi.
+## demo.sheetStale.en
+Your Google Sheet couldn’t confirm this change. Amounts may be out of date.
+## demo.sheetStale.id
+Google Sheet Anda tidak bisa mengonfirmasi perubahan ini. Jumlah mungkin belum terbaru.
+## demo.sheetRejected.en
+This change wasn’t saved to your Google Sheet. Check your entries and try again.
+## demo.sheetRejected.id
+Perubahan ini tidak tersimpan di Google Sheet Anda. Periksa isian Anda dan coba lagi.
+## demo.sheetQueueUnavailable.en
+Pending changes couldn’t be checked. Refresh from your Sheet before recording more.
+## demo.sheetQueueUnavailable.id
+Perubahan tertunda tidak bisa diperiksa. Muat ulang dari Sheet sebelum mencatat yang lain.
+## demo.sheetSavedExpense.en
+Expenses are saved in your Google Sheet.
+## demo.sheetSavedExpense.id
+Pengeluaran disimpan di Google Sheet Anda.
+## demo.sheetUnwired.en
+This part isn’t connected to your Google Sheet yet. Nothing was saved.
+## demo.sheetUnwired.id
+Bagian ini belum terhubung ke Google Sheet Anda. Tidak ada yang disimpan.
+## demo.sheetCaptureFootnote.en
+Photos are saved in your Google Drive. Receipts wait in the inbox until you review them.
+## demo.sheetCaptureFootnote.id
+Foto disimpan di Google Drive Anda. Struk menunggu di kotak masuk sampai Anda periksa.
+## demo.backTo.en
+Back to {screen}
+## demo.backTo.id
+Kembali ke {screen}
+## demo.reminderTitle.en
+Payment due: {bill}
+## demo.reminderTitle.id
+Tagihan jatuh tempo: {bill}
+## demo.reminderBody.en
+{amount} is due {date}. Mark it paid in ZIPPP when it’s done.
+## demo.reminderBody.id
+{amount} jatuh tempo {date}. Tandai lunas di ZIPPP setelah dibayar.
+## demo.reminderChannel.en
+Payment reminders
+## demo.reminderChannel.id
+Pengingat tagihan
+## demo.notificationsOn.en
+Reminders arrive at 9:00 the day before a bill with a reminder is due.
+## demo.notificationsOn.id
+Pengingat datang pukul 9.00 sehari sebelum tagihan yang diberi pengingat jatuh tempo.
+## demo.notificationsBlocked.en
+Notifications are off for ZIPPP. Turn them on in your phone settings to get payment reminders.
+## demo.notificationsBlocked.id
+Notifikasi ZIPPP mati. Nyalakan di pengaturan ponsel untuk menerima pengingat tagihan.
+## demo.notificationsDenied.en
+Payment reminders need notification permission. You can turn them on again here at any time.
+## demo.notificationsDenied.id
+Pengingat tagihan perlu izin notifikasi. Anda bisa menyalakannya lagi di sini kapan saja.
+## demo.notificationsAppOnly.en
+Payment reminders work in the ZIPPP app on your phone.
+## demo.notificationsAppOnly.id
+Pengingat tagihan berfungsi di aplikasi ZIPPP di ponsel Anda.
+## demo.reminderDelivered.en
+You’ll get a reminder at 9:00 the day before it’s due if notifications are on in Settings.
+## demo.reminderDelivered.id
+Anda akan diingatkan pukul 9.00 sehari sebelum jatuh tempo jika notifikasi menyala di Pengaturan.
+## demo.openSettings.en
+Open settings
+## demo.openSettings.id
+Buka pengaturan
+## demo.cameraBlocked.en
+Camera access is off for ZIPPP. Turn it on in your phone settings to take receipt photos.
+## demo.cameraBlocked.id
+Akses kamera untuk ZIPPP mati. Nyalakan di pengaturan ponsel untuk memotret struk.
+## demo.connectedSetupBody.en
+Add your first account and its current balance. It is saved in your own Google Sheet.
+## demo.connectedSetupBody.id
+Tambahkan akun pertamamu dan saldonya saat ini. Data tersimpan di Google Sheet milikmu.
+## demo.localSetupBody.en
+Add one sample account with a test balance, or start with the sample accounts already provided.
+## demo.localSetupBody.id
+Tambahkan satu akun contoh dengan saldo uji, atau mulai dengan akun contoh yang sudah tersedia.
+## demo.trySampleWorkspace.en
+Try the sample workspace
+## demo.trySampleWorkspace.id
+Coba ruang kerja contoh
+## demo.useSampleAccounts.en
+Use sample accounts
+## demo.useSampleAccounts.id
+Gunakan akun contoh
+## demo.addAccountAndContinue.en
+Add account and continue
+## demo.addAccountAndContinue.id
+Tambah akun dan lanjut
+## demo.previewWelcome.en
+Preview Welcome
+## demo.previewWelcome.id
+Pratinjau sambutan
 ## demo.everyday.en
 Everyday account
 ## demo.everyday.id
@@ -5382,9 +5632,9 @@ Everyday balance
 ## demo.balance.id
 Saldo harian
 ## demo.addExpense.en
-Add an expense
+Record expense
 ## demo.addExpense.id
-Tambah pengeluaran
+Catat pengeluaran
 ## demo.recordIncome.en
 Record income
 ## demo.recordIncome.id
@@ -5397,8 +5647,68 @@ Lihat aktivitas
 Amount
 ## demo.amount.id
 Jumlah
+## demo.expenseAmount.en
+Amount (Rp)
+## demo.expenseAmount.id
+Jumlah (Rp)
+## demo.expenseAmountPlaceholder.en
+0
+## demo.expenseAmountPlaceholder.id
+0
+## demo.expenseDescription.en
+What was it for?
+## demo.expenseDescription.id
+Untuk apa?
+## demo.expenseDescriptionPlaceholder.en
+e.g. Lunch
+## demo.expenseDescriptionPlaceholder.id
+mis. Makan siang
+## demo.expenseFootnote.en
+Updates spending and the selected account balance. You can edit it later.
+## demo.expenseFootnote.id
+Memperbarui pengeluaran dan saldo rekening yang dipilih. Anda dapat mengeditnya nanti.
 ## demo.description.en
 Description
+## demo.entryInvalid.en
+Enter a description, valid date, and whole-number amount greater than zero.
+## demo.entryInvalid.id
+Masukkan deskripsi, tanggal yang valid, dan jumlah bilangan bulat lebih dari nol.
+## demo.categoryOptional.en
+Category · optional
+## demo.categoryOptional.id
+Kategori · opsional
+## demo.otherCategory.en
+Other
+## demo.otherCategory.id
+Lainnya
+## demo.uncategorized.en
+Uncategorized
+## demo.uncategorized.id
+Tanpa kategori
+## demo.showWeekAmount.en
+Show this week's amount
+## demo.showWeekAmount.id
+Tampilkan jumlah minggu ini
+## demo.hideWeekAmount.en
+Hide this week's amount
+## demo.hideWeekAmount.id
+Sembunyikan jumlah minggu ini
+## demo.showBalanceAmount.en
+Show everyday balance
+## demo.showBalanceAmount.id
+Tampilkan saldo harian
+## demo.hideBalanceAmount.en
+Hide everyday balance
+## demo.hideBalanceAmount.id
+Sembunyikan saldo harian
+## demo.paymentInvalid.en
+Enter a payment name, a date in YYYY-MM-DD format, and a whole amount greater than zero.
+## demo.paymentInvalid.id
+Masukkan nama pembayaran, tanggal dalam format YYYY-MM-DD, dan jumlah bulat lebih dari nol.
+## demo.transferInvalid.en
+Choose different accounts and an amount available in the source account.
+## demo.transferInvalid.id
+Pilih rekening berbeda dan jumlah yang tersedia di rekening asal.
 ## demo.description.id
 Deskripsi
 ## demo.lunch.en
@@ -5414,21 +5724,45 @@ Save expense
 ## demo.saveExpense.id
 Simpan pengeluaran
 ## demo.captureBody.en
-Capture a sample receipt to add it to your review inbox.
+Capture now, review later.
 ## demo.captureBody.id
-Ambil struk contoh untuk menambahkannya ke kotak masuk tinjauan.
+Ambil foto sekarang, tinjau nanti.
+## demo.takePhoto.en
+Capture
+## demo.takePhoto.id
+Ambil foto
+## demo.choosePhoto.en
+Choose photo
+## demo.choosePhoto.id
+Pilih foto
+## demo.photoDraft.en
+Receipt photo
+## demo.photoDraft.id
+Foto struk
+## demo.photoError.en
+Could not open the camera or photo library. Check permissions and try again.
+## demo.photoError.id
+Kamera atau galeri tidak dapat dibuka. Periksa izin dan coba lagi.
+## demo.receiptInvalid.en
+Enter the merchant, a date in YYYY-MM-DD format, and a whole-number amount greater than zero. Today and Yesterday are also accepted.
+## demo.receiptInvalid.id
+Masukkan merchant, tanggal dalam format YYYY-MM-DD, dan jumlah bilangan bulat lebih dari nol. Today dan Yesterday juga diterima.
 ## demo.paperReceipt.en
-Sample receipt · simulated reading
+Place a receipt inside the frame
 ## demo.paperReceipt.id
-Struk contoh · pembacaan simulasi
+Letakkan struk di dalam bingkai
 ## demo.simulateCapture.en
-Simulate receipt capture
+Try a sample capture
 ## demo.simulateCapture.id
-Simulasikan pengambilan struk
+Coba ambil struk contoh
+## demo.mockScanNote.en
+Mock scan sample. These values were not read from a photo.
+## demo.mockScanNote.id
+Contoh hasil pindai mock. Nilai ini tidak dibaca dari foto.
 ## demo.manualExpense.en
-Enter an expense instead
+Record manually
 ## demo.manualExpense.id
-Masukkan pengeluaran
+Catat manual
 ## demo.pending.en
 Needs review
 ## demo.pending.id
@@ -5441,6 +5775,14 @@ Tinjau struk
 Capture another
 ## demo.captureAnother.id
 Ambil struk lain
+## demo.captureShort.en
+Capture
+## demo.captureShort.id
+Ambil struk
+## demo.discardReceipt.en
+Discard receipt
+## demo.discardReceipt.id
+Buang struk
 ## demo.merchant.en
 Merchant
 ## demo.merchant.id
@@ -5465,6 +5807,10 @@ Setujui sebagai pengeluaran
 Save & next
 ## demo.saveNext.id
 Simpan & lanjut
+## demo.saveForLater.en
+Save for later
+## demo.saveForLater.id
+Simpan untuk nanti
 ## demo.noReceipt.en
 No pending receipt
 ## demo.noReceipt.id
@@ -5554,17 +5900,25 @@ December 2
 ## demo.decemberSecond.id
 2 Desember
 ## demo.reminder.en
-Reminder
+Reminder preference
 ## demo.reminder.id
-Pengingat
+Preferensi pengingat
 ## demo.on.en
 On
 ## demo.on.id
 Aktif
 ## demo.savePayment.en
-Save payment reminder
+Save bill
 ## demo.savePayment.id
-Simpan pengingat pembayaran
+Simpan tagihan
+## demo.upcomingTotal.en
+Total upcoming
+## demo.upcomingTotal.id
+Total tagihan mendatang
+## demo.billChanged.en
+This payment has changed. Go back to Cash flow to check the latest details.
+## demo.billChanged.id
+Pembayaran ini sudah berubah. Kembali ke Arus kas untuk melihat detail terbaru.
 ## demo.saved.en
 Saved
 ## demo.saved.id
@@ -5769,10 +6123,50 @@ Pemasukan
 No matching transactions.
 ## demo.noMatches.id
 Tidak ada transaksi yang cocok.
+## demo.clearActivityFilter.en
+Clear search and filters
+## demo.clearActivityFilter.id
+Hapus pencarian dan filter
+## demo.emptyActivity.en
+Activity will appear here when you record your first transaction.
+## demo.emptyActivity.id
+Aktivitas akan muncul di sini setelah Anda mencatat transaksi pertama.
+## demo.emptySpending.en
+Expenses will appear here as you record them.
+## demo.emptySpending.id
+Pengeluaran akan muncul di sini setelah dicatat.
+## demo.emptySpendingPeriod.en
+No expenses recorded for this period. You can view all activity below.
+## demo.emptySpendingPeriod.id
+Tidak ada pengeluaran pada periode ini. Anda bisa melihat semua aktivitas di bawah.
+## demo.spendingCategories.en
+By category
+## demo.spendingCategories.id
+Menurut kategori
+## demo.spendingTransactions.en
+Transactions
+## demo.spendingTransactions.id
+Transaksi
+## demo.filter.transfer.en
+Transfers
+## demo.filter.transfer.id
+Transfer
+## demo.incomeFootnote.en
+Income adds to the selected account balance and leaves spending totals unchanged.
+## demo.incomeFootnote.id
+Pemasukan menambah saldo akun yang dipilih dan tidak mengubah total pengeluaran.
+## demo.emptyUpcoming.en
+No upcoming payments. Add one to keep track of its due date.
+## demo.emptyUpcoming.id
+Tidak ada pembayaran mendatang. Tambahkan pembayaran untuk mencatat tanggal jatuh temponya.
 ## demo.noTransaction.en
 No transaction selected
 ## demo.noTransaction.id
 Belum ada transaksi yang dipilih
+## demo.transactionUnavailable.en
+Open Activity to choose a transaction.
+## demo.transactionUnavailable.id
+Buka Aktivitas untuk memilih transaksi.
 ## demo.saveChanges.en
 Save changes
 ## demo.saveChanges.id
@@ -5850,3 +6244,755 @@ Sisihkan sebagian
 Capture / record
 ## demo.captureTab.id
 Ambil / catat
+
+## demo.mainBank.en
+Main bank
+## demo.mainBank.id
+Bank utama
+## demo.eWallet.en
+E-wallet
+## demo.eWallet.id
+Dompet digital
+## demo.savingsBank.en
+Savings bank
+## demo.savingsBank.id
+Bank tabungan
+## demo.accountWallet.en
+Wallet
+## demo.accountWallet.id
+Dompet
+## demo.spendingKind.en
+Spending
+## demo.spendingKind.id
+Pengeluaran
+## demo.fuel.en
+Fuel
+## demo.fuel.id
+Bahan bakar
+## demo.transport.en
+Transport
+## demo.transport.id
+Transportasi
+## demo.dinner.en
+Dinner
+## demo.dinner.id
+Makan malam
+## demo.software.en
+Software
+## demo.software.id
+Perangkat lunak
+## demo.rent.en
+Rent
+## demo.rent.id
+Sewa
+## demo.emergencyBuffer.en
+Emergency buffer
+## demo.emergencyBuffer.id
+Dana darurat
+## demo.close.en
+Close
+## demo.close.id
+Tutup
+## demo.inboxShort.en
+Inbox
+## demo.inboxShort.id
+Kotak masuk
+## demo.captureFootnote.en
+Captures are kept in the inbox. You can scan another receipt or leave and review later. This demonstration uses local, unencrypted storage; do not use real financial data.
+## demo.captureFootnote.id
+Foto struk disimpan di kotak masuk. Kamu bisa memindai struk lain atau keluar dan meninjau nanti. Demo ini menyimpan data secara lokal tanpa enkripsi. Jangan gunakan data keuangan asli.
+## demo.awaitingReview.en
+awaiting review
+## demo.awaitingReview.id
+menunggu ditinjau
+## demo.inboxNotice.en
+Captured receipts do not affect spending or balances until you approve them.
+## demo.inboxNotice.id
+Struk yang diambil tidak memengaruhi pengeluaran atau saldo sampai kamu menyetujuinya.
+## demo.inboxEmpty.en
+All caught up. No receipts waiting.
+## demo.inboxEmpty.id
+Semua sudah ditinjau. Tidak ada struk yang menunggu.
+## demo.captureReceipt.en
+Capture a receipt
+## demo.captureReceipt.id
+Ambil struk
+## demo.inboxFootnote.en
+In production, captured photos back up to your Google Drive independently of financial approval. No cloud connection is active in this prototype.
+## demo.inboxFootnote.id
+Dalam versi produksi, foto struk dicadangkan ke Google Drive kamu secara terpisah dari persetujuan keuangan. Prototipe ini belum terhubung ke cloud.
+## demo.ready.en
+Ready
+## demo.ready.id
+Siap ditinjau
+## demo.needsDetails.en
+Needs details
+## demo.needsDetails.id
+Perlu dilengkapi
+
+## demo.localTest.en
+Local test data only. Do not enter real financial information.
+## demo.localTest.id
+Hanya data uji lokal. Jangan masukkan informasi keuangan asli.
+
+## demo.localLoading.en
+Connecting to the local service...
+## demo.localLoading.id
+Menghubungkan ke layanan lokal...
+
+## demo.localWorking.en
+Updating the local workspace…
+## demo.localWorking.id
+Memperbarui ruang uji lokal…
+
+## demo.localReady.en
+Saved on this computer
+## demo.localReady.id
+Tersimpan di komputer ini
+
+## demo.localUnavailable.en
+Your test workspace couldn’t load. Refresh local data to try again.
+## demo.localUnavailable.id
+Ruang uji Anda tidak bisa dimuat. Segarkan data lokal untuk mencoba lagi.
+
+## demo.localStale.en
+The local service couldn’t confirm this request. Amounts may be out of date.
+## demo.localStale.id
+Layanan lokal tidak bisa mengonfirmasi permintaan ini. Jumlah yang ditampilkan mungkin belum terbaru.
+
+## demo.localRejected.en
+The local service rejected this request. Check your entries and try again.
+## demo.localRejected.id
+Layanan lokal menolak permintaan ini. Periksa isian Anda dan coba lagi.
+
+## demo.localPending.en
+A request is awaiting confirmation. Amounts may be out of date. Retry before recording more.
+## demo.localPending.id
+Ada permintaan yang menunggu konfirmasi. Jumlah mungkin belum terbaru. Coba lagi sebelum mencatat yang lain.
+
+## demo.localQueueUnavailable.en
+Pending requests couldn’t be checked. Refresh local data before recording more.
+## demo.localQueueUnavailable.id
+Permintaan tertunda tidak bisa diperiksa. Segarkan data lokal sebelum mencatat yang lain.
+
+## demo.localRetry.en
+Retry pending request
+## demo.localRetry.id
+Coba lagi permintaan tertunda
+
+## demo.localRefresh.en
+Refresh local data
+## demo.localRefresh.id
+Segarkan data lokal
+
+## demo.localSwitch.en
+Switch test user
+## demo.localSwitch.id
+Ganti pengguna uji
+
+## demo.localUserA.en
+Test user A
+## demo.localUserA.id
+Pengguna uji A
+
+## demo.localUserB.en
+Test user B
+## demo.localUserB.id
+Pengguna uji B
+
+## demo.localUnwired.en
+This interaction is still a visual demo. It has not been saved to the local service.
+## demo.localUnwired.id
+Interaksi ini masih berupa demo visual. Belum disimpan ke layanan lokal.
+
+## demo.localLastCheck.en
+Last checked {time}
+## demo.localLastCheck.id
+Terakhir diperiksa {time}
+
+## demo.localSavedExpense.en
+Test expenses are saved on your computer after confirmation.
+## demo.localSavedExpense.id
+Pengeluaran uji disimpan di komputer Anda setelah konfirmasi.
+
+## demo.accountInvalid.en
+Enter an account name and a whole opening balance of zero or more.
+## demo.accountInvalid.id
+Masukkan nama akun dan saldo awal dalam angka bulat, minimal nol.
+
+## demo.undoTransactionPrompt.en
+Undoing removes this entry from Activity and reverses its effect on account balances.
+## demo.undoTransactionPrompt.id
+Pembatalan menghapus entri ini dari Aktivitas dan mengembalikan perubahan saldo akun.
+## demo.confirmUndoTransaction.en
+Confirm undo
+## demo.confirmUndoTransaction.id
+Konfirmasi pembatalan
+## demo.keepTransaction.en
+Keep transaction
+## demo.keepTransaction.id
+Pertahankan transaksi
+
+## demo.cycleInvalid.en
+Choose a starting day between 1 and 28.
+## demo.cycleInvalid.id
+Pilih tanggal mulai antara 1 dan 28.
+## demo.paymentDateFormat.en
+YYYY-MM-DD
+## demo.paymentDateFormat.id
+YYYY-MM-DD
+## demo.reminderPreference.en
+The reminder preference is saved with the bill. This local version does not deliver notifications.
+## demo.reminderPreference.id
+Preferensi pengingat disimpan bersama tagihan. Versi lokal ini tidak mengirim notifikasi.
+## demo.recordBillPayment.en
+Choose the account you paid from to record this payment.
+## demo.recordBillPayment.id
+Pilih akun yang Anda gunakan untuk membayar tagihan ini.
+## demo.confirmBillPayment.en
+Record payment
+## demo.confirmBillPayment.id
+Catat pembayaran
+
+## demo.goalInvalid.en
+Enter a goal name or a whole target amount greater than zero.
+## demo.goalInvalid.id
+Masukkan nama target atau jumlah target dalam angka bulat lebih dari nol.
+## demo.goalSavingsUnavailable.en
+The savings account for this goal is unavailable.
+## demo.goalSavingsUnavailable.id
+Akun tabungan untuk target ini tidak tersedia.
+
+## demo.coachingOptIn.en
+Turn on coaching if you would like an optional suggestion.
+## demo.coachingOptIn.id
+Aktifkan pendampingan jika ingin melihat saran opsional.
+## demo.enableCoaching.en
+Turn on coaching
+## demo.enableCoaching.id
+Aktifkan pendampingan
+## demo.notificationPreferenceLocal.en
+This preference is saved locally. This version does not send notifications.
+## demo.notificationPreferenceLocal.id
+Preferensi ini disimpan secara lokal. Versi ini tidak mengirim notifikasi.
+## demo.checkInStoredLocally.en
+Your response stays in this local test workspace. No score is calculated.
+## demo.checkInStoredLocally.id
+Jawaban Anda tersimpan di ruang uji lokal ini. Tidak ada skor yang dihitung.
+
+## demo.statement.open.en
+Import statement
+## demo.statement.open.id
+Impor mutasi rekening
+## demo.statement.format.en
+Choose a CSV or XLSX file with up to 100 data rows and a size up to 256 KB. Use date (YYYY-MM-DD), description, and amount columns. Enter whole rupiah: negative for expenses and positive for income. Category and currency (IDR) are optional. XLSX imports use the first sheet.
+## demo.statement.format.id
+Pilih berkas CSV atau XLSX dengan maksimal 100 baris data dan ukuran 256 KB. Gunakan kolom date (YYYY-MM-DD), description, dan amount. Isi rupiah dalam angka bulat: negatif untuk pengeluaran dan positif untuk pemasukan. Kolom category dan currency (IDR) opsional. Impor XLSX menggunakan lembar pertama.
+## demo.statement.destination.en
+Import into
+## demo.statement.destination.id
+Impor ke rekening
+## demo.statement.choose.en
+Choose statement file
+## demo.statement.choose.id
+Pilih berkas mutasi
+## demo.statement.reading.en
+Preparing statement review…
+## demo.statement.reading.id
+Menyiapkan tinjauan mutasi…
+## demo.statement.review.en
+Review statement rows
+## demo.statement.review.id
+Tinjau baris mutasi
+## demo.statement.reviewHint.en
+Select the rows to import. Your balances update after you confirm.
+## demo.statement.reviewHint.id
+Pilih baris yang ingin diimpor. Saldo diperbarui setelah Anda mengonfirmasi.
+## demo.statement.invalid.en
+Check these data rows for missing or invalid values: {rows}.
+## demo.statement.invalid.id
+Periksa nilai yang kosong atau tidak valid pada baris data berikut: {rows}.
+## demo.statement.empty.en
+There are no new rows to import.
+## demo.statement.empty.id
+Tidak ada baris baru untuk diimpor.
+## demo.statement.duplicate.en
+Matching transaction found. This row will be skipped.
+## demo.statement.duplicate.id
+Ditemukan transaksi yang sama. Baris ini akan dilewati.
+## demo.statement.confirm.en
+Import selected ({count})
+## demo.statement.confirm.id
+Impor pilihan ({count})
+## demo.statement.readFailed.en
+Couldn’t open the statement. Check the file format and connection, then try again.
+## demo.statement.readFailed.id
+Mutasi tidak bisa dibuka. Periksa format berkas dan koneksi, lalu coba lagi.
+## demo.statement.saveFailed.en
+Couldn’t confirm the import. Choose the file again to check which rows are still available.
+## demo.statement.saveFailed.id
+Impor tidak bisa dikonfirmasi. Pilih kembali berkas untuk memeriksa baris yang masih tersedia.
+## demo.statement.saved.en
+Selected transactions imported.
+## demo.statement.saved.id
+Transaksi pilihan berhasil diimpor.
+## demo.statement.close.en
+Close statement import
+## demo.statement.close.id
+Tutup impor mutasi
+## landing.answers.title.en
+Three questions, answered every day
+## landing.answers.title.id
+Tiga pertanyaan, terjawab tiap hari
+## landing.answers.stand.title.en
+Where do I stand?
+## landing.answers.stand.title.id
+Posisi uangku gimana?
+## landing.answers.stand.body.en
+Today's spending, this week, and the balance you can use, on one screen.
+## landing.answers.stand.body.id
+Pengeluaran hari ini, minggu ini, dan saldo yang bisa dipakai, di satu layar.
+## landing.answers.coming.title.en
+What's coming?
+## landing.answers.coming.title.id
+Apa yang akan datang?
+## landing.answers.coming.body.en
+Bills and money in for this cycle, so the end of the month has no surprises.
+## landing.answers.coming.body.id
+Tagihan dan uang masuk siklus ini, jadi akhir bulan nggak bikin kaget.
+## landing.answers.next.title.en
+What can I do next?
+## landing.answers.next.title.id
+Langkah berikutnya apa?
+## landing.answers.next.body.en
+Put something aside for a goal, pay a bill, or fix an entry. You decide; nothing changes until you confirm.
+## landing.answers.next.body.id
+Sisihkan untuk tujuan, bayar tagihan, atau rapikan catatan. Kamu yang putuskan; tidak ada yang berubah sebelum kamu konfirmasi.
+## landing.own.title.en
+Your data stays yours
+## landing.own.title.id
+Datamu tetap milikmu
+## landing.own.sheet.en
+Your personal records are saved in a Google Sheet in your own Drive, with tabs you can open.
+## landing.own.sheet.id
+Catatan keuangan pribadimu tersimpan di Google Sheet di Drive kamu sendiri, dengan tab yang bisa kamu buka.
+## landing.own.drive.en
+ZIPPP sends receipt photos to your Google Drive and doesn’t keep a separate copy.
+## landing.own.drive.id
+ZIPPP mengirim foto struk ke Google Drive kamu tanpa menyimpan salinan terpisah.
+## landing.own.leave.en
+Disconnect any time. Your Sheet stays where it is.
+## landing.own.leave.id
+Putuskan kapan saja. Sheet kamu tetap di tempatnya.
+## landing.capture.title.en
+Record in seconds
+## landing.capture.title.id
+Catat dalam hitungan detik
+## landing.capture.expense.en
+Add an expense or income with an amount, a description and an account.
+## landing.capture.expense.id
+Tambah pengeluaran atau pemasukan dengan jumlah, keterangan, dan rekening.
+## landing.capture.receipt.en
+Save a receipt photo, fill in its details and check it before it counts as an expense.
+## landing.capture.receipt.id
+Simpan foto struk, isi detailnya, dan periksa sebelum dicatat sebagai pengeluaran.
+## landing.capture.statement.en
+Import a bank statement (CSV or XLSX). Rows already in your Sheet are skipped.
+## landing.capture.statement.id
+Impor mutasi rekening (CSV atau XLSX). Baris yang sudah ada di Sheet kamu dilewati.
+## landing.reminders.title.en
+Reminders before bills are due
+## landing.reminders.title.id
+Pengingat sebelum tagihan jatuh tempo
+## landing.reminders.body.en
+Bill reminders are planned for Android. You’ll be able to choose which bills to be reminded about.
+## landing.reminders.body.id
+Pengingat tagihan direncanakan untuk Android. Kamu bisa memilih tagihan mana yang ingin diingatkan.
+## landing.space.title.en
+Share a Space
+## landing.space.title.id
+Berbagi Space
+## landing.space.body.en
+Invite someone you trust to a shared Space for things you plan together.
+## landing.space.body.id
+Undang orang yang kamu percaya ke Space bersama untuk hal yang kalian rencanakan berdua.
+## seo.slogan.en
+See your money clearly, without the work of budgeting.
+## seo.slogan.id
+Lihat uangmu dengan jelas, tanpa repot bikin anggaran.
+## seo.feature1.en
+Accounts, spending and bills in one place
+## seo.feature1.id
+Rekening, pengeluaran, dan tagihan di satu tempat
+## seo.feature2.en
+Saved in a Google Sheet you own; receipt photos in your Google Drive
+## seo.feature2.id
+Tersimpan di Google Sheet milikmu; foto struk di Google Drive kamu
+## seo.feature3.en
+Bank statement import (CSV, XLSX) with duplicate checks
+## seo.feature3.id
+Impor mutasi rekening (CSV, XLSX) dengan cek duplikat
+## seo.feature4.en
+Upcoming bills and cash flow
+## seo.feature4.id
+Tagihan mendatang dan arus kas
+## seo.feature5.en
+Manual receipt review before approval
+## seo.feature5.id
+Periksa struk secara manual sebelum menyetujui
+## demo.today.en
+Today
+## demo.today.id
+Hari ini
+## demo.money.en
+Money
+## demo.money.id
+Uang
+## demo.spendableWallets.en
+Spendable wallets
+## demo.spendableWallets.id
+Saldo yang tersedia
+## demo.cashflowEstimate.en
+Cash flow estimate
+## demo.cashflowEstimate.id
+Perkiraan arus kas
+## demo.afterIncludedBills.en
+After included bills
+## demo.afterIncludedBills.id
+Setelah tagihan yang dihitung
+## demo.includedBillCount.en
+{count} included bills
+## demo.includedBillCount.id
+{count} tagihan dihitung
+## demo.forecastUnavailable.en
+Estimate unavailable. Check unpaid bill dates and amounts.
+## demo.forecastUnavailable.id
+Perkiraan tidak tersedia. Periksa tanggal dan jumlah tagihan yang belum dibayar.
+## demo.openCashflow.en
+Open Cash flow
+## demo.openCashflow.id
+Buka Arus kas
+## demo.openMoney.en
+View money overview
+## demo.openMoney.id
+Lihat ringkasan uang
+## demo.includedBills.en
+Included bills
+## demo.includedBills.id
+Tagihan yang dihitung
+## demo.overdue.en
+Overdue
+## demo.overdue.id
+Terlambat
+## demo.noIncludedBills.en
+No bills are included in this estimate.
+## demo.noIncludedBills.id
+Tidak ada tagihan yang dihitung dalam perkiraan ini.
+## demo.forecastAfterBills.en
+Estimated spendable balance after included bills:
+## demo.forecastAfterBills.id
+Perkiraan saldo setelah tagihan yang dihitung:
+## demo.otherUpcoming.en
+Other upcoming bills
+## demo.otherUpcoming.id
+Tagihan mendatang lainnya
+## demo.v11TypeExpense.en
+Spent something? Type it.
+## demo.v11TypeExpense.id
+Habis belanja? Catat di sini.
+## demo.v11CaptureShort.en
+Capture
+## demo.v11CaptureShort.id
+Foto struk
+## demo.v11ForecastUntil.en
+Estimated left until {date}
+## demo.v11ForecastUntil.id
+Perkiraan sisa hingga {date}
+## demo.v11ForecastBreakdown.en
+{wallets} in wallets − {bills} in bills
+## demo.v11ForecastBreakdown.id
+{wallets} di dompet − {bills} untuk tagihan
+## demo.v11DueOn.en
+Due {date}
+## demo.v11DueOn.id
+Jatuh tempo {date}
+## demo.v11UpcomingBills.en
+Upcoming bills
+## demo.v11UpcomingBills.id
+Tagihan mendatang
+## demo.v11ViewAllBills.en
+View all bills
+## demo.v11ViewAllBills.id
+Lihat semua tagihan
+## demo.v11PendingReceipts.en
+{count} receipts
+## demo.v11PendingReceipts.id
+{count} struk
+## demo.v11PendingReceipt.en
+{count} receipt
+## demo.v11PendingReceipt.id
+{count} struk
+## demo.v11NoBills.en
+No bills due before your next cycle.
+## demo.v11NoBills.id
+Tidak ada tagihan sebelum siklus berikutnya.
+## demo.v11RecentMovement.en
+Recent activity
+## demo.v11RecentMovement.id
+Aktivitas terbaru
+## demo.v11ActivityAll.en
+All transactions
+## demo.v11ActivityAll.id
+Semua transaksi
+## demo.v11Money.inYourWallets.en
+In your wallets
+## demo.v11Money.inYourWallets.id
+Di dompetmu
+## demo.v11Money.forecastTitle.en
+Estimated left this cycle
+## demo.v11Money.forecastTitle.id
+Perkiraan sisa siklus ini
+## demo.v11Money.forecastWallets.en
+{amount} in wallets
+## demo.v11Money.forecastWallets.id
+{amount} di dompet
+## demo.v11Money.forecastBills.en
+− {amount} in included bills
+## demo.v11Money.forecastBills.id
+− {amount} untuk tagihan yang dihitung
+## demo.v11Money.forecastUnavailableTitle.en
+Forecast unavailable
+## demo.v11Money.forecastUnavailableTitle.id
+Perkiraan belum tersedia
+## demo.v11Money.forecastUnavailableBody.en
+Check account balances and bill details to see an estimate.
+## demo.v11Money.forecastUnavailableBody.id
+Periksa saldo akun dan detail tagihan untuk melihat perkiraan.
+## demo.v11Money.recordedSpending.en
+Recorded spending
+## demo.v11Money.recordedSpending.id
+Pengeluaran tercatat
+## demo.v11Money.thisCycle.en
+This cycle
+## demo.v11Money.thisCycle.id
+Siklus ini
+## demo.v11Money.moneySetAside.en
+Money set aside
+## demo.v11Money.moneySetAside.id
+Uang yang disisihkan
+## demo.v11Money.savingsLabel.en
+Savings
+## demo.v11Money.savingsLabel.id
+Tabungan
+## demo.v11Money.noWallets.en
+No wallets yet
+## demo.v11Money.noWallets.id
+Belum ada dompet
+## demo.v11Money.noWalletsBody.en
+Add an account to see its balance here.
+## demo.v11Money.noWalletsBody.id
+Tambahkan akun untuk melihat saldonya di sini.
+## demo.spendingPeriod.en
+Spending period
+## demo.spendingPeriod.id
+Periode pengeluaran
+## demo.paydayCycles.en
+Payday cycles
+## demo.paydayCycles.id
+Siklus tanggal gajian
+## demo.calendarMonths.en
+Calendar months
+## demo.calendarMonths.id
+Bulan kalender
+## demo.currentCycle.en
+Current cycle
+## demo.currentCycle.id
+Siklus saat ini
+## demo.previousCycle.en
+Previous cycle
+## demo.previousCycle.id
+Siklus sebelumnya
+## demo.earlierCycle.en
+Earlier cycle
+## demo.earlierCycle.id
+Siklus lebih awal
+## demo.selectedPeriod.en
+Selected
+## demo.selectedPeriod.id
+Dipilih
+## demo.spendingPeriodRange.en
+{start} to {end}
+## demo.spendingPeriodRange.id
+{start} sampai {end}
+## demo.periodAmountUnavailable.en
+Amount unavailable
+## demo.periodAmountUnavailable.id
+Jumlah tidak tersedia
+## demo.periodUnavailable.en
+Spending period unavailable. Check transaction dates and amounts.
+## demo.periodUnavailable.id
+Periode pengeluaran tidak tersedia. Periksa tanggal dan jumlah transaksi.
+## demo.paydayCycleDescription.en
+Payday sets the cycle dates.
+## demo.paydayCycleDescription.id
+Tanggal gajian menentukan tanggal siklus.
+## demo.paydaySetting.en
+Payday setting
+## demo.paydaySetting.id
+Pengaturan tanggal gajian
+## demo.cancel.en
+Cancel
+## demo.cancel.id
+Batal
+## demo.periodExpenses.en
+Expenses
+## demo.periodExpenses.id
+Pengeluaran
+## demo.activityPeriodRange.en
+Recorded spending · {range}
+## demo.activityPeriodRange.id
+Pengeluaran tercatat · {range}
+## demo.clearPeriod.en
+Clear spending period
+## demo.clearPeriod.id
+Hapus periode pengeluaran
+## demo.clearPeriodShort.en
+Clear
+## demo.clearPeriodShort.id
+Hapus
+## demo.periodEmpty.en
+No expenses were recorded in this period.
+## demo.periodEmpty.id
+Tidak ada pengeluaran dalam periode ini.
+## demo.viewWalletActivity.en
+View {name} activity, balance {amount}
+## demo.viewWalletActivity.id
+Lihat aktivitas {name}, saldo {amount}
+## demo.walletActivityTitle.en
+Wallet activity
+## demo.walletActivityTitle.id
+Aktivitas dompet
+## demo.walletActivityBalance.en
+Balance · {amount}
+## demo.walletActivityBalance.id
+Saldo · {amount}
+## demo.renameWallet.en
+Rename wallet
+## demo.renameWallet.id
+Ubah nama dompet
+## demo.clearWalletFilter.en
+Clear wallet filter
+## demo.clearWalletFilter.id
+Hapus filter dompet
+## demo.walletName.en
+Wallet name
+## demo.walletName.id
+Nama dompet
+## demo.walletNameInvalid.en
+Enter a wallet name up to 200 characters.
+## demo.walletNameInvalid.id
+Masukkan nama dompet maksimal 200 karakter.
+## demo.walletNameSaveFailed.en
+Wallet name was not saved. Check the status above before trying again.
+## demo.walletNameSaveFailed.id
+Nama dompet belum tersimpan. Periksa status di atas sebelum mencoba lagi.
+## demo.saveWalletName.en
+Save name
+## demo.saveWalletName.id
+Simpan nama
+## demo.editTransactionDate.en
+Edit date
+## demo.editTransactionDate.id
+Ubah tanggal
+## demo.transactionDate.en
+Transaction date
+## demo.transactionDate.id
+Tanggal transaksi
+## demo.transactionDateHint.en
+Use YYYY-MM-DD. Only the date changes, not the amount or wallet balance.
+## demo.transactionDateHint.id
+Gunakan YYYY-MM-DD. Hanya tanggal yang berubah, bukan jumlah atau saldo dompet.
+## demo.transactionDateInvalid.en
+Enter a real date in YYYY-MM-DD format.
+## demo.transactionDateInvalid.id
+Masukkan tanggal yang valid dengan format YYYY-MM-DD.
+## demo.transactionDateSaveFailed.en
+Date was not changed. Check the status above before trying again.
+## demo.transactionDateSaveFailed.id
+Tanggal belum berubah. Periksa status di atas sebelum mencoba lagi.
+## demo.saveTransactionDate.en
+Save date
+## demo.saveTransactionDate.id
+Simpan tanggal
+## demo.cancelTransactionDate.en
+Cancel
+## demo.cancelTransactionDate.id
+Batal
+## demo.adjustCashBalance.en
+Adjust cash balance
+## demo.adjustCashBalance.id
+Sesuaikan saldo tunai
+## demo.cashCountPrompt.en
+Enter the cash you counted today, {date}.
+## demo.cashCountPrompt.id
+Masukkan jumlah uang tunai yang dihitung hari ini, {date}.
+## demo.cashCounted.en
+Counted cash
+## demo.cashCounted.id
+Uang tunai yang dihitung
+## demo.cashRecordedHint.en
+Recorded cash balance {amount}
+## demo.cashRecordedHint.id
+Saldo uang tunai tercatat {amount}
+## demo.cashCountInvalid.en
+Enter a whole rupiah amount.
+## demo.cashCountInvalid.id
+Masukkan jumlah rupiah dalam bilangan bulat.
+## demo.cashReviewAdjustment.en
+Review adjustment
+## demo.cashReviewAdjustment.id
+Tinjau penyesuaian
+## demo.cashRecorded.en
+Recorded cash
+## demo.cashRecorded.id
+Uang tunai tercatat
+## demo.cashDifference.en
+Difference
+## demo.cashDifference.id
+Selisih
+## demo.cashNewBalance.en
+New Cash balance
+## demo.cashNewBalance.id
+Saldo Tunai baru
+## demo.confirmCashAdjustment.en
+Confirm adjustment
+## demo.confirmCashAdjustment.id
+Konfirmasi penyesuaian
+## demo.cancelCashAdjustment.en
+Cancel
+## demo.cancelCashAdjustment.id
+Batal
+## demo.cashNoDifference.en
+The counted amount matches. No adjustment is needed.
+## demo.cashNoDifference.id
+Jumlah yang dihitung sama. Tidak perlu penyesuaian.
+## demo.cashAdjustmentNote.en
+Confirming changes only the Cash balance. It does not change spending.
+## demo.cashAdjustmentNote.id
+Konfirmasi hanya mengubah saldo Tunai. Pengeluaran tidak berubah.
+## demo.cashStaleConflict.en
+The Cash balance changed after this review. Review again before confirming.
+## demo.cashStaleConflict.id
+Saldo Tunai berubah setelah peninjauan ini. Tinjau kembali sebelum konfirmasi.
+## demo.cashReviewAgain.en
+Review again
+## demo.cashReviewAgain.id
+Tinjau kembali
+## demo.cashAdjustmentSaveFailed.en
+Adjustment was not confirmed. Check the status above before trying again.
+## demo.cashAdjustmentSaveFailed.id
+Penyesuaian belum dikonfirmasi. Periksa status di atas sebelum mencoba lagi.
+## demo.cashAdjustmentLabel.en
+Balance adjustment
+## demo.cashAdjustmentLabel.id
+Penyesuaian saldo

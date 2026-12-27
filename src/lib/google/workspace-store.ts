@@ -149,7 +149,14 @@ export async function loadWorkspaceForUser(
 export async function deleteWorkspace(): Promise<void> {
     const userId = await sessionUserId();
     if (!userId) return;
+    await deleteWorkspaceForUser(userId);
+}
+
+/** Forget ZIPPP's link to the user's Sheet. Returns the removed config. Use disconnectSheet to also drop cache. */
+export async function deleteWorkspaceForUser(userId: string): Promise<WorkspaceConfig | null> {
+    const current = (await readFile(userId)).workspace;
     await writeFile(userId, { version: 1, workspace: null });
+    return current;
 }
 
 export function workspacePublic(ws: WorkspaceConfig) {

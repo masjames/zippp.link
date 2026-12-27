@@ -1,0 +1,29 @@
+{
+  "source": "/Users/mm/Dev/adit/zippp/ZIPPP-Pivot-Kit/reference/ZIPPP-Prototype-v0.8.html",
+  "sha256": "dee313b6b187871e5a35b74b744d1e4e978230c28c8690402b1e02ca344914d9",
+  "viewport": {
+    "width": 400,
+    "minimumHeight": 844
+  },
+  "date": "2026-11-17",
+  "screens": [
+    "welcome",
+    "setup",
+    "home",
+    "expense",
+    "receipt",
+    "inbox",
+    "receiptReview",
+    "income",
+    "activity",
+    "transaction",
+    "spending",
+    "accounts",
+    "plans",
+    "bill",
+    "goal",
+    "coaching",
+    "settings",
+    "wellbeing"
+  ]
+}

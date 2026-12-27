@@ -1,0 +1,16 @@
+# Repository cleanup: preliminary keep and archive review
+
+Read-only inventory while the first v1.1 card is being verified. This is not a removal allowlist, a complete usage audit, or approval to change public routes.
+
+| Area | Finding | Preliminary disposition |
+|---|---|---|
+| `apps/expo-compat/` | Active Expo app, native Android host, QA, app design and prototype sources. The design tree is untracked in this checkout and includes the approved v1.1 baseline. | Keep. Pin exact v1.1 export and editable Pen master first; archive old duplicate boards only with owner approval and after validating offline PRD references. Never remove `apps/expo-compat/android/`. |
+| `src/app/`, `src/lib/`, root `package.json`, Next/TS config, `scripts/` | Next API, same-origin `/rn`, auth/native handoff, checkout/admin, build and test dependencies. `src/lib/review-ops.ts`, `batch-db.ts` and correction code still import `src/components/app/draft.ts`. | Keep live dependencies and supported routes, even when names look legacy. Marketing routes can move only after the receiving site owns required legal, links and redirects. No billing migration in this cleanup. |
+| `spec/`, `.planning/` | Canonical requirements and wording, offline PRD generator/reference annex, and GSD state consumed by the sibling Factory. | Keep. Match and rebuild before retiring any referenced asset. |
+| `tools/factory/` | 103 tracked files; old daemon and write/agent tools. The sibling `zippp-factory` dashboard does not need that runtime. Historical spec entities, brief and contracts still reference it. | Archive candidate, after mapping historical links and preserving the references needed by the PRD. No old settings, key files or logs copied. |
+| `tools/parity-audit/` | One tracked file. Its current references and future use for v1.1 parity still need checking. | Decide after parity work. |
+| `ZIPPP-Pivot-Kit/` and `.zippp-pivot/` | Historical designs; planning and the Indonesian PRD still cite pivot artifacts. 43 and 94 tracked files respectively; the v0.8 reference in `ZIPPP-Pivot-Kit` has owner changes. | Retain required historical exports until citations work without these trees. Owner-modified v0.8 separately protected; no move or delete before preserving it and approving the exact archive list. |
+| `demo/`, `eval/` | `npm run demo:live` still targets `demo/record-live.mjs`; `scripts/eval.ts` reads evaluation files. OCR verification is still a release gate. | Not safe to remove wholesale. First decide whether to retain and relocate supported tooling; preserve synthetic test/eval coverage. |
+| Root dossiers/status HTML and old agent wrappers | Historical artifacts and potential GSD/tool references. Not needed to remove for v1.1 behavior. | Candidate inventory only. Record exact referencing paths and recoverability before proposing a move. |
+
+Before removals: freeze the active route map including `/rn`, `/app` redirects, `/join`, `/rn/topup`, OAuth and legal; review code imports, dependency scripts, PRD direct/embedded references, and release runbooks. Validate a recoverable archive with per-file hashes in a safe location and obtain the exact owner-approved path list. Then rerun the same source-only build, fixture QA, guard and offline PRD checks. Do not include secrets or logs in archive work.

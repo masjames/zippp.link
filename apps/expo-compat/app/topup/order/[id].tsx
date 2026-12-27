@@ -1,9 +1,11 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { copy, useAppLanguage } from "../../../src/copy";
 import { SignInCard } from "../../../src/components/AccountActions";
-import { PreviewShell } from "../../../src/components/PreviewShell";
+import { PageShell, pageStyles } from "../../../src/components/PageShell";
+import { Button } from "../../../src/ui";
+import { money } from "../../../src/demo/model";
 import { loadSession, type SessionState } from "../../../src/home-data";
 
 type Order = { id: string; baseIdr: number; payIdr: number; state: "pending" | "claimed" | "approved" | "rejected" | "expired"; expiresAt: number };
@@ -70,24 +72,23 @@ export default function GoPayOrderScreen() {
   }
   void tick;
   const statusKey = order?.state === "approved" ? "app.order.approved" : order?.state === "rejected" ? "app.order.rejected" : order?.state === "expired" ? "app.order.expired" : order?.state === "claimed" ? "app.order.claimed" : "app.order.waiting";
-  return <PreviewShell language={language}>
-    <Text accessibilityRole="header" style={styles.title}>{copy("app.topup.title", language)}</Text>
-    {session.kind === "loading" ? <Text style={styles.body}>{copy("app.home.loading", language)}</Text> : null}
+  const t = (key: string) => copy(key, language);
+  return <PageShell title={t("app.topup.title")} language={language}>
+    {session.kind === "loading" ? <Text style={pageStyles.body}>{t("app.home.loading")}</Text> : null}
     {session.kind === "signedOut" ? <SignInCard language={language} /> : null}
-    {session.kind === "error" ? <Text style={styles.error}>{copy("app.error.failed", language)}</Text> : null}
-    {session.kind === "signedIn" && order ? <View style={styles.card}>
-      <Text style={styles.body}>{copy("app.order.payTo", language)}</Text>
-      <Text style={styles.number}>{gopay?.number}</Text>
-      <Text style={styles.muted}>{gopay?.name}</Text>
-      <View style={styles.amountCard}><Text style={styles.muted}>{copy("app.order.amount", language)}</Text><Text style={styles.amount}>Rp {order.payIdr.toLocaleString("id-ID")}</Text>{order.state === "pending" ? <Text style={styles.muted}>{copy("app.order.expiresIn", language).replace("{time}", remaining(order.expiresAt))}</Text> : null}</View>
-      <Text style={styles.status}>{copy(statusKey, language)}</Text>
-      {order.state === "pending" ? <Pressable accessibilityRole="button" disabled={busy} onPress={() => void action("claim")} style={[styles.button, busy && styles.disabled]}><Text style={styles.buttonText}>{copy("app.order.paid", language)}</Text></Pressable> : null}
-      {order.state === "pending" || order.state === "claimed" ? <Pressable accessibilityRole="button" disabled={busy} onPress={() => void action("cancel")} style={[styles.button, styles.secondary, busy && styles.disabled]}><Text style={styles.secondaryText}>{copy("app.order.cancel", language)}</Text></Pressable> : null}
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      <Pressable accessibilityRole="link" onPress={() => router.replace("/")} style={[styles.button, styles.secondary]}><Text style={styles.secondaryText}>{copy("app.nav.back", language)}</Text></Pressable>
+    {session.kind === "error" ? <Text accessibilityRole="alert" style={pageStyles.error}>{t("app.error.failed")}</Text> : null}
+    {session.kind === "signedIn" && order ? <View style={pageStyles.card}>
+      <Text style={pageStyles.strong}>{t("app.order.payTo")}</Text>
+      <Text selectable style={pageStyles.amount}>{gopay?.number}</Text>
+      <Text style={pageStyles.body}>{gopay?.name}</Text>
+      <Text style={pageStyles.label}>{t("app.order.amount")}</Text>
+      <Text selectable style={pageStyles.amount}>{money(order.payIdr, language)}</Text>
+      {order.state === "pending" ? <Text style={pageStyles.body}>{t("app.order.expiresIn").replace("{time}", remaining(order.expiresAt))}</Text> : null}
+      <Text accessibilityLiveRegion="polite" style={pageStyles.status}>{t(statusKey)}</Text>
+      {order.state === "pending" ? <Button label={t("app.order.paid")} size="large" disabled={busy} onPress={() => action("claim")} /> : null}
+      {order.state === "pending" || order.state === "claimed" ? <Button variant="secondary" label={t("app.order.cancel")} disabled={busy} onPress={() => action("cancel")} /> : null}
+      {error ? <Text accessibilityRole="alert" style={pageStyles.error}>{error}</Text> : null}
     </View> : null}
-    {session.kind === "signedIn" && !order ? <Text style={error ? styles.error : styles.muted}>{error || copy("app.order.waiting", language)}</Text> : null}
-  </PreviewShell>;
+    {session.kind === "signedIn" && !order ? <Text style={error ? pageStyles.error : pageStyles.body}>{error || t("app.order.waiting")}</Text> : null}
+  </PageShell>;
 }
-
-const styles = StyleSheet.create({ title: { color: "#180c0b", fontSize: 30, fontWeight: "800" }, card: { gap: 12, borderRadius: 16, backgroundColor: "#fff", padding: 20 }, body: { color: "#180c0b", fontSize: 18, fontWeight: "700" }, number: { color: "#180c0b", fontSize: 20, fontWeight: "700" }, muted: { color: "#64514c" }, amountCard: { gap: 4, borderRadius: 12, backgroundColor: "#f6f3f2", padding: 14 }, amount: { color: "#180c0b", fontSize: 25, fontWeight: "800" }, status: { textAlign: "center", color: "#180c0b", fontWeight: "600" }, button: { borderRadius: 999, backgroundColor: "#f04c24", padding: 15, alignItems: "center" }, buttonText: { color: "#170b08", fontWeight: "700" }, secondary: { backgroundColor: "#f3f0ef" }, secondaryText: { color: "#180c0b", fontWeight: "700" }, disabled: { opacity: 0.5 }, error: { color: "#a52117", fontWeight: "600" } });

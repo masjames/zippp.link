@@ -1,0 +1,38 @@
+# M5: statement import into the connected Sheet on Android. Push ${STATEMENT_FILE} to /sdcard/Download first. Starts anywhere in the app.
+appId: com.anonymous.zipppexpocompat
+name: M5 statement - import one row into the Sheet
+---
+- tapOn: '^Home$'
+- tapOn: '^View all$'
+- tapOn: '^Import statement$'
+- scrollUntilVisible:
+    element: '^Choose statement file$'
+    direction: DOWN
+    centerElement: true
+- tapOn: '^Choose statement file$'
+- runFlow:
+    when:
+      notVisible: '^${STATEMENT_FILE}$'
+    commands:
+      - tapOn: 'Show roots'
+      - tapOn: '^Downloads$'
+- scrollUntilVisible:
+    element: '^${STATEMENT_FILE}$'
+    direction: DOWN
+- tapOn: '^${STATEMENT_FILE}$'
+- extendedWaitUntil:
+    visible: '^Review statement rows$'
+    timeout: 20000
+- scrollUntilVisible:
+    element: '^${STATEMENT_TITLE},.*'
+    direction: DOWN
+    centerElement: true
+- tapOn: '^${STATEMENT_TITLE},.*'
+- scrollUntilVisible:
+    element: '^Import selected \(1\)$'
+    direction: DOWN
+    centerElement: true
+- tapOn: '^Import selected \(1\)$'
+- extendedWaitUntil:
+    visible: '^Selected transactions imported.*'
+    timeout: 20000

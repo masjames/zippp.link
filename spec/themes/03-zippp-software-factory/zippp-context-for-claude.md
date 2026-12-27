@@ -1,72 +1,141 @@
 # zippp — Single-File Context for Claude and Pi
 
-**Purpose:** the **only** document an agent needs to understand zippp and act.
-Product laws, API contracts, Android/Play rules, Rev 2 sheet design, pricing,
-factory as-built, backlog, risks, env names, and next work are all inlined below.
+**Owner direction, 2026-11-20 (supersedes older client status below):**
+The standalone Kotlin `android/` project has been deleted at the owner's explicit
+request. Expo + React Native + Tamagui under `apps/expo-compat/` is the application
+to finish. Its generated Android host remains required for native Expo builds.
+Build and verify the app against a real local HTTP API first, using local test
+identities/data and mocked receipt extraction. A Preview account is not required
+for this milestone. The existing `/demo` route uses in-memory state; that alone
+does not complete the local HTTP API requirement. Older Kotlin implementation
+and device-verification sections below are historical evidence, not current
+execution instructions. The current sequence and acceptance gates live in `.planning/ROADMAP.md`.
 
-**Self-containment rule (binding for agents):**
+The eventual financial source of truth remains the user's Google Sheets, with
+receipt files in the user's Google Drive. Local fixture storage is development
+test data only, never a second production ledger. Production mobile stays dark.
+The marketing landing and the private finance app remain separate experiences.
 
-- Do **not** open other markdown under `spec/` to understand the product.
-  Theme specs, audits, reviews, Pi brief, master factory spec, and archives are
-  human/history artifacts. This file supersedes them for agent understanding.
-- You **may** read and edit **source code** under `src/`, `android/`,
-  `tools/factory/` — code is the implementation truth for shapes already shipped.
-- You **may** edit `spec/wording.txt` when changing user-visible copy (it is a
-  string table, not a design doc). Format: `key = value` lines, EN/ID sections;
-  Android strings are generated from it via `npm run android:strings`.
-- You **may** flip `status:` on one entity file under
-  `spec/themes/03-zippp-software-factory/entities/` when verifying a task.
-  Entity bodies are checklist trackers; contracts live here.
-- Do **not** invent API shapes, column maps, or Play behaviors that contradict
-  this file. If code and this file disagree on a shipped path, trust the code
-  and update this file in the same change.
+The synthetic local Expo Activity screen supports reviewed CSV/XLSX statement
+imports. The local template has a `date` (ISO date), `description`, and signed
+whole-IDR `amount` column, with optional `category` and `currency` (IDR).
+The first XLSX sheet is used. Normalized review rows expire after 15 minutes
+and are removed on the next authenticated fixture API request. Each review is
+scoped to the test identity and Space. The uploaded file is discarded after
+parsing. Balance changes require explicit confirmation of selected valid
+rows. The API skips exact matches by account, date, direction, amount, and
+normalized description, then rechecks selected rows atomically at confirmation.
+Undoing an imported row allows it to be imported again. This contract is for
+the local fixture API. The future Google Sheets flow must implement its own
+review persistence, ownership, and duplicate guarantees.
 
-**Snapshot:** 2026-11-16  
-**Previous snapshot:** 2026-11-03 (superseded)  
+In the synthetic Expo workspace, an upcoming payment opens a prefilled form.
+Saving edits changes the existing unpaid bill and the total of upcoming bills.
+Only confirming Mark paid records an expense and changes an account balance.
+Edits check the bill version in the authenticated Space and reject paid bills.
+An unchanged legacy date without a year is kept. Starting a monthly repeat
+requires a full date, and changing the date changes the next month's due day.
+Undo keeps an edited next occurrence and reopens the earlier occurrence as a
+one-time bill, so re-recording the payment does not duplicate the schedule.
+
+Use local Maestro flows under `apps/expo-compat/.maestro/` for native Expo UI
+verification. Run tests against synthetic workspaces and keep financial
+invariants covered by local HTTP tests.
+
+The local Expo workspace shows a last-checked time after a confirmed snapshot
+read or write. On connection failure it retains that snapshot with an
+out-of-date warning. A cold workspace displays a recovery action until it has
+confirmed data. A write with unknown delivery keeps its original operation key
+and remains pending until the server confirms it. Switching test identities
+clears the previous workspace's displayed data and draft fields.
+
+In the native local preview, a new confirmed fixture workspace opens on
+Welcome. The user can start with the supplied sample accounts or add one
+sample Bank, Wallet, or Cash account in Initial setup. The fixture API records
+completion and any opening account together, within the authenticated
+workspace. Completed and older fixture workspaces open on Home. Settings
+can replay the Welcome preview without changing any account or ledger.
+
+**GSD reconciliation, 2026-11-20:** `.planning/PROJECT.md` is the current product
+context and `.planning/ROADMAP.md` is the only active roadmap. This document
+retains existing implementation/API/billing contracts and historical evidence.
+Older self-containment rules, Factory execution priorities, Kotlin tasks and
+Sheet-as-only-a-landing-surface claims are superseded by current owner decisions.
+No automatic commit is authorized. User Sheets remains the canonical financial
+ledger; server credit/billing records remain separate and authoritative.
+
+**Purpose:** the main single-file context for agents working on zippp. It
+holds product laws, backend API and billing contracts, the Expo app map, the
+milestone summary, risks, and env names. Kotlin material is kept only as a
+historical appendix at the end.
+
+**Source order (binding for agents):**
+
+1. `.planning/PROJECT.md`, `.planning/ROADMAP.md`, and `.planning/STATE.md`
+   hold current product context, milestones, and status. Agents may read them.
+   If they conflict with this file, they win.
+2. This file holds existing contracts (section 7), laws, and orientation.
+3. Source code is the implementation truth. If code and this file disagree,
+   trust the code and fix this file in the same change.
+
+**Other reading rules:**
+
+- Other markdown under `spec/` (theme specs, audits, reviews, Pi brief, master
+  factory spec, archives, `android-spec/`) is human or historical material. It
+  is not required reading and does not set current priorities.
+- You may read and edit source code under `src/`, `apps/expo-compat/`, and
+  `tools/factory/`. The root `android/` Kotlin project no longer exists.
+- You may edit `spec/wording.txt` when changing user-visible copy. Format:
+  `key = value` lines with EN/ID sections. Expo copy is generated from it into
+  `apps/expo-compat/src/generated/wording.ts` by
+  `apps/expo-compat/scripts/generate-copy.mjs`.
+- Factory entity files under `spec/themes/03-zippp-software-factory/entities/`
+  are historical trackers. Do not use them to pick work.
+- Do not invent API shapes, column maps, or store behaviors that contradict
+  this file or the code.
+
+**Snapshot:** 2026-11-22\
+**Previous snapshot:** 2026-11-16 (superseded)\
 **Repository:** `github.com/masjames/zippp.link`  
 **Local path:** `/Users/mm/Dev/adit/zippp`  
 **Production:** `https://www.zippp.link` and `https://www.zippp.link/id`  
 **Preview:** `https://preview.zippp.link`
 
-**What changed through 2026-11-16:**
+**What changed through 2026-11-22:**
 
-1. **ROAD-001 Phase 2 done:** this file realigned to DIR-001 + DEC-001…005 +
-   ROAD-001 (living-spec rewrite + backlog disposition per DEC-005).
-2. **Product north star:** Zippp Space personal finance OS — monthly fair-use
-   subscription (web checkout), Android full client, Notification Listener capture.
-3. **Priority gate:** Production mobile waits on **STORY-102**, not companion
-   **STORY-101**. FEAT-113 and FEAT-114 Phase 3 code is complete. The next task
-   is Phase 4 FEAT-102 + FEAT-115; native compile and device checks are on the
-   owner's Mac.
-4. Legacy prepaid credits and pairing-only Android **still run in code** until
-   ROAD Phases 4–6; do not treat them as destination UX.
-5. Production mobile still dark; Space capture path not proven on device yet.
-6. **2026-11-03:** Phase 3 code (FEAT-113 auth, FEAT-114 Space) plus the Android
-   companion were uncommitted. Commit hygiene closed in four commits; worktree
-   clean. Device proof is still the open gate.
-7. **2026-11-16 v2 local work:** owner-confirmed baseline `v2` at
-   `9799859786d238c3796910cbacbe01cb62d51d78`. Local pivot added cashflow
-   models, default-template candidates, synthetic balance projection,
-   read-only Home/Inbox, account-scoped AES-GCM draft storage, and browser
-   identity checks. The 117-test, TypeScript, isolated web build, and synthetic
-   browser gates pass. No real Google or production calls; native build/device
-   proof remains for the owner's Mac. Commit `6984759d08cdfcc384640aadef41adf28ea765d0`
-   was pushed to `origin/v2`; the Mac checkout still needs to pull.
-8. **Local dummy preview:** `ZIPPP_LOCAL_DUMMY_AUTH=1` in Next development mode
-   exposes `local-preview-user` only on loopback or the configured tailnet host.
-   Server auth remains signed out; all non-bootstrap APIs and non-GET actions
-   are blocked. Production/Vercel never issue this identity.
+1. **2026-11-20 owner direction:** the Kotlin `android/` project is deleted.
+   Expo + React Native + Tamagui under `apps/expo-compat/` is the app. Its
+   generated Android host `apps/expo-compat/android/` is required and kept.
+2. **GSD is the workflow.** `.planning/` is the source for current status.
+   Factory execution priorities (ROAD-001 phases, FEAT-102 / FEAT-115 next) are
+   superseded.
+3. **M1 and M2 passed.** Expo talks to a real loopback HTTP API backed by
+   synthetic SQLite fixtures. Brand v3 colors are in place.
+4. **M3 is in progress.** Plans 03-01 to 03-09 are complete. 03-10 (edit an
+   unpaid scheduled payment) is open.
+5. **2026-11-22 local gates:** root `npm test` 121 of 122 passing (the
+   local-finance test file fails to load, see section 11). Expo tests 23 of 23
+   passing. Root and Expo `tsc --noEmit` pass.
+6. Production mobile stays dark. No production, Preview, or real Google calls
+   are part of the current workflow.
+
+Earlier snapshot notes (2026-11-03 commit hygiene, 2026-11-16 v2 baseline
+`9799859786d238c3796910cbacbe01cb62d51d78`, local dummy preview) are history.
+The dummy preview flag `ZIPPP_LOCAL_DUMMY_AUTH=1` still exists in code and still
+blocks all non-bootstrap APIs and non-GET actions.
 
 ---
 
 ## 0. How to use this file
 
-1. Read this file end to end once per session.
-2. Treat every law and contract below as binding.
-3. Before claiming "shipped", re-check: `git status`, `npm test`, `npx tsc --noEmit`,
-   and (if relevant) Preview / device behavior. Status sections are a snapshot.
-4. Do one task at a time from §19.
-5. Keep the worktree clean. Commit with explicit pathspecs. Never `git add -A`.
+1. Read `.planning/STATE.md` first, then this file once per session.
+2. Treat the laws in section 3 and the contracts in section 7 as binding unless
+   `.planning/` or the code says otherwise.
+3. Before claiming "shipped", re-check `git status`, the test and type gates in
+   section 17, and observed behavior. Status sections here are a snapshot.
+4. Do one task at a time. The current task is in `.planning/STATE.md`.
+5. Protect dirty work. Do not stage, commit, push, reset, clean, or delete
+   unless the owner asks. Never `git add -A`.
 6. Never print `.env*`, tokens, Preview bypass values, or `tools/factory/.factory-key`.
 
 ---
@@ -75,11 +144,12 @@ factory as-built, backlog, risks, env names, and next work are all inlined below
 
 **Zippp Space** is a personal finance OS: capture spend (scan, manual, or
 notification prompt), track assets and goals, share a Space with anyone you
-trust. Web and Android are the same product; pay on the web (DEC-002).
+trust. The Expo app is the client; pay on the web only (DEC-002).
 
-Shipped spine today still lands confirmed spend rows in the user's Google Sheet
-when connected — Sheet is a landing surface, not the whole product forever
-(DIR-001).
+The user's Google Sheets is the eventual canonical accepted financial ledger,
+and receipt files live in the user's Drive. ZIPPP keeps only a disposable,
+user/Space-scoped cache. The older "Sheet is only a landing surface" wording is
+superseded.
 
 ---
 
@@ -90,50 +160,42 @@ absorb Meta conversation fees and Twilio markups.
 
 The active product shape is:
 
-1. **Web** (`src/app`) is the master portal:
-   - Google OAuth
-   - Google Sheet setup and template selection
-   - subscription / plan management (web checkout; legacy credit top-up in code)
-   - device pairing and revocation
-   - Telegram linking
-2. **Android full client** (`android/`, DEC-003) — product parity with web except
-   payment. **As-shipped today:** pairing + capture client:
-   - pair with an 8-character code (FEAT-113 adds Google / magic-link auth)
-   - CameraX receipt capture; Notification Listener proactive capture (ROAD Phase 4)
-   - review with `Terima | Ubah | Buang`
-   - append accepted rows
-3. **Telegram bot** (`src/lib/telegram/`) handles:
-   - account linking
-   - `/saldo`
-   - `/bantuan`
-   - low-credit alerts
-   - top-up confirmations
-   - new-device alerts
-4. **WhatsApp is archived.** Do not add WhatsApp features. Legacy `src/lib/wa/`
+1. **Expo app** (`apps/expo-compat/`, Expo + React Native + Tamagui) is the
+   private finance app. It targets 18 screens: Welcome, Setup, Home, Expense,
+   Capture, Inbox, Review, Income, Activity, Transaction, Spending, Accounts,
+   Cashflow, Payment, Savings, Coaching, Settings, and Well-being, plus CSV/XLSX
+   statement import. See section 8.
+2. **Next.js backend and web** (`src/app`) keep the existing contracts in
+   section 7: Google OAuth, Sheet setup, Web-only billing and credits, devices,
+   Spaces, Telegram. The dev-gated `/api/local-finance` routes serve the
+   synthetic local workflow.
+3. **Marketing site** (`/`, `/id`, persona and comparison pages) is a separate
+   product from the private app.
+4. **Telegram bot** (`src/lib/telegram/`) handles linking, `/saldo`, `/bantuan`,
+   and alerts.
+5. **WhatsApp is archived.** Do not add WhatsApp features. Legacy `src/lib/wa/`
    code remains until a cleanup task removes it.
-5. **Software Factory** (`tools/factory/`) is the local Product OS:
-   - Go daemon + React command center
-   - entity Kanban, Design/Gap views, grooming LLM, verifier
-   - does **not** edit product code; indexes entity markdown only
+6. **Software Factory** (`tools/factory/`) still exists as a local tool. It no
+   longer sets execution priorities. GSD does.
 
 **Current production posture:** mobile API is dark. `MOBILE_API_ENABLED` is not
-set in Production. Preview is enabled for testing.
+set in Production. Production mobile must not be enabled. Preview status is in
+section 10 and is unverified for this snapshot.
 
-**Current milestone:**
+**Current milestone (from `.planning/STATE.md`, 2026-11-22):**
 
-- ROAD-001 Phases 1–3 code is complete; Android device proof remains open.
-- Phase 4 capture loop is FEAT-102 + FEAT-115. Their implementations are in
-  verification; native compile and device behavior are the next owner-Mac gate.
-- Production mobile stays dark until STORY-102 passes.
-- The local v2 web pivot has read-only cashflow Home/Inbox and encrypted,
-  owner-scoped receipt drafts. Actual workbook behavior remains unverified.
+- M3 application workflows, in progress. 03-01 to 03-09 complete.
+- Open: 03-10, edit an unpaid scheduled payment (APP-10), and the screen
+  deviations recorded by 03-09. See section 19.
+- All M3 work uses synthetic local data and deterministic mock extraction.
 
 ---
 
 ## 3. Product laws (non-negotiable)
 
-**Direction authority:** `entities/direction/DIR-001` + `DEC-*` + `ROAD-001`.
-If this file conflicts with those cards, **the cards win**.
+**Direction authority:** current owner decisions in `.planning/PROJECT.md`.
+DIR-001 and DEC-* cards are kept where PROJECT.md reconciles them. If this file
+conflicts with `.planning/`, **`.planning/` wins**.
 
 1. **Zippp Space is the product.** Personal finance OS; shared Space; not a
    multi-persona receipt mill.
@@ -151,16 +213,19 @@ If this file conflicts with those cards, **the cards win**.
 6. **Server decides money and admin.**
    Never trust the browser or mobile client for balance, entitlement, or admin.
 7. **Every user-visible string lives in `spec/wording.txt`.**
-   Android strings are generated from it. Do not hardcode UI copy.
+   Expo copy is generated from it. Do not hardcode UI copy.
 8. **No receipt image store on zippp servers.**
    Optional photo proof goes to the user's Drive only.
 9. **No em dashes or hype words** in user-facing copy.
 10. **No secrets in git, logs, or `NEXT_PUBLIC_*`.**
-11. **Android is a full client** (DEC-003). Payment stays web-only. Proactive
-    capture via Notification Listener is in-scope (DEC-004); Accessibility is not.
-12. **Google Sheet** remains a connected landing surface for spend rows while
-    Space expands. Do not assume Sheet-only forever, and do not silently abandon
-    connected sheets.
+11. **The Expo app is the client** (DEC-003, as reconciled 2026-11-20). There
+    is no native billing and payment stays web-only. Opt-in notification
+    prompts are in scope for M5 (DEC-004). Accessibility-service scraping is
+    not. Do not restore the Kotlin project.
+12. **User Google Sheets is the canonical accepted financial ledger**, with
+    receipt files in the user's Drive. ZIPPP stores only minimal operational
+    metadata and a disposable, user/Space-scoped cache. Local SQLite fixtures
+    are development test data, never a second ledger.
 
 ---
 
@@ -272,7 +337,7 @@ Upload fail → append without link, soft notice. zippp keeps no server image co
 **As-shipped today:** single `sheet_tab`, no Summary, no daily block, no product
 Drive proof upload.
 
-### 4.6 Review card ops (web + Android target)
+### 4.6 Review card ops (web; Expo app target)
 
 | Template | Extra card fields |
 |---|---|
@@ -288,7 +353,7 @@ the user enters one. Corrections POST `/api/corrections` with before/after/flags
 ### 4.7 Pricing and credits
 
 **North star (DEC-002):** monthly subscription + fair-use usage %; checkout
-web-only. Android shows plan status / usage only — never sells.
+web-only. The app shows plan status and usage only. It never sells.
 
 **Legacy in code until ROAD Phase 6 (FEAT-117):**
 
@@ -339,7 +404,21 @@ Landing
 
 Google account identity is the verified OAuth token subject (`sub`). If token
 identity cannot be resolved, sign-in and Sheet connection fail closed; never
-substitute a generic placeholder user ID.
+substitute a generic placeholder user ID. The Web OAuth callback logs only a
+fixed failure message for provider or storage exceptions, not their contents.
+The M4 callback route tests use synthetic OAuth data; see `.planning/STATE.md`
+for live verification status. Sheet setup on Expo Web creates a workbook only
+after explicit Create sheet submission. The connect route rejects non-object
+JSON before provider I/O and redacts unexpected failure details from logs.
+The isolated localhost Sheet smoke runner opts into a durable per-user,
+per-title creation claim. With that guard active, an unconfirmed create returns
+`SHEET_CREATE_UNCONFIRMED` and cannot retry creation for the same title inside
+that runner. A completed request only replays the still-connected workbook.
+The scratch claims are removed after the runner exits; production still has
+only its existing duplicate-name check, not a concurrent idempotency guarantee.
+Web connect recognizes the exact Personal expense header layout on an existing
+workbook and preserves a known mapping when the saved tab and headers match.
+The localhost reopen-only runner rejects workbook creation.
 
 Guard order:
 
@@ -414,7 +493,7 @@ empty states; capture is disabled. Middleware returns 403 for all application
 API calls except auth-bootstrap reads. Production and Vercel cannot enable this
 mode.
 
-### Android capture (legacy pairing build; FEAT-113 replaces entry auth)
+### Android capture (historical Kotlin client, deleted 2026-11-20; not an instruction)
 
 ```text
 first launch
@@ -451,11 +530,10 @@ Web browser
      -> Kasera QRIS / Paddle
      -> Telegram Bot API
 
-Android APK
-  -> POST /api/auth/pair/claim
-  -> POST /api/extract
-  -> POST /api/sheets/append
-  -> all authenticated with a mobile bearer JWT
+Expo app (apps/expo-compat)
+  -> local workflow: http://127.0.0.1:4318/api/local-finance (synthetic, dev only)
+  -> existing receipt client: POST /api/extract, POST /api/sheets/append
+  -> mobile bearer JWT contracts in section 7 still exist in the backend
 
 Telegram
   -> POST /api/telegram/webhook
@@ -473,7 +551,8 @@ Telegram
 | Credits | Upstash Redis, atomic Lua spend/grant |
 | Payments | Kasera QRIS (ID), Paddle (intl), manual GoPay fallback |
 | Extraction | PP-OCRv6 -> DeepSeek Flash -> verifier -> Gemini last resort |
-| Android | Kotlin, Compose, Material 3, CameraX, OkHttp, Kotlinx Serialization |
+| App | Expo SDK ~58, React Native 0.88, Tamagui 3, expo-router (Kotlin client deleted) |
+| Local API | Node HTTP host on 127.0.0.1:4318, Node SQLite fixtures (development only) |
 | Telegram | Bot API, webhook, private-chat linking |
 | Copy | `spec/wording.txt` through `src/lib/content.ts` |
 
@@ -505,6 +584,29 @@ Rules:
 
 ## 7. Backend contracts
 
+**Code check, 2026-11-22.** Each contract below was compared with `src/`.
+Notes per contract:
+
+| Contract | Result |
+|---|---|
+| 7.1 Web session | Not re-checked in detail. Unverified. |
+| 7.2 Mobile gate | Code matches (`src/lib/mobile/config.ts`). Production and Preview env values are unverified for this snapshot. |
+| 7.3 Pairing | Code matches (alphabet, 10 min TTL, `SET NX`, `GETDEL`, per-hour limit). Legacy: its only client was the deleted Kotlin app. |
+| 7.4 Mobile JWT | Code matches (HS256, aud, iss, ver, scope, 30 days). Legacy client, backend kept. |
+| 7.5 Devices | Code matches key names and Lua touch. Legacy client, backend kept. |
+| 7.6 Resolver | Fixed below. `/api/extract` uses `mobile-auth`, not this resolver. Known gap: `/api/billing/subscribe` and `/api/billing/balance` do not reject or trim mobile callers. |
+| 7.6 FEAT-119 | Still not built. Sheet, notice, contribute and device routes read the web cookie only. |
+| 7.7 Extract | Code matches (`image` only, JPEG/PNG/WebP, 12 MB, `scanId`, debug trace). |
+| 7.8 Verifier | Covered by `verify-receipt.test.ts`; passes. |
+| 7.9 Review FSM | Web contract kept. Android lines are legacy. |
+| 7.10 Append | Code matches, plus `plan_used_pct` in the success body. Refund key mismatch still exists (section 11). |
+| 7.11 Formula safety | Covered by `sheet-safe.test.ts`; passes. |
+| 7.12 Credits | `IDR_PER_CREDIT = 150` and `CREDIT_TTL_DAYS = 30` match. More `bill:*` keys exist than listed. Pricing table values beyond those two constants are unverified. |
+| 7.13 Telegram | Code matches key names, timing-safe compare, commands, 600 s link TTL. |
+| 7.14 App version | Code matches. Legacy: no current client. |
+| 7.15 Spaces | Routes and 7-day hashed invites match. Extra routes exist: `/api/spaces/[spaceId]/assets`. |
+| 7.16 Local finance | New. Development-only synthetic API used by the Expo app. |
+
 ### 7.1 Web session
 
 - Cookie: `zippp_sid`.
@@ -522,8 +624,9 @@ Rules:
   - pairing endpoints return 404
   - bearer auth is rejected
   - the web device UI is hidden
-- Production currently has no `MOBILE_API_ENABLED` and no `MOBILE_JWT_SECRET`.
-- Preview has both enabled.
+- Production had no `MOBILE_API_ENABLED` and no `MOBILE_JWT_SECRET` at the last
+  recorded check. Keep it that way.
+- Preview had both enabled at the last recorded check. Unverified for 2026-11-22.
 
 ### 7.3 Pairing
 
@@ -705,14 +808,26 @@ POST /api/auth/logout           mobile bearer or web session
    - `loadWorkspaceForUser(userId)`
    - `appendRows(..., userId)`
 
-Routes using it:
+Routes using it (checked 2026-11-22):
 
 ```text
-/api/extract
 /api/sheets/append
 /api/billing/balance
+/api/billing/plan
+/api/billing/subscribe
 /api/corrections
+/api/auth/logout
+/api/cashflow/legacy-summary
+/api/receipts/file
+/api/sheets/disconnect
+/api/spaces/** (all Space routes)
 ```
+
+`/api/extract` does not use it. It uses `resolveBearerUser` from
+`src/lib/auth/mobile-auth.ts`, as the data boundary requires.
+
+Known gap: rule 3 is not enforced on `/api/billing/subscribe` today. The code
+does not reject a mobile token there. This is listed under FEAT-119 below.
 
 #### GET /api/auth/mobile/me
 
@@ -739,12 +854,15 @@ Pure shaping lives in `src/lib/mobile/me-workspace.ts` (tested).
 ```
 
 `plan` and `workspace` are `null` when absent. The response has no credit count
-on purpose: Android shows fair-use percent (`plan.used_pct`), never a balance
-(DEC-002). `spreadsheet_title` feeds the sheet pill on the capture screen.
+on purpose: the client shows fair-use percent (`plan.used_pct`), never a balance
+(DEC-002). `PLAN_INCLUDED_CAPTURES` defaults to 300 in `src/lib/billing/config.ts`;
+the 200 above is only an example. `spreadsheet_title` feeds the sheet pill on the capture screen.
 
 #### PLANNED: bearer auth for sheet, device, notice and contribute routes (FEAT-119)
 
-Not built. Full design in `android-spec/09-bearer-route-slice.md`. Today these
+Not built (checked 2026-11-22). Historical design in
+`spec/themes/03-zippp-software-factory/android-spec/09-bearer-route-slice.md`,
+written for the deleted Kotlin client. Reassess for Expo under M4. Today these
 routes read the web cookie only, so a phone cannot set up a sheet:
 
 ```text
@@ -845,7 +963,7 @@ Rules:
 - On `402 NO_CREDITS`, show a neutral zero-quota state, not a purchase link.
 - On `409 SCAN_ALREADY_SENT`, check the stored result and treat it as success if
   the row exists.
-- On `401 DEVICE_REVOKED`, clear the local token and return to pairing.
+- On `401 DEVICE_REVOKED`, clear the local token and return to sign in.
 - On `401 GOOGLE_RECONSENT`, tell the user to sign in again on the web.
 - If the receipt date is unknown, leave it empty unless the user enters one.
 
@@ -861,7 +979,9 @@ Review card status (FEAT-102, FEAT-118 S9):
   until each flagged field is edited or the box is ticked.
 - An unknown receipt date stays empty until the user supplies one.
 - `sendOne` posts `payment`, `purpose` and `customer` as well as staff and outlet.
-- Android review is built to the same contract (see section 11); device run pending.
+- The Kotlin review screen that followed this contract is deleted. The Expo
+  receipt rules live in `apps/expo-compat/src/receipt-flow.ts` and are tested in
+  `apps/expo-compat/tests/receipt-flow.test.mjs`.
 
 ### 7.10 Append
 
@@ -893,7 +1013,8 @@ Request:
   "outlet": "Pusat",
   "payment": "QRIS",
   "purpose": null,
-  "customer": null
+  "customer": null,
+  "photoFileId": "optional Drive file id from POST /api/receipts/file"
 }
 ```
 
@@ -906,7 +1027,8 @@ Success:
   "spreadsheet_title": "Pengeluaran 2026",
   "sheet_tab": "Sheet1",
   "scanId": "uuid",
-  "credits_remaining": 84
+  "credits_remaining": 84,
+  "plan_used_pct": null
 }
 ```
 
@@ -930,6 +1052,41 @@ Rules:
 - A successful append is never refunded because a later balance read failed.
 - Mobile must present a server-issued scan id.
 - Low-credit Telegram alert is sent after a successful spend.
+- When a plan meter applies, no credit is spent; the capture is recorded on the
+  plan and `plan_used_pct` is returned.
+- (M4, 2026-11-23) Before any spend, the Receipt ID column of the user's Sheet
+  is read. If the scanId is already present the route returns success with
+  `rows_written: 0, duplicate: true` and no charge. The Sheet is the durable
+  idempotency record, so retries are safe even without Upstash. If the column
+  cannot be read the route returns `503 APPEND_UNCONFIRMED` and writes nothing.
+- One in-flight append per `userId:scanId` per process; a concurrent duplicate
+  returns `409 APPEND_IN_PROGRESS`.
+- `photoFileId` is linked (Photo column, plain URL) only after Drive confirms
+  the file belongs to the caller and carries this scanId in appProperties.
+- Successful or uncertain appends invalidate the user's ledger read cache.
+
+#### Receipt files (M4)
+
+`POST /api/receipts/file?receiptId=<scanId>`, body raw `image/jpeg` (max 5 MB).
+Uploads to the user's own Drive folder `[zippp] receipts` (drive.file scope,
+created by ZIPPP). One file per Receipt ID; a retry returns the same file.
+Mobile needs a server-issued scanId. Returns `{ ok, fileId }`. ZIPPP keeps no
+copy. Errors: `RECEIPT_ID_INVALID`, `SCAN_NOT_ISSUED`, `UNSUPPORTED_MEDIA 415`,
+`TOO_LARGE 413`, `GOOGLE_RECONSENT 401`, `UPLOAD_UNCONFIRMED 503`.
+
+#### Summary cache and disconnect (M4)
+
+`GET /api/cashflow/legacy-summary` accepts web cookie or mobile bearer and
+optional `refresh=1`. It returns `freshness: { lastSyncedAt, stale, source }`.
+Sheet values are cached per user and spreadsheet (`ledger:v1:<user>:<sheet>`)
+for 2 minutes. Remote cache is used only when Upstash and
+`TOKEN_ENCRYPTION_KEY` are both set (values encrypted); otherwise memory.
+If the Sheet is unreachable, the last copy (up to 24h) is returned with
+`stale: true`; reconsent errors never show cached data.
+
+`POST /api/sheets/disconnect` (bearer or cookie) removes only the caller's
+ZIPPP workspace link and cache. The Sheet and Drive files are untouched.
+Web logout and `DELETE /api/sheets/workspace` also clear the cache.
 
 Error codes:
 
@@ -950,6 +1107,10 @@ OUTLET_REQUIRED         400
 PAYMENT_INVALID         400
 ROWS_INVALID            400
 APPEND_FAILED           4xx/5xx
+APPEND_IN_PROGRESS      409
+APPEND_UNCONFIRMED      503
+PHOTO_INVALID           400
+PHOTO_UNCONFIRMED       503
 SERVER_MISCONFIGURED    503
 ```
 
@@ -979,7 +1140,8 @@ it, a receipt or client edit can inject a formula into the user's Sheet.
 - Without Upstash, the app runs unconfigured and does not enforce credits.
   Production must use Upstash.
 
-Keys:
+Keys (main ones; `src/lib/billing/` also uses `bill:order:*`, `bill:orders:*`,
+`bill:invite:*`, `bill:doku:*`, and `bill:codes`):
 
 ```text
 bill:acct:<userId>
@@ -993,7 +1155,8 @@ bill:kasera:tx:<txId>
 bill:kasera:user:<userId>
 ```
 
-Pricing:
+Pricing (historical prepaid values; only the Rp 150 unit and 30-day lots are
+confirmed in `src/lib/billing/config.ts`; the rest is unverified):
 
 | | Indonesia `/id` | International `/` |
 |---|---|---|
@@ -1088,7 +1251,8 @@ Response:
 
 - `mandatory` is computed from `min_supported_version_code`.
 - Play channel returns `play_store_url` and no APK URL.
-- The Android sideload installer is not implemented yet.
+- Legacy. No current client reads this endpoint. The Kotlin sideload plan is
+  gone; Expo update strategy is undecided.
 - A Play build must not install GitHub APKs.
 
 ### 7.15 Zippp Space membership (FEAT-114)
@@ -1100,7 +1264,7 @@ carries `space_id`, `display_name`, `owner_user_id`, `members[]` (`user_id`,
 | Method | Path | Who |
 |---|---|---|
 | GET, POST | `/api/spaces` | any signed-in user; POST creates |
-| GET, PATCH | `/api/spaces/[spaceId]` | members; PATCH owner only |
+| GET, PATCH | `/api/spaces/[spaceId]` | members; PATCH owner only. GET includes `viewer_user_id` (the caller) |
 | POST | `/api/spaces/[spaceId]/invite` | owner only |
 | DELETE | `/api/spaces/[spaceId]/members/[userId]` | owner only |
 | POST | `/api/spaces/[spaceId]/leave` | members, never the owner |
@@ -1112,105 +1276,144 @@ carries `space_id`, `display_name`, `owner_user_id`, `members[]` (`user_id`,
 - The owner cannot leave or be removed. Removing a member also clears their index.
 - Web: `/app/settings/space` manages create, invite, remove, leave; `/join?code=`
   is the invite landing page. OAuth login accepts `?next=` (same-origin only).
-- Android: `GET /api/spaces` returns each Space with role and member count; the
-  camera screen lists Space names. Copy says Space, never family (DEC-001).
+- `GET /api/spaces` returns each Space with role and member count. The Expo
+  `app/space.tsx` and `app/join.tsx` call these routes. Copy says Space, never
+  family (DEC-001).
+- Asset routes also exist: `/api/spaces/[spaceId]/assets` and
+  `/api/spaces/[spaceId]/assets/[assetId]` (FEAT-116, `ledger-store.ts`).
+
+### 7.16 Local finance API (development only)
+
+- Handler: `src/lib/local-finance/service.ts`. Statement parsing:
+  `src/lib/local-finance/statement.ts`.
+- Hosts: `scripts/local-finance-server.mjs` (Node, `127.0.0.1:4318`) and the
+  Next routes `src/app/api/local-finance/{route.ts,session,statement}`.
+- Gate: both refuse to run unless `NODE_ENV=development` and
+  `ZIPPP_LOCAL_FINANCE=1`. The Next route also returns 404 on `VERCEL` or `CI`.
+- Storage: `.data/local-finance/fixtures.sqlite` (ignored by git). Synthetic
+  data only. Never a production ledger.
+- Identities: fake `test-a` and `test-b`, each with its own Space. A loopback
+  session request issues an ephemeral token. Clients do not persist it.
+- Commands include `bill.create`, `bill.edit` (with `version`), and `bill.pay`.
+  Edits reject paid bills (`BILL_ALREADY_PAID`, 409) and stale versions
+  (`BILL_CHANGED`, 409).
+- Mutations and their operation (idempotency) keys commit in one SQLite
+  transaction. A retried key returns current state.
+- The top block of this file states the statement import, bill edit, freshness,
+  and onboarding rules for this API.
 
 ---
 
-## 8. Android app
+### 7.17 Connected ledger (the user's Sheet; dark unless `ZIPPP_CONNECTED_LEDGER=1`)
 
-**Product (DEC-003):** first-class Zippp Space client — same capabilities as web
-except payment (DEC-002). Auth target: Google + magic link (FEAT-113). Proactive
-capture via **Notification Listener Service** (DEC-004); Accessibility scrape is out.
+Web cookie or mobile bearer (`resolveRequestUser`). Every route answers 404 when the flag is off.
+The Sheet is the ledger: tabs Accounts, Transactions, Bills, Receipts, Settings, Journal and hidden
+`_zippp_ops`; writes are one RAW `values:batchUpdate`; a revision check returns `LEDGER_CHANGED`;
+unreadable cells fail closed as `LEDGER_UNREADABLE` with `tab` and `row`.
 
-### Play billing constraints (DEC-002; binding on all flavors)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/ledger` | snapshot `{ state, revision, updatedAt, ledgerTitle }`; `NO_LEDGER` 404 |
+| POST | `/api/ledger` | one command, `Idempotency-Key` required, 8 KB; same reducer as local (`applyLedgerCommand`, mode `connected`, rejects `receipt.mock` and `fixtures.reset`) |
+| GET, POST | `/api/ledger/setup` | list owned `[zippp]` ledgers; `attach` or `create`. Create first attaches an owned `[zippp] <name>` that already reads as a ledger (a lost earlier reply), refuses a taken name (`SHEET_NAME_IN_USE` 409), then takes a create-once claim: Upstash `SET NX` when configured, the private file claim in development, and none when deployed without a durable store (`SHEET_CREATE_UNAVAILABLE` 503). An uncertain create leaves the claim pending (`SHEET_CREATE_UNCONFIRMED`) |
+| POST | `/api/ledger/statement` | `{ filename, base64, accountId }` CSV/XLSX → preview with duplicates marked; never writes the Sheet. Preview kept 15 min per user and Sheet (memory, or encrypted remote store), replaced by a newer one, deleted after import |
 
-Goal: no Play Billing / IAP; checkout stays on the web (strategy, not a legal guarantee).
+Statement import: `POST /api/ledger` `{ type: "statement.import", input: { previewId, selected } }`.
+Unknown, used or replaced previews return `STATEMENT_REVIEW_EXPIRED` 409; duplicate rows cannot be
+selected (400). Space detail `GET /api/spaces/[spaceId]` also returns `viewer_user_id`.
 
-- **No** IAP, pricing screens, credit packs, or checkout on Android.
-- **No** anti-steering CTAs ("buy on website", "upgrade at zippp.link", etc.).
-- **Legacy pairing build:** no in-app registration until FEAT-113; entry is 8-char code only.
-- Copy uses **"kuota scan" / "sisa scan"** (legacy credit meter) or fair-use **%**
-  after FEAT-117 — never kredit, saldo, Rp, $ on Android.
-- **Never** render raw server error strings. Map codes (`NO_CREDITS`,
-  `GOOGLE_RECONSENT`, `DEVICE_REVOKED`, …) to wording keys.
-- Zero quota UI: neutral status + **Muat Ulang** + **Bantuan** only.
-  No purchase link, no "hubungi admin untuk membeli".
-- Telegram low-credit alerts: informational only, no purchase URL.
-- Do not add Android top-up or Play Billing — DEC-002 forbids it (FEAT-112 parked).
+## 8. Expo app (`apps/expo-compat/`)
 
-### Build
+The app is Expo SDK ~58, React Native 0.88, Tamagui 3, and expo-router.
+Android package: `com.anonymous.zipppexpocompat`. Scheme: `zippp-expo-compat`.
 
-- Gradle 8.9, AGP 8.7.2, Kotlin 2.0.21
-- `compileSdk 35`, `targetSdk 35`, `minSdk 26`
-- JDK 21 for Gradle, Java 17 bytecode
-- Flavors:
-  - `play`: no GitHub APK install, no `REQUEST_INSTALL_PACKAGES`; future Play IAU
-  - `sideload`: `REQUEST_INSTALL_PACKAGES`; future GitHub OTA via `/api/app-version`
-
-### Current app flow (as built today, device run pending)
+### Folder map
 
 ```text
-MainActivity
-  -> token in SecureTokenStore?
-     no  -> SignInScreen (Google, magic link, or pairing code)
-     yes -> CameraScreen (capture, inline draft strip)
-              -> POST /api/extract -> draft in BatchStore
-              -> ReviewScreen as an overlay (ops, line edits, flags, corrections)
-                 -> Accept -> send queue -> POST /api/sheets/append
-                 -> Delete -> discard
-            Settings -> quota, notification capture, sign out
-            Space    -> members, invites, assets, goals
-            Manual   -> POST /api/scan/manual
+apps/expo-compat/
+├── app/                 # expo-router routes
+│   ├── _layout.tsx
+│   ├── index.tsx        # entry
+│   ├── demo.tsx         # the 18-screen app (in-memory demo or local API mode)
+│   ├── capture.tsx  inbox.tsx  settings.tsx  sheet.tsx
+│   ├── space.tsx  join.tsx  topup.tsx  topup/
+├── src/
+│   ├── demo-api.ts                  # demo domain operations and in-memory state
+│   ├── local-finance-client.ts      # HTTP client for the local API
+│   ├── use-local-finance.ts         # hook for local API mode
+│   ├── local-fixture-storage(.web).ts  # pending synthetic requests (SQLite / localStorage)
+│   ├── StatementImport.tsx  pick-statement(.web).ts  statement-types.ts
+│   ├── receipt-flow.ts  home-data.ts  draft-store(.native).ts  camera-temp(.native).ts
+│   ├── design/          # AccountSelect(.web).tsx, ZipppBrand, ZipppIcon
+│   ├── components/
+│   └── generated/wording.ts         # generated from spec/wording.txt
+├── tamagui.config.ts    # ZIPPP tokens (Brand v3 roles and legacy aliases)
+├── scripts/generate-copy.mjs        # wording.txt -> src/generated/wording.ts
+├── scripts/prepare-local-api.mjs    # adb reverse 4318 and API check
+├── tests/               # node:test suites (home-data, receipt-flow, demo-api)
+├── .maestro/            # Android UI flows, see README.md there
+├── design/SCREEN-PARITY.md          # screen matrix and visual deviations
+└── android/             # generated Expo native host. Required. Keep it.
 ```
 
-### Target app flow (FEAT-118, FEAT-120; specs in `android-spec/`)
+### Run it
+
+From the repository root, with an Android emulator already running:
+
+```sh
+npm run local:api                                # synthetic API on 127.0.0.1:4318
+npm run android:local --prefix apps/expo-compat  # Expo dev client in local API mode
+```
+
+`android:local` sets `EXPO_PUBLIC_ZIPPP_LOCAL_API=1`, regenerates copy, runs
+`adb reverse tcp:4318 tcp:4318`, and fails if the API is not answering. Metro
+uses `localhost:8081`.
+
+Other modes:
+
+- `npm run android:preview --prefix apps/expo-compat` runs the in-memory demo.
+  It does not prove HTTP persistence.
+- `npm run web --prefix apps/expo-compat` and
+  `npm run export:web --prefix apps/expo-compat` for Expo Web. The web export
+  uses base URL `/rn`.
+
+### Maestro
+
+Flows live in `apps/expo-compat/.maestro/`:
 
 ```text
-Sign in -> sheet check (grant, choose, create) -> HOME (main dashboard)
-HOME: today and last spending read from the user's Sheet, Sheets card, quota bar,
-      Space card, drafts card, Scan and Manual buttons
-  Scan   -> Capture (back always returns Home) -> Review sheet -> send queue
-  Manual -> Manual entry (Home only, not on Capture)
-  Space card -> Space (also linked from Settings; back returns Home)
-  gear   -> Settings
-Header on every screen except sign in and sheet choose: wordmark, Home (not on Home),
-Settings (not on Settings). No credit pill on Android (DEC-002).
+activity-empty.android.yaml            # Activity search and tab navigation
+statement-import.android.yaml          # CSV import with duplicate warning
+network/spending-drilldown.android.yaml
+network/payment-edit.android.yaml      # 03-10 bill edit flow
+network/onboarding.android.yaml        # Welcome and Initial setup
+network/workspace-recovery.android.yaml  # offline, stale and lost response
+network/fixture-proxy.mjs              # in-memory proxy on 45318 for network flows
 ```
 
-Per-screen Android specs live in `android-spec/` (index in the FEAT-118 card). FEAT-118
-is rebuilding the chrome and screens to match the web (web is the visual reference).
-Built and compiling: tokens, `Shell.kt`, header, Settings quota, Space, Capture and
-Review rewrite from the earlier plan. Not built: the Home dashboard (FEAT-120), the
-bearer sheet and device routes with the Google grant (FEAT-119), and the screen
-changes listed in `android-spec/02` to `07`. Button heights follow the canonical table
-in `android-spec/01` section 3.
+Example, from the repository root:
 
-`ApiClient`: claim, extract, append. Preview builds may send a Vercel bypass
-header — keep that APK private.
+```sh
+maestro --device emulator-5554 test apps/expo-compat/.maestro/activity-empty.android.yaml
+```
 
-### Token storage
+Maestro needs Java 17 or 21. `.maestro/README.md` has the exact setup for each
+flow, including the statement fixture and the proxy. Maestro was not run for
+this snapshot.
 
-- Android Keystore AES-256-GCM; ciphertext in private prefs.
-- `allowBackup=false`. No token in logs.
+### Tests
 
-### Target Android capabilities (not all shipped)
+- Expo unit tests: `apps/expo-compat/tests/*.test.mjs`, run with
+  `npm test --prefix apps/expo-compat`.
+- Local API HTTP tests: `src/lib/local-finance/service.test.mjs`, run with
+  `npm run test:local-api` (also part of root `npm test`).
+- Evidence for each plan: `.planning/phases/*/*-SUMMARY.md` and `evidence/`.
 
-| Capability | Status |
-|---|---|
-| Pairing code claim + JWT | Done (Preview verified) |
-| CameraX capture | Done |
-| Review Terima/Ubah/Buang | Partial (merchant/total only) |
-| Hard-flag block + ack | Partial |
-| Template ops + line-item Ubah + corrections | FEAT-102 |
-| QR pairing + steady / auto-snap | FEAT-107 |
-| Photo proof upload | FEAT-103 |
-| Offline queue + EXIF strip | FEAT-108 |
-| Sideload OTA (SHA-256 + signer + PackageInstaller) | FEAT-105 |
-| Play In-App Updates | FEAT-106 |
-| Space device E2E proof (ROAD gate) | STORY-102 |
-| Legacy companion E2E (parked) | STORY-101 |
-| Production mobile enable | FEAT-110 (blocked on STORY-102) |
+### Native capability status
+
+Camera capture uses `expo-camera` and `expo-image-picker`. Draft storage uses
+`expo-secure-store` and `expo-sqlite`. There is no notification listener. Real
+device and iOS checks belong to M5. Kotlin details are in the appendix.
 
 ---
 
@@ -1251,9 +1454,12 @@ header — keep that APK private.
 - Path: **`spec/wording.txt` only** (do not move; `content.ts` and
   `next.config.ts` hard-trace it).
 - Server parses once via `src/lib/content.ts`; resolve with `src/lib/t.ts`.
-- Android `res/values/strings.xml` generated:
-  `npm run android:strings` → `scripts/gen-android-strings.mjs`.
-- Rules: no em dashes; no hype words; never hardcode UI strings in TS/Kotlin.
+- Expo copy is generated into `apps/expo-compat/src/generated/wording.ts` by
+  `apps/expo-compat/scripts/generate-copy.mjs`. It runs before `start`, `web`,
+  `export:web`, `typecheck`, and `android:local`.
+- `scripts/gen-android-strings.mjs` still exists but targeted the deleted Kotlin
+  project. The `android:strings` npm script no longer exists.
+- Rules: no em dashes; no hype words; never hardcode UI strings.
 
 ### Env var names (values never in git or this doc)
 
@@ -1269,6 +1475,8 @@ Telegram: `TELEGRAM_*`, `TELEGRAM_WEBHOOK_SECRET`.
 Admin: `ADMIN_EMAILS`.  
 App version / OTA: `APP_*` channel version fields.  
 WA legacy: `WA_CHANNEL_ENABLED`, `WA_*`.  
+Local finance (dev only): `ZIPPP_LOCAL_FINANCE=1`, `EXPO_PUBLIC_ZIPPP_LOCAL_API=1`.\
+Local dummy preview (dev only): `ZIPPP_LOCAL_DUMMY_AUTH=1`.\
 Factory LLM (local only): `ZIPPP_FACTORY_LLM_API_KEY` or
 `tools/factory/.factory-key`.
 
@@ -1280,208 +1488,160 @@ Never use `NEXT_PUBLIC_*` for secrets. PostHog public key is the exception.
 
 ### Production
 
-- `https://www.zippp.link`
-- `https://www.zippp.link/id`
-- Mobile API dark:
-  - no `MOBILE_API_ENABLED`
-  - no `MOBILE_JWT_SECRET`
+- `https://www.zippp.link` and `https://www.zippp.link/id`.
+- Mobile API dark at the last recorded check (no `MOBILE_API_ENABLED`, no
+  `MOBILE_JWT_SECRET`). Not re-checked for this snapshot. Never enable it.
 - WhatsApp channel off.
-- Do not promote mobile changes to Production until **STORY-102** passes (ROAD-001).
+- No production calls are part of the current workflow.
 
 ### Preview
 
-- `https://preview.zippp.link`
-- Preview-only environment:
-  - `MOBILE_API_ENABLED=true`
-  - generated `MOBILE_JWT_SECRET`
-  - `GOOGLE_REDIRECT_URI=https://preview.zippp.link/api/auth/callback`
-- Google OAuth redirect URI added.
-- Vercel SSO protection is enabled.
-- The test APK contains a Preview-only automation bypass header.
-- Do not distribute that APK.
+- `https://preview.zippp.link`. Last recorded with `MOBILE_API_ENABLED=true`,
+  its own `MOBILE_JWT_SECRET`, and Vercel SSO protection. Unverified for
+  2026-11-22. Not needed for the current milestone.
 
-### Android build targets (decided 2026-11-05)
+### Native builds
 
-Detail: `android-spec/01-shell-and-navigation.md` section 12.
+- The only native host is `apps/expo-compat/android/` (generated by Expo, kept
+  in the worktree as untracked files).
+- Kotlin APK targets, flavors, and the Preview test APK are historical. See the
+  appendix.
 
-| Build | `API_BASE_URL` | Bypass header |
-|---|---|---|
-| Debug (`link.zippp.app.debug`) | `https://preview.zippp.link` unless `ZIPPP_API_BASE_URL` overrides | only when `ZIPPP_VERCEL_BYPASS` is set |
-| Release (`link.zippp.app`) | `https://www.zippp.link` (never the apex, which redirects) | never. The release build fails if one is set |
-| Local emulator | `http://10.0.2.2:3000` | none |
+### Repo state (2026-11-22)
 
-Production mobile stays dark (`MOBILE_API_ENABLED` unset) until STORY-102 passes.
-To enable: owner sets `MOBILE_JWT_SECRET` (new, 32+ random bytes) and
-`MOBILE_API_ENABLED=true` in Vercel Production and redeploys. Roll back by setting
-`MOBILE_API_ENABLED=false` and redeploying. The Google OAuth consent screen is the
-production one the web app uses. Android adds Android clients (debug and release
-SHA-1) to the same Cloud project and no new scopes.
-
-### Test APK
-
-```text
-/Users/mm/Dev/adit/zippp/android/app/build/outputs/apk/sideload/debug/app-sideload-debug.apk
-```
-
-- ~34 MB, debug-signed
-- `versionName 1.0.0-preview2-sideload`
-- package `link.zippp.app.debug`
-- points to `https://preview.zippp.link`
-- includes the Preview bypass header
-- pairing confirmed on a real device
-- capture / review / append **not** confirmed end to end
-
-### Repo state (2026-11-16)
-
-- Working branch: `v2` (owner-confirmed).
-- Canonical baseline: `9799859786d238c3796910cbacbe01cb62d51d78`.
-- v2 task changes are committed and pushed to `origin/v2`. Preserve unrelated
-  changes; the Mac checkout must pull before running. Do not assume it is clean.
-- Local verification used sanitized isolated web workspaces. No real Google
-  account, Sheet, Drive, billing, Preview, or Production calls were made.
-- Tailnet dummy preview: `https://susi.tail6078b4.ts.net:39876/` redirects to
-  Home; `/app/inbox` is also available. It uses the development-only flag in an
-  isolated workspace without `.env` credentials.
-- Its certificate is self-signed; the Mac browser may require a warning bypass.
-  Tailscale peer ping succeeded, but Mac browser access was not observed.
-- Native Android build and device checks are deferred to the owner's Mac.
-- Commit with explicit pathspecs. Never `git add -A`.
+- Branch: `v2`. HEAD: `0ad687f` ("Record Mac SSH access outcome").
+- Worktree is dirty: 18 modified, 43 deleted, 26 untracked entries in
+  `git status --short`. All 43 deletions are under the root `android/`
+  (owner-authorized). `.planning/`, `apps/expo-compat/android/`,
+  `apps/expo-compat/.maestro/`, `src/lib/local-finance/`, and
+  `scripts/local-finance-server.mjs` are untracked.
+- Protect this work. No staging, commits, pushes, resets, or cleanups unless the
+  owner asks. Never `git add -A`.
+- Local verification uses synthetic fixtures only. No real Google, Drive,
+  billing, Preview, or Production calls.
 
 ---
 
 ## 11. Current implementation status
 
-### Done and verified (product)
+Source: `.planning/STATE.md` and plan summaries, plus gates run 2026-11-22.
 
-- Pairing code generation and claim (Preview, real APK).
-- Device registry, revocation, and web device list.
-- Mobile JWT, claims, device-user binding, revoked-device rejection.
-- `resolveRequestUser` / `requestUser` bearer-or-cookie resolver.
-- Server-issued scan ids and scan ownership.
-- Extract image limits and mobile bearer path.
-- Append dual auth, explicit `userId`, template ops validation,
-  formula sanitization (`escapeSheetText`), result cache, spend on
-  `scan:${userId}:${scanId}`.
-- Telegram admin alerts, user link tokens, webhook, private-chat linking,
-  `update_id` dedupe, `/saldo`, `/bantuan`, `/unlink`.
-- Web pairing modal, connected devices, Telegram panel.
-- App version endpoint (`GET /api/app-version`).
-- Android Gradle project, `play` / `sideload` flavors, Keystore token storage,
-  pairing screen, CameraX capture, partial review screen, append client.
-- Android strings generated from wording (`npm run android:strings`).
-- Data-boundary static tests.
-- Local v2 web pivot: cashflow models, default-template receipt candidates,
-  synthetic balance projection, read-only Home/Inbox, and per-owner encrypted
-  receipt drafts. Actual workbook layouts and opening balances remain unverified.
-- Local gates on 2026-11-16: `npm test` **117 passing**;
-  `npx tsc --noEmit` and isolated `npm run build` **pass**. The dev-only dummy
-  preview has a visible synthetic-user banner and blocks all application APIs.
-  Native Android compile/device checks remain for the owner's Mac.
+### Done and verified (current workflow)
 
-### Done and verified (Software Factory)
+- M0: GSD adopted (`.planning/onboarding/SUMMARY.md`).
+- M1: Expo uses a real loopback HTTP API. Manual expenses and mocked receipt
+  capture, review, and approval persist across app and server restarts.
+  Approval is accepted exactly once, including retries. Two synthetic identities
+  are isolated (LOCAL-01 to LOCAL-06).
+- M2: Brand v3 semantic colors with legacy aliases. One React DOM account picker
+  on web with the native picker kept (BRAND-01, BRAND-02, UI-01).
+- M3 plans 03-01 to 03-09: accounts and transfers, transaction correction and
+  undo, cash flow settings and bills with payment, savings goals, settings and
+  well-being, CSV/XLSX statement import, navigation and freshness states,
+  Welcome and Initial setup, and screen comparison at 360 x 715 and 390 x 844
+  (APP-01 to APP-09).
 
-- Go daemon: config, host guard, watcher (kqueue-safe full rescan), store,
-  rewrite, hub WebSocket, verifier (static / model / test / prod).
-- React UI: Tasks Kanban, Design, Gap, detail Spec/Diagram/Groom/Gap,
-  Mermaid + local eraser/flow renderers, debug panel.
-- Grooming assistant (DeepSeek-compatible LLM) with threads under
-  `entities/threads/`.
-- FEAT-111 verified to `done` by the factory verifier.
-- DIAG-001, ERD-001, FLOW-001 status `done` (live vs planned diagrams).
-- Factory web Vitest: **59** passing (last recorded gate).
-- Factory check scripts: `tools/factory/scripts/check.sh`.
+### Kept from earlier work (backend, still in code)
 
-### Partial
+- Pairing, mobile JWT, device registry, request-user resolver, server-issued
+  scan ids, extract limits, append with formula safety and result cache,
+  Telegram linking and webhook, app version endpoint, Space membership and
+  assets, plan meter. Their tests in root `npm test` pass.
+- Their Kotlin client and all Kotlin device evidence are gone. See the appendix.
 
-- Android review: built with template ops, line-item edits, hard-flag blocking,
-  and correction telemetry. Unknown dates stay empty. Device proof pending.
-- Camera: capture works; no QR scanner, steady detection, or auto-snap.
-- Web Rev 2 sheet product: audit Tasks 3–7 still open in code
-  (`sheet-layout.ts` and product `drive.ts` do **not** exist; only
-  `drive-donation.ts` for Google verification donation).
-- Play compliance: no Data Safety submission; web-only pay posture is a strategy,
-  not a guarantee.
-- Release signing: scaffolded, no production keystore.
-- **FEAT-113 / FEAT-114** code complete and committed: Android Google and magic
-  link sign-in, device registry and revoke, Space create/invite/join/leave.
-  Two-account and on-device sign-in proof pending.
-- **FEAT-113 shipped without compiling:** `SignInScreen.kt` used two strings the
-  generator never mapped. Fixed 2026-11-03; `:app:compileSideloadDebugKotlin`
-  now passes.
-- **FEAT-115** capture flow built: opt-in notification listener, local prompt
-  with Camera and Manual actions, settings screen, manual entry through
-  `POST /api/scan/manual`. Device run pending; Play declaration drafted in the card.
-- **FEAT-116** assets and goals built: per-Space ledger with archive, web section
-  on the Space page, Android Space screen, store tests. Browser and device runs
-  pending.
-- **FEAT-117** plan meter built: period and counter in Upstash, append blocks at
-  the cap, Paddle checkout behind `PADDLE_PLAN_PRICE_ID`, web meter card, Android
-  usage line. Prices stay outside the repo. Legacy credits still run.
-- **FEAT-118** Android web parity: slices S1 (tokens, shell, header, icons) and
-  S2, S3 to S7 and S9 are built and merged (all gates pass, no device run). S8, the phone screenshots, is the owner's. See the card.
-- FEAT-112 parked per DEC-003; do not treat companion-only docs as north star.
-- FEAT-102 flags: editing a flagged field or the acknowledge button clears the
-  block. Correction telemetry posts per-field edited/flagged state; the
-  acknowledge tap itself is not recorded.
+### In progress
+
+- 03-10 / APP-10: edit an unpaid scheduled payment from Cash flow without
+  creating a transaction. Code for `bill.edit` exists in
+  `src/lib/local-finance/service.ts` and a Maestro flow
+  `network/payment-edit.android.yaml` exists. The plan is not marked complete.
+  `service.test.mjs` currently fails to load (see gates). Unverified.
+- Screen deviations recorded by 03-09 are still open: cash flow navigation,
+  transaction date editing, and the Settings layout
+  (`apps/expo-compat/design/SCREEN-PARITY.md`).
 
 ### Not done
 
-- **STORY-102** Space device proof (ROAD Phase 7 gate before FEAT-110).
-- STORY-101 legacy companion E2E (parked; not the prod gate).
-- FEAT-103 photo proof via Drive (product path).
-- FEAT-104 month tabs and daily totals.
-- FEAT-105 sideload OTA client (`OtaUpdateManager.kt` missing).
-- FEAT-106 Play In-App Updates client.
-- FEAT-107 QR pairing + steady detection.
-- FEAT-108 offline queue + EXIF stripping.
-- FEAT-109 rollout plan sync (checkboxes/stale contracts in plan).
-- FEAT-110 Production mobile enablement (**blocked** on STORY-102).
-- FEAT-112 Android umbrella — superseded by FEAT-113 + DEC-003; parked.
+- M4 to M7 (section 19).
+- FEAT-119 bearer routes for sheet, device, notice and contribute.
+- Product Drive photo proof (`src/lib/google/drive.ts` does not exist) and month
+  tabs (`sheet-layout.ts` does not exist).
+- `src/lib/google/sheet-style.ts`, named in `AGENTS.md`, does not exist.
+
+### Local gates (2026-11-22, synthetic data only)
+
+```text
+npm test (root)                       122 tests: 121 pass, 1 fail
+  failing: src/lib/local-finance/service.test.mjs does not load:
+  "SyntaxError: Identifier 'editKey' has already been declared" (line 249)
+npx tsc --noEmit (root)               pass
+npm test --prefix apps/expo-compat    23 tests: 23 pass
+npx tsc --noEmit (apps/expo-compat)   pass
+```
+
+`npm run build`, `npm run export:web`, and Maestro were not run for this
+snapshot. The Expo typecheck was run with `npx tsc --noEmit` directly so the
+copy generator did not rewrite `src/generated/wording.ts`.
 
 ### Known code edge case (billing)
 
-Append spends with idempotency key `scan:${userId}:${scanId}`, but
-`refundScan()` deletes `bill:idem:scan:${scanId}` (no `userId`). After a failed
-append, the credit grant refund may succeed while the spend idem key remains,
-so a client retry can hit `409 SCAN_ALREADY_SENT` without a cached result.
-Fix before trusting mobile retry under flaky networks.
+Still present on 2026-11-22. Append spends with idempotency key
+`scan:${userId}:${scanId}` (`src/app/api/sheets/append/route.ts`), but
+`refundScan()` deletes `bill:idem:scan:${scanId}` without the `userId`
+(`src/lib/billing/ledger.ts`, `refundScan`). After a failed append, the refund
+grant can succeed while the spend key remains, so a client retry can hit
+`409 SCAN_ALREADY_SENT` with no cached result. The refund grant key is
+`refund:${scanId}`, also without `userId`. Fix before trusting retries under
+flaky networks. The legacy WhatsApp handler spends with `scan:${scanId}`, so it
+matches the current refund key.
 
 ---
 
 ## 12. Known risks
 
-1. **Play compliance is not guaranteed.**
-   Web-only checkout (DEC-002) is a review strategy, not a legal category.
-   There is no in-app purchase and no purchase CTA, but Google may still treat
-   externally purchased plan/credits as payment for an in-app service.
-2. **OTA vs Play.**
-   A Play-distributed app cannot install GitHub APKs. The `play` flavor must
-   use Play In-App Updates and must not ship the sideload installer.
-3. **Android review contract is incomplete (FEAT-102).**
-   Device verification of ops, telemetry, and line-item edits remains pending.
-4. **Month tabs / daily totals are not implemented (FEAT-104).**
-   Append still writes to the existing single `sheet_tab`.
-5. **Photo proof is not implemented (FEAT-103).**
-   Reimbursement template is incomplete until Drive upload and linked photo.
-6. **No Space end-to-end proof yet (STORY-102).**
-   Pairing succeeded on Preview; Zippp Space capture path is unproven on device.
-7. **Dirty worktree / mixed branch.**
-   Factory is committed; theme reorg and much pivot surface remain uncommitted
-   or half-migrated. Loss risk until committed with careful pathspecs.
-8. **Preview bypass secret is in the test APK.**
-   Keep the APK private. Never put the bypass into Production builds.
-9. **Spec/roadmap drift (FEAT-109).**
-   Rollout plan and some reviews still mention `photoUrl`, client `HYPERLINK`
-   whitelist, DataStore, or "5 attempts per code". Code differs (Keystore +
-   prefs, server-only hyperlinks, claim rate limits as implemented).
-10. **Legacy docs vs DEC-003.**
-    Old companion threads may still mention pairing-only or Android top-up.
-    DEC-003 + DEC-002 win: full client auth on FEAT-113; no Android checkout.
-11. **Refund / spend idempotency mismatch.**
-    See §11. Can strand retries after append failure.
-12. **Factory verification results are in-memory.**
-    `.reports/*.json` exist on disk but are not reloaded into the UI on daemon
-    restart; FEAT-111 can show "done without evidence" until re-verified.
+1. **Store compliance is not guaranteed.** Web-only checkout (DEC-002) is a
+   review strategy, not a legal category. There is no native billing and no
+   purchase CTA, but a store may still treat external purchase as payment for
+   an in-app service.
+2. **Refund / spend idempotency mismatch.** See section 11. Can strand retries
+   after an append failure.
+3. **Local tests are red.** `service.test.mjs` does not load, so the local API
+   HTTP invariants are not proven for this snapshot.
+4. **Dirty worktree.** `.planning/`, the Expo native host, Maestro flows, and
+   the local finance API are untracked. Loss risk until the owner commits them.
+5. **Mock success is not production readiness.** Local fixtures, mock
+   extraction, and Expo Web captures do not prove real Google, auth, device, or
+   release behavior.
+6. **Month tabs and Drive photo proof are not implemented.** Append still writes
+   to a single `sheet_tab`.
+7. **Billing gaps for mobile callers.** `/api/billing/subscribe` and
+   `/api/billing/balance` do not reject or trim mobile tokens (FEAT-119).
+8. **Spec drift.** Factory entity cards, `android-spec/`, and older theme docs
+   still describe Kotlin. `.planning/` and the code win.
+9. **Factory verification results are in-memory.** `.reports/*.json` are not
+   reloaded into the UI on daemon restart.
+10. **M4 ledger guarantees on Google Sheets (analysis, not decided).** The local
+    API gets its guarantees from SQLite: atomic confirm (mutation and operation
+    key in one transaction), bill and transaction version checks, operation-key
+    replay, and atomic statement recheck. Google Sheets has no multi-row
+    transactions and no conditional writes, so these do not carry over. M4 needs
+    an equivalent. One option: keep operation keys, record versions, pending
+    review rows, and a per-Space write lock in the server operational store
+    (the existing Upstash Redis, user/Space-scoped with TTL), write each
+    accepted row with its operation key in a Sheet column, and reconcile by
+    reading the Sheet back before reporting success. This keeps Sheets as the
+    only ledger, since Redis holds metadata only. Not decided. Must be designed
+    and verified in M4.
+11. **M5 native code (analysis, not decided).** The notification listener,
+    CameraX capture, and Keystore token storage lived in the deleted Kotlin
+    project. Expo has `expo-camera` and `expo-secure-store` installed, but no
+    notification listener. A `NotificationListenerService` needs custom native
+    code in the generated Android host, for example a local Expo module or
+    config plugin, so it survives `expo prebuild`. The Kotlin rule
+    `allowBackup=false` is not carried over: the Expo host manifest has
+    `android:allowBackup="true"` with secure-store backup rules. Camera
+    reliability and token storage must be rechecked on a real device. Not
+    decided. Belongs to M5.
 
 ---
 
@@ -1493,6 +1653,8 @@ Fix before trusting mobile retry under flaky networks.
   scope, expiry, issued-at, jti, device id, and device-user ownership.
 - Pairing codes are hashed, single-use, and rate-limited.
 - Device revocation is checked on every mobile request.
+- Local finance API runs only with `NODE_ENV=development` and
+  `ZIPPP_LOCAL_FINANCE=1`, binds loopback, and refuses Vercel and CI.
 - `escapeSheetText()` blocks formula injection.
 - Append spend is user-namespaced (`scan:${userId}:${scanId}`).
 - The photo path imports `mobile-auth`, never the Google-aware `request-user`.
@@ -1527,6 +1689,8 @@ src/
 │   │   ├── billing/balance/
 │   │   ├── corrections/
 │   │   ├── topup/*, paddle/*, doku/*, kasera/*
+│   │   ├── local-finance/{route.ts,session,statement}/  # dev-only synthetic API
+│   │   ├── spaces/**  scan/manual  cashflow/  billing/{plan,subscribe}
 │   │   ├── wa/*                      # legacy WhatsApp; do not extend
 │   │   └── admin/*
 │   └── app/{snap,settings,topup}/
@@ -1543,6 +1707,8 @@ src/
 │   ├── billing/{ledger,redis,config,kasera,orders,paddle,doku,referral,invites}.ts
 │   ├── extract-pipeline.ts
 │   ├── verify-receipt.ts
+│   ├── local-finance/{service,statement}.ts  service.test.mjs
+│   ├── space/{space-store,invite-store,ledger-store}.ts
 │   ├── data-boundary.test.ts
 │   ├── content.ts                    # parses spec/wording.txt
 │   └── wa/*                          # archived channel
@@ -1553,19 +1719,17 @@ src/
 
 ```text
 src/lib/google/sheet-layout.ts   # FEAT-104 / Rev 2 — does not exist
-src/lib/google/drive.ts          # FEAT-103 product proof — does not exist
-android/.../OtaUpdateManager.kt  # FEAT-105 — does not exist
-android/.../PlayUpdates.kt       # FEAT-106 — does not exist
-android/.../OfflineQueue.kt      # FEAT-108 — does not exist
+src/lib/google/drive.ts          # FEAT-103 product proof. Does not exist.
+src/lib/google/sheet-style.ts    # named in AGENTS.md. Does not exist.
 ```
 
-### Android
+### Expo app and local API
 
 ```text
-android/app/src/main/java/link/zippp/app/
-├── MainActivity.kt                 # token? PairingScreen : CameraScreen
-├── data/{Models,ApiClient,SecureTokenStore}.kt
-└── ui/{pairing/PairingScreen,camera/CameraScreen,review/ReviewScreen,theme/Theme}.kt
+apps/expo-compat/          # see section 8 for the folder map
+scripts/local-finance-server.mjs
+src/lib/local-finance/
+.planning/                 # PROJECT, ROADMAP, STATE, phases/*/SUMMARY
 ```
 
 ### Software Factory
@@ -1588,7 +1752,10 @@ tools/factory/
 ### Scripts
 
 ```text
-scripts/gen-android-strings.mjs
+scripts/local-finance-server.mjs   # npm run local:api
+scripts/setup-gsd.mjs
+scripts/copy-expo-web.mjs          # npm run expo:web:copy
+scripts/gen-android-strings.mjs    # historical; targeted deleted android/
 scripts/eval.ts
 scripts/grant.mjs
 scripts/watch-logs.py
@@ -1596,22 +1763,23 @@ scripts/watch-logs.py
 
 ---
 
-## 15. Repo doc layout (orientation only — not required reading)
+## 15. Repo doc layout (orientation only)
 
-Agents do not need these files for understanding. Listed so you do not recreate
-them or move `wording.txt`.
+Listed so you do not recreate them or move `wording.txt`. Only `.planning/` is
+current status. The rest is optional or historical.
 
 ```text
 spec/
 ├── wording.txt                          # string table (edit when copy changes)
 ├── themes/03-zippp-software-factory/
-│   ├── zippp-context-for-claude.md      <-- THIS FILE (agent source of truth)
+│   ├── zippp-context-for-claude.md      <-- THIS FILE (contracts and orientation)
 │   └── entities/{features,bugs,stories,diagrams,threads}/
 ├── themes/01-mvp/ …                     # human theme docs (optional)
 ├── themes/02-android-telegram-pivot/ …  # human theme docs (optional)
 └── archives/                            # history; ignore for new work
 tools/factory/                           # factory implementation
-src/  android/                           # product implementation
+src/  apps/expo-compat/                  # product implementation
+.planning/                               # current status (agents may read)
 ```
 
 `wording.txt` must stay at `spec/wording.txt`. Theme reorg may still be
@@ -1619,13 +1787,13 @@ untracked in git; on-disk paths above are correct.
 
 ---
 
-## 16. Zippp Software Factory (as built — complete for agents)
+## 16. Zippp Software Factory (as built; no longer sets priorities)
 
 ### Vision
 
 Local-first Product OS: markdown entities → Kanban / Design / Gap → verifier
-against real TypeScript/Kotlin/Go. Factory **reads** product code; never edits
-`src/` or `android/`.
+against real TypeScript and Go. Factory **reads** product code; never edits
+`src/` or `apps/`. GSD in `.planning/` replaced it as the execution workflow.
 
 ### Topology
 
@@ -1726,94 +1894,87 @@ tools/factory/scripts/check.sh
 LLM key: `tools/factory/.factory-key` or env `ZIPPP_FACTORY_LLM_API_KEY`.
 File is gitignored.
 
-### Indexed entity backlog (2026-11-03)
+### Indexed entity backlog (stale, read 2026-11-22)
 
-| ID | Type | Status | Title |
+Statuses are copied from the entity files on 2026-11-22. **Stale:** most cards
+describe the deleted Kotlin client or the old ROAD-001 sequence. They do not set
+work. Use `.planning/ROADMAP.md`.
+
+| ID | Status in file | Title | Note |
 |---|---|---|---|
-| FEAT-111 | feature | **done** | Software Factory |
-| DIAG-001 | diagram | **done** | System design map (live/planned) |
-| ERD-001 | diagram | **done** | Logical ERD (live/planned) |
-| FLOW-001 | diagram | **done** | User flow (live/planned) |
-| FEAT-900 | feature | todo | Factory selftest fixture |
-| FEAT-113 | feature | **done** | Android Google / magic-link auth (ROAD Phase 3) |
-| FEAT-114 | feature | **done** | Zippp Space membership model (ROAD Phase 3) |
-| STORY-102 | story | todo | Space device proof (ROAD Phase 7 gate) |
-| STORY-101 | story | todo | Legacy companion E2E (parked) |
-| FEAT-102 | feature | todo | Android review contract |
-| FEAT-103 | feature | todo | Photo proof via Drive |
-| FEAT-104 | feature | todo | Month tabs and daily totals |
-| FEAT-105 | feature | todo | Sideload OTA |
-| FEAT-106 | feature | todo | Play In-App Updates |
-| FEAT-107 | feature | todo | QR pairing + steady detection |
-| FEAT-108 | feature | todo | Offline queue + EXIF stripping |
-| FEAT-109 | feature | todo | Update rollout plan to match code |
-| FEAT-110 | feature | **blocked** | Enable mobile in Production (`depends_on: STORY-102`) |
-| FEAT-112 | feature | todo | Parked umbrella — use FEAT-113 + DEC-003 |
+| FEAT-111 | done | Software Factory | still valid |
+| DIAG-001 / ERD-001 / FLOW-001 | done | Design diagrams | pre-Expo |
+| FEAT-900 | todo | Factory selftest fixture | |
+| FEAT-113 | done | Space auth | Kotlin sign-in deleted; backend kept |
+| FEAT-114 | done | Space membership model | backend kept |
+| FEAT-102 | verify | Android review contract | Kotlin, deleted |
+| FEAT-115 | verify | Notification capture | Kotlin, deleted; see M5 |
+| FEAT-116 | verify | Assets and goals | backend kept; Kotlin screen deleted |
+| FEAT-117 | verify | Fair-use subscription | backend kept |
+| FEAT-118 | in-progress | Android web parity UI | Kotlin, deleted |
+| FEAT-119 | todo | Bearer auth for sheet and device routes | backend, not built |
+| FEAT-120 | todo | Android Home dashboard | Kotlin, superseded by Expo Home |
+| FEAT-103 | todo | Photo proof via Drive | M4 |
+| FEAT-104 | todo | Month tabs and daily totals | M4 |
+| FEAT-105 / FEAT-106 | todo | Sideload OTA / Play updates | Kotlin, superseded |
+| FEAT-107 / FEAT-108 | todo | QR pairing / offline queue and EXIF | Kotlin, reassess in M5 |
+| FEAT-109 | blocked | Update rollout plan | stale |
+| FEAT-110 | blocked | Enable mobile in Production | do not enable |
+| FEAT-112 | blocked | Android full app umbrella | superseded |
+| STORY-101 | blocked | Legacy end-to-end device test | superseded |
+| STORY-102 | todo | Space device proof | Kotlin gate, superseded |
 
-Threads (not Kanban cards): `entities/threads/{FEAT-102,FEAT-111,FEAT-112}.md`.
+Threads (not Kanban cards): `entities/threads/`.
 
 ---
 
 ## 17. Verification commands
 
 ```bash
-# Product web
-npm test
+# Root web and backend
+npm test                      # includes the local finance HTTP tests
 npx tsc --noEmit
 npm run build
+npm run test:local-api        # local finance HTTP tests only
 
-# Android strings
-npm run android:strings
+# Expo app
+npm test --prefix apps/expo-compat
+npm run typecheck --prefix apps/expo-compat   # regenerates copy first
+npm run export:web --prefix apps/expo-compat
 
-# Android debug
-cd android
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-./gradlew :app:assembleDebug
+# Local API and Android emulator
+npm run local:api
+npm run android:local --prefix apps/expo-compat
 
-# Android phone build against Preview (values come from Vercel, never commit them)
-ZIPPP_API_BASE_URL=https://preview.zippp.link \
-ZIPPP_VERCEL_BYPASS=<automation bypass value> \
-ZIPPP_GOOGLE_SERVER_CLIENT_ID=<production Web client id> \
-./gradlew :app:assembleSideloadDebug
-# Android compile gates after a code change
-./gradlew :app:compilePlayDebugKotlin :app:compileSideloadDebugKotlin
+# Maestro (see apps/expo-compat/.maestro/README.md)
+maestro --device emulator-5554 test apps/expo-compat/.maestro/activity-empty.android.yaml
 
 # Software Factory
 tools/factory/scripts/check.sh
-# or separately:
-# tools/factory/scripts/check-daemon.sh
-# tools/factory/scripts/check-web.sh
 ```
 
-Known results at this snapshot (2026-10-24):
-
-```text
-npm test: 43 passing, 0 failing
-npx tsc --noEmit: pass
-factory web tests (PROGRESS): 59 passing
-factory daemon: go test -race used in check-daemon.sh
-./gradlew :app:assembleDebug: previously pass for play and sideload; re-run before ship
-```
-
-Release build was smoke-tested earlier; release signing changed later.
-Re-run `assembleRelease` before shipping.
+Results at this snapshot (2026-11-22): see section 11. Root 121 of 122 pass,
+Expo 23 of 23 pass, both typechecks pass. Build, web export, and Maestro were
+not run. Gradle commands for the deleted Kotlin project are in the appendix.
 
 ---
 
 ## 18. How an agent should work
 
-1. Read **only this file** for understanding (plus the code you will change).
+1. Read `.planning/STATE.md`, `ROADMAP.md`, and `PROJECT.md`, then this file,
+   plus the code you will change. `.planning/` wins on conflict.
 2. Run `git status` and `git branch --show-current`. Do not assume clean.
-3. Do not touch Production env. Keep `MOBILE_API_ENABLED` off in Production.
-4. Do **one** task from §19. Optionally set the matching entity `status:` while
-   working; do not treat other theme markdown as required reading.
-5. Edit `spec/wording.txt` for any user-visible string; run
-   `npm run android:strings` if Android copy changes.
+3. Do not touch Production or Preview env. Keep `MOBILE_API_ENABLED` off in
+   Production. Use synthetic local data only.
+4. Do **one** task: the next item in `.planning/STATE.md`.
+5. Edit `spec/wording.txt` for any user-visible string, then regenerate Expo
+   copy (`node apps/expo-compat/scripts/generate-copy.mjs`, or any script that
+   runs it).
 6. If you change a contract, update **this file** in the same change.
-7. Run the gates in §17 that the task touches. Report exact command tails.
-8. Do not say "done" if a gate fails.
-9. Commit with explicit pathspecs. Never `git add -A`.
+7. Run the gates in section 17 that the task touches. Report exact results.
+8. Do not say "done" if a gate fails. Keep compile, mock success, device proof,
+   authenticated integration, and production readiness separate.
+9. Do not stage, commit, or push unless the owner asks. Never `git add -A`.
 10. Never print secrets, `.env`, tokens, Preview bypass, or `.factory-key`.
 
 ### Hard implementation rules
@@ -1823,56 +1984,72 @@ Re-run `assembleRelease` before shipping.
 - `/api/extract` → `mobile-auth` only; never `request-user`.
 - `/api/sheets/append` → no AI module imports.
 - `escapeSheetText()` on every text cell; no client formulas.
-- Spend idem: `scan:${userId}:${scanId}` (fix `refundScan` key mismatch if you
-  touch billing — delete the same key you spend with).
-- Android: map error codes; `kuota scan` / `sisa scan`; no purchase CTAs.
+- Spend idem: `scan:${userId}:${scanId}`. If you touch billing, fix the
+  `refundScan` key mismatch: delete the same key you spend with.
+- Billing constants stay in `src/lib/billing/config.ts`.
+- Map server error codes to wording keys. No purchase CTAs in the app.
 - No hardcoded UI copy outside `wording.txt`.
-- Factory changes stay under `tools/factory/**` and entity markdown.
-- No Android billing / IAP — DEC-002; FEAT-112 is parked (use FEAT-113 for auth).
+- Keep React DOM behavior in `.web` platform files.
+- Never add native billing or IAP (DEC-002). Do not restore the Kotlin project.
+- Review before acceptance. Unknown receipt fields stay empty.
 
 ---
 
-## 19. Next tasks in priority order
+## 19. Roadmap and current work
 
-Follow **ROAD-001**. Do not revive companion credit E2E as the main gate.
+Status from `.planning/STATE.md` and `.planning/ROADMAP.md` (2026-11-22).
+`ROADMAP.md` has the detail and acceptance criteria.
 
-1. **Phase 4: FEAT-102 + FEAT-115** — capture loop implementation is in verify.
-   Run native compilation and device behavior checks on the owner's Mac; do not
-   enable Production mobile.
-2. **FEAT-118 S8** — collect the phone screenshots against the web reference.
-   S3–S7 are built; the owner needs a phone for S8.
-3. **Phase 3 device proof** — verify Android sign-in and two-account Space; reopen
-   only if it fails.
-4. **FEAT-117** — fair-use meter, Paddle checkout, Android usage built and in
-   Factory verify. Open: Paddle cancel UI, legacy credit migration.
-5. **STORY-102** — Space device proof (Phase 7). Needs a real phone.
-6. **FEAT-110** — Production mobile enable only after STORY-102.
-7. Distribution hygiene as needed: FEAT-105/106/108; FEAT-107 after auth.
-8. Commit with explicit pathspecs, never `git add -A`.
+| Milestone | Status |
+|---|---|
+| M0 GSD adoption | Done (`.planning/onboarding/SUMMARY.md`) |
+| M1 Local financial vertical slice | Done (LOCAL-01 to 06) |
+| M2 Brand v3 | Done (BRAND-01, BRAND-02, UI-01) |
+| M3 Application workflows | In progress. 9 of 10 plans complete |
+| M4 Real data integration | Not started |
+| M5 Native capabilities | Not started |
+| M6 Marketing powerhouse | Not started |
+| M7 Release hardening | Not started |
 
-Parked: STORY-101, FEAT-109, FEAT-112 (blocked; decisions live in DEC-*).
+Open M3 items:
+
+1. **Screen comparison follow-ups.** Plan 03-09 compared all 18 screens at both
+   sizes and is marked complete. It recorded open deviations: cash flow
+   navigation, transaction date editing, and the Settings layout. See
+   `apps/expo-compat/design/SCREEN-PARITY.md`.
+2. **Unpaid scheduled payments (03-10, APP-10).** Open and edit an unpaid
+   scheduled payment from Cash flow. The upcoming total changes, no transaction
+   is created, and Mark paid stays a separate action. This is the next task in
+   `STATE.md`.
+
+Keep review, authorization, billing, user/Space isolation, and production
+release gates intact.
 
 ---
 
 ## 20. What not to invent
 
-- Do not open other `spec/**/*.md` files to "get more context." It is already here.
+- `.planning/` and the code may be read for context. Other `spec/**/*.md` files
+  are optional history, not instructions.
 - Do not assume WhatsApp is live. Legacy `src/lib/wa/` only.
-- Do not assume month tabs, Drive proof, staff UI, OTA, or E2E append are shipped.
+- Do not assume month tabs, Drive proof, real Sheets sync, device proof, or
+  production readiness. Local mock success is not any of these.
+- Do not restore the Kotlin `android/` project or follow its old tasks.
+- Do not delete or replace `apps/expo-compat/android/`.
 - Do not scaffold a new Software Factory. It exists under `tools/factory/`.
-- Do not restore the Neovim terminal bridge unless product asks.
-- Do not propose a second ledger, full accounting, inventory truth, payroll, tax,
-  BSP, or WA blast tool.
+- Do not propose a second ledger. User Sheets is the ledger. Local SQLite is
+  test data. Also no full accounting, inventory, payroll, tax, BSP, or WA blast.
 - Do not move extraction, credits, or append into the client.
 - Do not hardcode UI copy outside `wording.txt`.
-- Do not add Android purchase flows — DEC-002 forbids it.
+- Do not add purchase flows or native billing to the app (DEC-002).
 - Do not put factory state in a database.
-- Do not trust browser/mobile for entitlement or admin.
-- Do not market resto/sales/reimbursement as ICP.
-- Do not label Spaces or collaborators “family” (DEC-001).
-- Do not expand ICP to restaurant / sales / reimbursement mills (DIR non-goals).
-- Do not add Accessibility-service bank scraping (DEC-004 / DIR non-goals).
-- Do not join photo path with Google code, or sheet path with AI code.
+- Do not trust the browser or app for entitlement or admin.
+- Do not market resto, sales, or reimbursement mills as ICP.
+- Do not label Spaces or collaborators "family" (DEC-001).
+- Do not add Accessibility-service bank scraping (DEC-004).
+- Do not join the photo path with Google code, or the sheet path with AI code.
+- Do not make production, Preview, real Google, or paid extraction calls in the
+  local workflow.
 
 ---
 
@@ -1882,9 +2059,11 @@ Parked: STORY-101, FEAT-109, FEAT-112 (blocked; decisions live in DEC-*).
 |---|---|
 | Zippp Space | Shared personal finance context (DEC-001). Collaborators are **mates**, never "family". |
 | Fair-use % | Subscription usage meter (DEC-002). Shown on web and Android; checkout web-only. |
-| NLS | Android **Notification Listener Service** for proactive spend capture (DEC-004). |
-| DIR / DEC / ROAD | Direction, decision, and roadmap entity cards under `entities/`. Override this file if they conflict. |
-| SoR | System of record. User's Google Sheet (connected landing surface; Space expands beyond Sheet-only). |
+| NLS | Android **Notification Listener Service** for opt-in spend prompts (DEC-004). M5; needs custom native code in Expo. |
+| GSD | The planning workflow in `.planning/`: discuss, plan, execute, verify. |
+| Local API | Development-only synthetic finance API on `127.0.0.1:4318` (section 7.16). |
+| DIR / DEC / ROAD | Direction, decision, and roadmap entity cards under `entities/`. Reconciled in `.planning/PROJECT.md`, which wins. |
+| SoR | System of record. The user's Google Sheets is the canonical accepted ledger. |
 | `Terima` | Accept. Legacy code: spends 1 credit and appends. |
 | `Ubah` | Edit. User attestation over extracted values. |
 | `Buang` | Discard. Zero charge (legacy: zero credits). |
@@ -1908,34 +2087,177 @@ Parked: STORY-101, FEAT-109, FEAT-112 (blocked; decisions live in DEC-*).
 
 ## 22. Final state summary
 
-- **DIR-001 Zippp Space** is locked: personal finance OS, shared Space, web-only pay,
-  Android full client, NLS proactive capture.
-- **ROAD-001 Phases 1–3 code done:** Factory Direction tab, living spec, Phase 3
-  auth + Space backend, web, and Android sign-in. Device proof pending.
-- **Implemented (legacy companion spine):** pairing, extract/append contracts, Telegram,
-  web device UI. Pairing verified on Preview with a real APK; Space path not proven.
-- Software Factory built (FEAT-111 `done`), with a build runner. Not "next to build."
-- Android review partial; Rev 2 sheet layout and Drive proof still missing in code.
-- Production mobile dark. **FEAT-110 blocked on STORY-102** (not STORY-101).
-- Worktree clean as of 2026-11-03; commit with explicit pathspecs only.
-- **Next agent (ROAD Phase 4):** **FEAT-102** / **FEAT-115** → assets **FEAT-116** →
-  fair-use **FEAT-117** → **STORY-102** device proof → **FEAT-110** only after STORY-102.
+- The app is Expo under `apps/expo-compat/`. The Kotlin project is deleted.
+- GSD in `.planning/` is the workflow and the source for status.
+- M0, M1, and M2 are done. M3 is in progress with 03-10 (unpaid payment edit)
+  next, plus the screen deviations recorded by 03-09.
+- All current work uses synthetic local data and mock extraction.
+- User Sheets is the eventual canonical ledger. Drive holds receipt files.
+- Backend contracts in section 7 are kept. The refund key mismatch remains.
+- Local gates 2026-11-22: root 121 of 122 (local finance test file does not
+  load), Expo 23 of 23, both typechecks pass.
+- Production mobile stays dark. Worktree is dirty; protect it.
 
 ---
 
 ## 23. Document maintenance
 
-This file must stay agent-complete. When reality changes:
+When reality changes:
 
-1. Bump **Snapshot** and the "What changed" bullets.
-2. Refresh §2 milestone, §10 (git), §11 (status/gates), §16 entity table, §19
-   priorities — keep them aligned with **ROAD-001** phase checkboxes.
-3. If a contract changes in code, update the matching §3–§9 / §4 / §8 section
-   in the **same** change — do not push detail into other markdown that agents
-   would need to open.
-4. Never reintroduce "see SPEC-X.md" as required reading. Optional human docs
-   may exist; agents must not depend on them.
-5. After large product shifts, re-read this file as a cold agent would and fill
-   any gap that would force opening another doc.
-6. If **DIR-001** or a **DEC-*** card changes, patch this file in the same pass —
-   entity cards win over prose here.
+1. Bump **Snapshot** and the "What changed" list.
+2. Keep sections 2, 10, 11, and 19 aligned with `.planning/STATE.md` and
+   `ROADMAP.md`. Do not copy detail that `.planning/` already holds.
+3. If a contract changes in code, update section 7 in the same change.
+4. Do not make other `spec/` markdown required reading. `.planning/` and code
+   are the only other sources agents may need.
+5. Keep historical material in the appendix and say clearly that it is not an
+   instruction.
+
+---
+
+## Appendix. Historical: Kotlin android/ (deleted 2026-11-20)
+
+**This appendix is not an instruction.** The root `android/` Kotlin project was
+deleted at the owner's request on 2026-11-20. Nothing below describes the
+current app or current work. It is kept so past decisions and evidence can be
+understood. The Play billing constraints (no IAP, no purchase CTA, map error
+codes) still apply to the Expo app through DEC-002 and section 3.
+
+### A.1 Former Android app section
+
+**Product (DEC-003):** first-class Zippp Space client — same capabilities as web
+except payment (DEC-002). Auth target: Google + magic link (FEAT-113). Proactive
+capture via **Notification Listener Service** (DEC-004); Accessibility scrape is out.
+
+#### Play billing constraints (DEC-002; binding on all flavors)
+
+Goal: no Play Billing / IAP; checkout stays on the web (strategy, not a legal guarantee).
+
+- **No** IAP, pricing screens, credit packs, or checkout on Android.
+- **No** anti-steering CTAs ("buy on website", "upgrade at zippp.link", etc.).
+- **Legacy pairing build:** no in-app registration until FEAT-113; entry is 8-char code only.
+- Copy uses **"kuota scan" / "sisa scan"** (legacy credit meter) or fair-use **%**
+  after FEAT-117 — never kredit, saldo, Rp, $ on Android.
+- **Never** render raw server error strings. Map codes (`NO_CREDITS`,
+  `GOOGLE_RECONSENT`, `DEVICE_REVOKED`, …) to wording keys.
+- Zero quota UI: neutral status + **Muat Ulang** + **Bantuan** only.
+  No purchase link, no "hubungi admin untuk membeli".
+- Telegram low-credit alerts: informational only, no purchase URL.
+- Do not add Android top-up or Play Billing — DEC-002 forbids it (FEAT-112 parked).
+
+#### Build
+
+- Gradle 8.9, AGP 8.7.2, Kotlin 2.0.21
+- `compileSdk 35`, `targetSdk 35`, `minSdk 26`
+- JDK 21 for Gradle, Java 17 bytecode
+- Flavors:
+  - `play`: no GitHub APK install, no `REQUEST_INSTALL_PACKAGES`; future Play IAU
+  - `sideload`: `REQUEST_INSTALL_PACKAGES`; future GitHub OTA via `/api/app-version`
+
+#### Current app flow (as built today, device run pending)
+
+```text
+MainActivity
+  -> token in SecureTokenStore?
+     no  -> SignInScreen (Google, magic link, or pairing code)
+     yes -> CameraScreen (capture, inline draft strip)
+              -> POST /api/extract -> draft in BatchStore
+              -> ReviewScreen as an overlay (ops, line edits, flags, corrections)
+                 -> Accept -> send queue -> POST /api/sheets/append
+                 -> Delete -> discard
+            Settings -> quota, notification capture, sign out
+            Space    -> members, invites, assets, goals
+            Manual   -> POST /api/scan/manual
+```
+
+#### Target app flow (FEAT-118, FEAT-120; specs in `android-spec/`)
+
+```text
+Sign in -> sheet check (grant, choose, create) -> HOME (main dashboard)
+HOME: today and last spending read from the user's Sheet, Sheets card, quota bar,
+      Space card, drafts card, Scan and Manual buttons
+  Scan   -> Capture (back always returns Home) -> Review sheet -> send queue
+  Manual -> Manual entry (Home only, not on Capture)
+  Space card -> Space (also linked from Settings; back returns Home)
+  gear   -> Settings
+Header on every screen except sign in and sheet choose: wordmark, Home (not on Home),
+Settings (not on Settings). No credit pill on Android (DEC-002).
+```
+
+Per-screen Android specs live in `android-spec/` (index in the FEAT-118 card). FEAT-118
+is rebuilding the chrome and screens to match the web (web is the visual reference).
+Built and compiling: tokens, `Shell.kt`, header, Settings quota, Space, Capture and
+Review rewrite from the earlier plan. Not built: the Home dashboard (FEAT-120), the
+bearer sheet and device routes with the Google grant (FEAT-119), and the screen
+changes listed in `android-spec/02` to `07`. Button heights follow the canonical table
+in `android-spec/01` section 3.
+
+`ApiClient`: claim, extract, append. Preview builds may send a Vercel bypass
+header — keep that APK private.
+
+#### Token storage
+
+- Android Keystore AES-256-GCM; ciphertext in private prefs.
+- `allowBackup=false`. No token in logs.
+
+#### Target Android capabilities (not all shipped)
+
+| Capability | Status |
+|---|---|
+| Pairing code claim + JWT | Done (Preview verified) |
+| CameraX capture | Done |
+| Review Terima/Ubah/Buang | Partial (merchant/total only) |
+| Hard-flag block + ack | Partial |
+| Template ops + line-item Ubah + corrections | FEAT-102 |
+| QR pairing + steady / auto-snap | FEAT-107 |
+| Photo proof upload | FEAT-103 |
+| Offline queue + EXIF strip | FEAT-108 |
+| Sideload OTA (SHA-256 + signer + PackageInstaller) | FEAT-105 |
+| Play In-App Updates | FEAT-106 |
+| Space device E2E proof (ROAD gate) | STORY-102 |
+| Legacy companion E2E (parked) | STORY-101 |
+| Production mobile enable | FEAT-110 (blocked on STORY-102) |
+
+### A.2 Former Android code map
+
+```text
+android/app/src/main/java/link/zippp/app/
+├── MainActivity.kt                 # token? PairingScreen : CameraScreen
+├── data/{Models,ApiClient,SecureTokenStore}.kt
+└── ui/{pairing/PairingScreen,camera/CameraScreen,review/ReviewScreen,theme/Theme}.kt
+```
+
+### A.3 Former Android build targets, test APK, and status
+
+- Build targets (decided 2026-11-05): Debug `link.zippp.app.debug` pointed at
+  Preview unless `ZIPPP_API_BASE_URL` overrode it. Release `link.zippp.app`
+  pointed at `https://www.zippp.link` and never carried a bypass header. Local
+  emulator used `http://10.0.2.2:3000`.
+- Test APK: `android/app/build/outputs/apk/sideload/debug/app-sideload-debug.apk`,
+  about 34 MB, debug-signed, `1.0.0-preview2-sideload`, Preview bypass header
+  inside. Pairing was confirmed on a real device. Capture, review, and append
+  were never confirmed end to end. Keep any copy private.
+- Kotlin status at deletion: FEAT-113 sign-in, FEAT-115 notification capture,
+  FEAT-116 Space screen, FEAT-117 usage line, and FEAT-118 slices were built and
+  compiled without device runs. STORY-102 device proof never passed.
+
+### A.4 Former Gradle commands
+
+```bash
+npm run android:strings   # npm script no longer exists
+
+cd android
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+./gradlew :app:assembleDebug
+
+# Phone build against Preview (values came from Vercel, never commit them)
+ZIPPP_API_BASE_URL=https://preview.zippp.link \
+ZIPPP_VERCEL_BYPASS=<automation bypass value> \
+ZIPPP_GOOGLE_SERVER_CLIENT_ID=<production Web client id> \
+./gradlew :app:assembleSideloadDebug
+./gradlew :app:compilePlayDebugKotlin :app:compileSideloadDebugKotlin
+```
+
+Last recorded results (2026-10-24): `npm test` 43 passing, factory web tests 59
+passing, `assembleDebug` passed for play and sideload at that time.

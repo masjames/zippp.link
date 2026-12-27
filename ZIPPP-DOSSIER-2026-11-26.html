@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZIPPP — Complete Standalone Project Dossier (2026-11-26)</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper-50: #fffbf7;
+      --paper-100: #f6f1e9;
+      --paper-200: #e8dfd5;
+      --forest-900: #1f3529;
+      --forest-950: #1c3427;
+      --olive-700: #62665b;
+      --terracotta-500: #ce714a;
+      --terracotta-700: #a64e2e;
+      --terracotta-800: #783721;
+      --sage-200: #dce3d2;
+      --peach-100: #fae9df;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper-50);
+      color: var(--forest-900);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem clamp(1rem, 4vw, 2.5rem) 4rem;
+    }
+
+    header.hero {
+      background: var(--paper-100);
+      border: 1px solid var(--paper-200);
+      border-radius: 20px;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      margin-bottom: 2rem;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 22px;
+      position: relative;
+      display: inline-block;
+    }
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 14px;
+      border-radius: 4px;
+    }
+    .brand-mark::before {
+      background: var(--sage-200);
+      border: 1.5px solid var(--forest-900);
+      top: 0;
+      left: 0;
+    }
+    .brand-mark::after {
+      background: var(--terracotta-500);
+      border: 1.5px solid var(--forest-900);
+      bottom: 0;
+      right: 0;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--olive-700);
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--paper-200);
+    }
+    .meta-strip strong { color: var(--forest-900); }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 4.8vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--olive-700);
+      max-width: 68ch;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0 2rem;
+      padding: 0.85rem 1rem;
+      background: var(--paper-100);
+      border: 1px solid var(--paper-200);
+      border-radius: var(--radius-card);
+    }
+    .toc a {
+      text-decoration: none;
+      color: var(--forest-900);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      background: var(--paper-50);
+      border: 1px solid var(--paper-200);
+    }
+    .toc a:hover {
+      border-color: var(--terracotta-700);
+      color: var(--terracotta-700);
+    }
+
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 2.5rem;
+    }
+
+    .card {
+      background: var(--paper-100);
+      border: 1px solid var(--paper-200);
+      border-radius: var(--radius-card);
+      padding: 1.25rem 1.35rem;
+    }
+    .card.peach { background: var(--peach-100); border-color: #edd0bf; }
+    .card.sage { background: var(--sage-200); border-color: #c5d1b6; }
+    .card.white { background: #ffffff; }
+
+    .card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.02rem;
+      color: var(--forest-900);
+    }
+
+    .part-banner {
+      margin: 3rem 0 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--forest-900);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .part-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terracotta-700);
+    }
+    h2 {
+      margin: 0.25rem 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      letter-spacing: -0.015em;
+    }
+    h3.section-title {
+      margin: 2rem 0 0.75rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--forest-900);
+    }
+    h4 {
+      margin: 1.25rem 0 0.4rem;
+      font-size: 1rem;
+      color: var(--terracotta-800);
+    }
+
+    p { margin: 0.5rem 0 0.85rem; }
+    ul, ol { margin: 0.4rem 0 1rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.38rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.62rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+    .badge-done { background: var(--sage-200); color: var(--forest-900); }
+    .badge-next { background: var(--terracotta-700); color: var(--paper-50); }
+    .badge-warn { background: var(--peach-100); color: var(--terracotta-800); border: 1px solid #e7c2ae; }
+    .badge-muted { background: var(--paper-200); color: var(--olive-700); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--paper-100);
+      border: 1px solid var(--paper-200);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      color: var(--forest-950);
+    }
+
+    pre {
+      background: var(--forest-950);
+      color: var(--paper-50);
+      padding: 1.15rem 1.3rem;
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      margin: 1rem 0 1.35rem;
+    }
+    pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--paper-200);
+      border-radius: var(--radius-card);
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      text-align: left;
+    }
+    th {
+      background: var(--paper-100);
+      color: var(--forest-900);
+      font-weight: 700;
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--paper-200);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.72rem 0.9rem;
+      border-top: 1px solid var(--paper-200);
+      vertical-align: top;
+    }
+    tr:first-child td { border-top: 0; }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.65rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .screen-item {
+      background: #ffffff;
+      border: 1px solid var(--paper-200);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+    }
+    .screen-item strong {
+      display: block;
+      color: var(--forest-900);
+      margin-bottom: 0.15rem;
+    }
+    .screen-item span {
+      color: var(--olive-700);
+      font-size: 0.82rem;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.85rem 0 1.25rem;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1px solid var(--paper-200);
+      border-radius: 9px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.82rem;
+    }
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid rgba(31, 53, 41, 0.2);
+      flex-shrink: 0;
+    }
+
+    .callout {
+      border-left: 4px solid var(--terracotta-700);
+      background: var(--peach-100);
+      padding: 1rem 1.2rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1.25rem 0;
+    }
+    .callout strong { color: var(--terracotta-800); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .blocker-list {
+      display: grid;
+      gap: 0.9rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .blocker {
+      background: #ffffff;
+      border: 1px solid var(--paper-200);
+      border-left: 4px solid var(--terracotta-700);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .blocker h4 { margin-top: 0; }
+
+    footer.doc-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--paper-200);
+      color: var(--olive-700);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11pt; }
+      .toc { display: none; }
+      pre { background: #f6f1e9; color: #1f3529; border: 1px solid #e8dfd5; }
+      .card, .table-wrap, .blocker { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ZIPPP.</span>
+        </div>
+        <div>
+          <span class="badge badge-next">Active: v7 First Release (Plan 07-04 Next)</span>
+          <span class="badge badge-warn">Production Dark</span>
+        </div>
+      </div>
+      <h1>Complete Standalone Project Dossier</h1>
+      <p class="subtitle">
+        A full, verified accounting of what ZIPPP is, every milestone built and audited through 26 November 2026,
+        its live codebase architecture, and the exact release plan to ship Web beta first and Android second.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Snapshot:</strong> 2026-11-26</span>
+        <span><strong>Repo:</strong> <code>github.com/masjames/zippp.link</code></span>
+        <span><strong>Branch / HEAD:</strong> <code>v2</code> @ <code>0ad687f</code> (active uncommitted worktree)</span>
+        <span><strong>Workflow:</strong> GSD (<code>.planning/</code>)</span>
+        <span><strong>Companion Markdown:</strong> <code>ZIPPP-DOSSIER-2026-11-26.md</code></span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#executive">Executive Summary</a>
+      <a href="#part1">1. What Is ZIPPP?</a>
+      <a href="#architecture">1.4 Architecture &amp; Sheet Schema</a>
+      <a href="#part2">2. What We've Done So Far</a>
+      <a href="#verification">2.2 Verification Baseline</a>
+      <a href="#part3">3. What We're Going to Do</a>
+      <a href="#plan-0704">3.2 Next: Plan 07-04 (Web Beta)</a>
+      <a href="#plan-0705">3.3 Then: Plan 07-05 (Android)</a>
+      <a href="#risks">3.4 Risks &amp; Debt</a>
+      <a href="#deferred">3.5 Deferred Scope</a>
+    </nav>
+
+    <section id="executive">
+      <div class="exec-grid">
+        <div class="card sage">
+          <h3>1. What ZIPPP Is</h3>
+          <p>
+            A calm, privacy-first personal finance companion paired with a separate bilingual (EN/ID) marketing site (<code>zippp.link</code>).
+            Promise: <em>"Understand your everyday money without the work of budgeting"</em> &mdash; answering
+            <strong>Where do I stand? What's coming? What useful action can I take next?</strong>
+          </p>
+          <p>
+            <strong>One unified Expo + React Native + Tamagui + Vercel Labs UI SDK app</strong> runs on Web (<code>/rn</code>) and Android,
+            backed by Next.js APIs, with <strong>the user's own Google Sheet</strong> as the sole canonical ledger and
+            <strong>the user's own Google Drive</strong> holding receipt photos.
+          </p>
+        </div>
+
+        <div class="card white">
+          <h3>2. What We've Done So Far</h3>
+          <p>
+            Completed <strong>M0</strong> (GSD adoption), <strong>M1</strong> (local SQLite HTTP slice), <strong>M2</strong> (Brand v3 &amp; UI SDK),
+            <strong>M3</strong> (18-screen local workflows + CSV/XLSX import, 10/10 audited), <strong>M4</strong> (real Google OAuth, 7-tab Sheet ledger,
+            Drive receipts, One UI unification, Kotlin &amp; Next <code>/app/**</code> removed, live Web + Android test-account passes, 14/14 audited),
+            <strong>07-01/07-02</strong> (Sheets efficiency, security &amp; a11y), <strong>M5</strong> (Android local bill reminders, camera &amp; manifest cleanup),
+            <strong>M6</strong> (marketing rewrite), and <strong>07-03</strong> (connected Web release candidate at <code>/rn</code>).
+          </p>
+        </div>
+
+        <div class="card peach">
+          <h3>3. What We're Going to Do Next</h3>
+          <p>
+            Ship the existing connected app fast in two decoupled gates: <strong>invite-only Web beta first (<code>07-04</code>)</strong>,
+            then <strong>signed Android beta on physical hardware (<code>07-05</code>)</strong>, with <strong>iOS deferred ("coming soon")</strong>.
+          </p>
+          <p>
+            Immediate next task (<code>07-04</code>): close 4 multi-instance/beta safety blockers locally, get owner checkpoint for HTTPS Preview
+            (OAuth &amp; Upstash already reported ready), run the full live Preview journey &amp; shutoff drill, and record Web go/no-go.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1 -->
+    <div id="part1" class="part-banner">
+      <div>
+        <div class="part-kicker">Part 1</div>
+        <h2>What Is ZIPPP?</h2>
+      </div>
+    </div>
+
+    <h3 class="section-title">1.1 Product Identity, Core Promise &amp; Strategic Evolution</h3>
+    <p>
+      ZIPPP has evolved through three distinct chapters. Understanding this history explains why specific legacy folders
+      (such as dormant WhatsApp routes or the Software Factory) still exist in the repository without driving current execution:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Era</th>
+            <th>Product Shape</th>
+            <th>Outcome / Current Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Chapter 1:<br>WhatsApp Receipt Bot</strong></td>
+            <td>Send receipt photos via WhatsApp into Google Sheets for small businesses (kitchens, shops, sales recaps, reimbursements) on prepaid credits.</td>
+            <td><span class="badge badge-muted">Archived</span> Pivoted away because low-ticket scanning could not absorb Meta conversation fees and Twilio markups. Legacy <code>src/lib/wa/</code> and <code>/api/wa/*</code> stay off; do not extend.</td>
+          </tr>
+          <tr>
+            <td><strong>Chapter 2:<br>Kotlin Android + Next Web + Software Factory</strong></td>
+            <td>Native Kotlin/Jetpack Compose app (<code>android/</code>) paired via 8-char codes to a Next.js Web dashboard (<code>src/app/app/**</code>), governed by a custom Go+React Software Factory (<code>tools/factory/</code>).</td>
+            <td><span class="badge badge-muted">Superseded (2026-11-20 &amp; 11-23)</span> Standalone Kotlin <code>android/</code> and Next <code>/app/**</code> were deleted by owner direction. Software Factory remains as a repo tool but no longer sets priorities. Backend APIs (auth, billing, spaces, Telegram, extraction) were retained.</td>
+          </tr>
+          <tr>
+            <td><strong>Chapter 3 (Current):<br>Calm Personal Finance Companion</strong></td>
+            <td>One cohesive 18-screen Expo + React Native + Tamagui (+ UI SDK on Web) app for personal everyday money, backed by Next.js APIs and stored directly in the user's own Google Sheet &amp; Drive, governed by GSD (<code>.planning/</code>).</td>
+            <td><span class="badge badge-next">Active (v7 First Release)</span> Marketing site (<code>zippp.link</code>) is maintained separately as a fast acquisition surface.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Core Promise &amp; Three Flows</h3>
+        <p><strong>Brand promise:</strong> "Your best friend for financial well-being."</p>
+        <p><strong>Product promise:</strong> "Understand your everyday money without the work of budgeting."</p>
+        <ul>
+          <li><strong>Motivation:</strong> Encourage calm awareness without shame, anxiety, nagging notifications, or complex budget rules.</li>
+          <li><strong>Get Data:</strong> Manual expense/income, receipt photos in Drive with manual review, CSV/XLSX statement import with duplicate checks, and (post-v7) opt-in Android payment notification prompts.</li>
+          <li><strong>Understand:</strong> Spent today, this week, everyday balance, account balances, upcoming bills, cash flow, savings goals, and optional well-being check-ins.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Target Audience &amp; Explicit Non-Goals</h3>
+        <p><strong>ICP:</strong> Ordinary people managing everyday money, plus trusted <em>mates</em> in a shared Space (never labeled "family" in UI copy). Business receipt mills (restaurant inventory, sales recaps, employee reimbursements) are retired from marketing.</p>
+        <p><strong>Explicitly NOT building:</strong></p>
+        <ul>
+          <li>Full accounting software (Accurate / Jurnal / Xero clone)</li>
+          <li>Stock deduction, inventory truth, payroll, or tax periods</li>
+          <li>Investment platform or complex envelope budgeting app</li>
+          <li>Chatbot-first finance UI or Accessibility-service bank scraping</li>
+          <li>Native in-app billing / Play IAP (checkout stays Web-only)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-title">1.2 Two Distinct Products Sharing One Brand</h3>
+
+    <div class="two-col">
+      <div class="card white">
+        <h3>A. Marketing Website (<code>src/app/</code>, <code>src/components/landing/</code>)</h3>
+        <ul>
+          <li><strong>Job:</strong> Acquire, educate, and convert users via SEO, fast rendering, trust, and bilingual EN (<code>/</code>) / ID (<code>/id</code>) copy.</li>
+          <li><strong>Performance &amp; Privacy:</strong> 82–200 KB transfer, LCP &lt; 0.7 s, PostHog set to <code>persistence: "memory"</code> + <code>respect_dnt: true</code> (zero cookies or localStorage).</li>
+          <li><strong>Active public routes:</strong> <code>/</code>, <code>/id</code>, <code>/for-expenses</code>, <code>/id/for-expenses</code>, <code>/pricing</code>, <code>/terms</code>, <code>/privacy</code>, <code>/refund</code>, <code>/contact</code>.</li>
+          <li><strong>Retired routes:</strong> <code>/for-purchasing|sales|reimbursement</code> and <code>/vs-*</code> (EN &amp; ID) 307-redirect home.</li>
+          <li><strong>Entry to app:</strong> CTAs go through <code>/app</code> &rarr; 307 redirect &rarr; <code>/rn/demo</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card white">
+        <h3>B. Private Finance App (<code>apps/expo-compat/</code>)</h3>
+        <ul>
+          <li><strong>Job:</strong> Calm financial workspace with zero marketing banners or conversion clutter.</li>
+          <li><strong>One UI architecture:</strong> Single route (<code>app/demo.tsx</code>), one store (<code>src/demo/store.tsx</code>), one shell (<code>src/demo/shell.tsx</code>), 18 design screens + 2 connected-only screens (<code>spaces</code>, <code>join</code>).</li>
+          <li><strong>Cross-platform primitives (<code>src/ui/</code>):</strong> <code>Button</code>, <code>TextField</code>, <code>Choice</code>, <code>SelectField</code>, <code>Tap</code>, <code>ChipGroup</code>, <code>CheckRow</code> (RN/Tamagui native; Vercel Labs UI SDK + dev agent bridge on Web).</li>
+          <li><strong>Three runtime modes:</strong>
+            <ol>
+              <li><em>In-memory preview</em> (default): sample data for design/screenshots.</li>
+              <li><em>Local persistent fixture</em> (<code>EXPO_PUBLIC_ZIPPP_LOCAL_API=1</code>): loopback HTTP (<code>127.0.0.1:4318</code>) + dev SQLite.</li>
+              <li><em>Connected mode</em> (<code>EXPO_PUBLIC_ZIPPP_CONNECTED=1</code>): real user Google Sheet &amp; Drive via Next.js APIs; sample/mock UI hidden.</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>The Unified 20-Screen Inventory (18 Core + 2 Connected)</h4>
+    <div class="screen-grid">
+      <div class="screen-item"><strong>01. Welcome</strong><span><code>welcome</code> — Brand v3 intro &amp; setup entry</span></div>
+      <div class="screen-item"><strong>02. Initial setup</strong><span><code>setup</code> — First everyday account onboarding</span></div>
+      <div class="screen-item"><strong>03. Home</strong><span><code>home</code> — Spent today, week, balance (eye masks), quick actions, latest rows</span></div>
+      <div class="screen-item"><strong>04. Add expense</strong><span><code>expense</code> — Amount-first, category chips, account picker, date</span></div>
+      <div class="screen-item"><strong>05. Capture receipt</strong><span><code>receipt</code> — Camera/gallery upload to Drive, manual fallback</span></div>
+      <div class="screen-item"><strong>06. Receipt Inbox</strong><span><code>inbox</code> — Pending list with per-item Review button</span></div>
+      <div class="screen-item"><strong>07. Review receipt</strong><span><code>receiptReview</code> — Human verification, save draft, approve, discard</span></div>
+      <div class="screen-item"><strong>08. Record income</strong><span><code>income</code> — Income entry updating account balance without distorting spend</span></div>
+      <div class="screen-item"><strong>09. Activity</strong><span><code>activity</code> — Search, filters, CSV/XLSX bank statement import</span></div>
+      <div class="screen-item"><strong>10. Transaction details</strong><span><code>transaction</code> — Edit fields &amp; explicit version-checked Undo</span></div>
+      <div class="screen-item"><strong>11. Spending details</strong><span><code>spending</code> — Period totals, category breakdown &amp; drilldown</span></div>
+      <div class="screen-item"><strong>12. Accounts &amp; balances</strong><span><code>accounts</code> — Everyday subtotal, create account, internal transfers</span></div>
+      <div class="screen-item"><strong>13. Cash flow</strong><span><code>plans</code> — Cycle start day, upcoming bills, explicit Mark paid</span></div>
+      <div class="screen-item"><strong>14. Payment details</strong><span><code>bill</code> — Create/edit unpaid bill, monthly repeat, reminder toggle</span></div>
+      <div class="screen-item"><strong>15. Savings goal</strong><span><code>goal</code> — Target &amp; internal transfers (spending/income untouched)</span></div>
+      <div class="screen-item"><strong>16. Coaching interaction</strong><span><code>coaching</code> — Strictly opt-in, defaults off, calm suggestions</span></div>
+      <div class="screen-item"><strong>17. Settings</strong><span><code>settings</code> — Language EN/ID, reminders, Space, Web top-up, disconnect, sign out</span></div>
+      <div class="screen-item"><strong>18. Well-being check-in</strong><span><code>wellbeing</code> — Short optional reflection, no gamified score</span></div>
+      <div class="screen-item"><strong>19. Spaces (Connected)</strong><span><code>spaces</code> — Create Space, members, hashed 7-day invites, shared assets</span></div>
+      <div class="screen-item"><strong>20. Join Space (Connected)</strong><span><code>join</code> — Deep link <code>/rn/demo?join=...</code> invite acceptance</span></div>
+    </div>
+
+    <h3 class="section-title">1.3 Non-Negotiable Product, Security &amp; Design Laws</h3>
+    <ol>
+      <li><strong>User-Owned Financial Truth (No Second Ledger):</strong> The user's own Google Sheet is the sole canonical accepted financial ledger; the user's own Google Drive (<code>[zippp] receipts</code> via <code>drive.file</code>) holds receipt photos. ZIPPP stores only minimal operational metadata and disposable, user+Sheet-scoped caches with TTL and invalidation.</li>
+      <li><strong>Human Review Before Acceptance / Never Invent Values:</strong> Nothing mutates balances or transactions without explicit human confirmation. Unknown receipt fields stay blank. Deterministic grounding (<code>verifyReceipt()</code>) nulls/flags ungrounded values; hard flags block acceptance.</li>
+      <li><strong>Strict Data Boundary (Photo Path vs. Google Path):</strong> Enforced by <code>src/lib/data-boundary.test.ts</code>. <code>/api/extract</code> uses <code>mobile-auth.ts</code> (never Google-aware <code>request-user.ts</code>) and accepts only an <code>image</code> file; <code>/api/sheets/append</code> imports no AI modules. No Google token, Sheet ID, Sheet content, or Drive file ever reaches an AI provider.</li>
+      <li><strong>Formula-Injection Safety:</strong> Connected ledger writes use Google Sheets <code>valueInputOption: "RAW"</code> (<code>=1+1 Lunch</code> stays literal text). Legacy <code>/api/sheets/append</code> passes every text cell through <code>escapeSheetText()</code> before <code>USER_ENTERED</code> writes.</li>
+      <li><strong>Server Decides Money, Entitlements &amp; Admin:</strong> Billing, credits, fair-use quotas, and admin access (<code>ADMIN_EMAILS</code>, returning 404 otherwise) are strictly server-side. <strong>Checkout is Web-only (DEC-002):</strong> zero native IAP or purchase CTAs on Android.</li>
+      <li><strong>Single Copy Authority (<code>spec/wording.txt</code>):</strong> All user-visible strings (1,446 generated Expo keys + bilingual marketing/legal copy) come from <code>spec/wording.txt</code>. No hardcoded UI text, no em dashes, no hype words in product copy.</li>
+      <li><strong>Free-Tier-First Infrastructure Policy:</strong> Verify commercial eligibility, request/CPU/storage quotas, and billing rules in official docs before adopting infrastructure; never silently enable paid services.</li>
+      <li><strong>Governance &amp; Dirty-Worktree Protection:</strong> GSD (<code>.planning/</code>) drives execution sequentially inline (executor: <code>pi</code> with <code>openai-codex/gpt-6.2-sol</code>, thinking <code>high</code>). Never auto-stage, commit, push, reset, clean, or tag without explicit owner authorization. Production flags stay dark.</li>
+    </ol>
+
+    <h4>ZIPPP Brand v3 Semantic Palette (<code>apps/expo-compat/tamagui.config.ts</code>)</h4>
+    <div class="swatches">
+      <div class="swatch"><span class="swatch-dot" style="background:#FFFBF7"></span><code>paper.50</code> #FFFBF7 (Background)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#F6F1E9"></span><code>paper.100</code> #F6F1E9 (Surface)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#E8DFD5"></span><code>paper.200</code> #E8DFD5 (Border)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#1F3529"></span><code>forest.900</code> #1F3529 (Primary Text)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#1C3427"></span><code>forest.950</code> #1C3427 (Capture)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#62665B"></span><code>oliveGray.700</code> #62665B (Secondary Text)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#CE714A"></span><code>terracotta.500</code> #CE714A (Brand Accent)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#A64E2E"></span><code>terracotta.700</code> #A64E2E (Primary Action)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#783721"></span><code>terracotta.800</code> #783721 (Pressed)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#DCE3D2"></span><code>sage.200</code> #DCE3D2 (Balance Surface)</div>
+      <div class="swatch"><span class="swatch-dot" style="background:#FAE9DF"></span><code>peach.100</code> #FAE9DF (Expense Surface)</div>
+    </div>
+
+    <h3 id="architecture" class="section-title">1.4 System Architecture &amp; Connected 7-Tab Sheet Schema</h3>
+
+<pre><code>┌─────────────────────────────────────────────────────────────────────────┐
+│                        MARKETING SITE (zippp.link)                      │
+│  Next.js App Router (/, /id, /for-expenses, /pricing, /privacy, /terms) │
+│  Copy: spec/wording.txt  |  Analytics: PostHog (memory-only, no cookie) │
+└───────────────────────────────────┬─────────────────────────────────────┘
+                                    │ CTA -> /app -> 307 -> /rn/demo
+┌───────────────────────────────────▼─────────────────────────────────────┐
+│                     UNIFIED APPLICATION (One UI)                        │
+│  apps/expo-compat/ (Expo SDK ~58, RN 0.88, Tamagui 3, expo-router)      │
+│  ├── Shared Store &amp; 20 Screens: src/demo/ (store, shell, screens/*)     │
+│  ├── Cross-Platform Primitives: src/ui/ (Button, TextField, Choice,     │
+│  │     SelectField, Tap, ChipGroup, CheckRow)                           │
+│  │     • Native: React Native + Tamagui                                 │
+│  │     • Web: Vercel Labs UI SDK (@ui-sdk/react) + dev agent bridge     │
+│  ├── Web Export: static bundle copied to public/rn (same-origin cookie) │
+│  └── Android Host: apps/expo-compat/android/ (SecureStore bearer token, │
+│        expo-camera, expo-image-picker, expo-notifications, expo-sqlite) │
+└───────────────────┬─────────────────────────────────┬───────────────────┘
+                    │ HTTP (cookie on Web,            │ Dev-only loopback
+                    │ Bearer JWT on Android)          │ 127.0.0.1:4318
+┌───────────────────▼───────────────────────┐  ┌──────▼───────────────────┐
+│        NEXT.JS BACKEND (src/app/api)      │  │ LOCAL FIXTURE SERVER     │
+│  • Connected Ledger (ZIPPP_CONNECTED_     │  │ scripts/local-finance-   │
+│    LEDGER=1):                             │  │ server.mjs + SQLite      │
+│    - GET/POST /api/ledger                 │  │ (.data/local-finance/)   │
+│    - GET/POST /api/ledger/setup           │  │ Shares pure reducer:     │
+│    - POST     /api/ledger/statement       │  │ src/lib/ledger/commands  │
+│  • Receipts: POST /api/receipts/file      │  └──────────────────────────┘
+│  • Auth: Google OAuth (/api/auth/login,   │
+│    callback, logout, me) + native browser │
+│    handoff (/api/auth/native/[step]) +    │
+│    mobile bearer JWT &amp; device registry    │
+│  • Spaces: /api/spaces/** (members,       │
+│    hashed 7-day invites, shared assets)   │
+│  • Web-Only Billing: /api/topup/**,       │
+│    Kasera QRIS, Paddle, manual GoPay,     │
+│    Upstash Redis atomic Lua credit ledger │
+│  • Legacy/Secondary: /api/extract (OCR),  │
+│    /api/sheets/{append,connect,disconnect}│
+│    /api/telegram/{link,webhook}, /admin   │
+└───────────────────┬───────────────────────┘
+                    │
+        ┌───────────┴───────────────┐
+        ▼                           ▼
+┌───────────────────────┐  ┌────────────────────────────────┐
+│ USER'S GOOGLE ACCOUNT │  │ OPERATIONAL STORE (Upstash     │
+│ • Google Sheets:      │  │ Redis / Blob / Encrypted KV)   │
+│   7-tab ledger        │  │ • Sessions &amp; encrypted OAuth   │
+│   (Accounts, Bills,   │  │   tokens                       │
+│    Transactions,      │  │ • Ledger connection metadata   │
+│    Receipts, Settings,│  │ • Create-once claims (SET NX)  │
+│    Journal,           │  │ • Disposable Sheet read cache  │
+│    _zippp_ops [hid])  │  │   &amp; 15-min statement previews  │
+│ • Google Drive:       │  │ • Credits/billing ledger &amp;     │
+│   [zippp] receipts/   │  │   device/Space/Telegram state  │
+└───────────────────────┘  └────────────────────────────────┘</code></pre>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sheet Tab (<code>zippp-ledger-v1</code>)</th>
+            <th>Columns</th>
+            <th>Role &amp; Safety Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Accounts</strong></td>
+            <td><code>ID, Name, Kind, Balance</code></td>
+            <td><code>bank | wallet | cash | savings</code>; integer balances; starting ledger is empty (no invented accounts).</td>
+          </tr>
+          <tr>
+            <td><strong>Transactions</strong></td>
+            <td><code>ID, Date, Kind, Title, Category, Amount, Account ID, To account ID, Bill ID, Next bill ID, Receipt ID, Statement key, Version</code></td>
+            <td><code>expense | income | transfer</code>; ISO dates; optimistic <code>Version</code> check on edit/undo; <code>Statement key</code> prevents duplicate imports.</td>
+          </tr>
+          <tr>
+            <td><strong>Bills</strong></td>
+            <td><code>ID, Title, Amount, Due, Recurring, Reminder, Paid, Recurring day, Version</code></td>
+            <td>Unpaid edits check <code>Version</code> and reject paid bills; Mark paid creates one expense separately.</td>
+          </tr>
+          <tr>
+            <td><strong>Receipts</strong></td>
+            <td><code>ID, Status, Title, Amount, Date, Account ID, Source, Photo, Transaction ID</code></td>
+            <td><code>pending | approved</code>; <code>Photo</code> holds <code>drive:&lt;fileId&gt;</code>; fields stay empty on photo upload until human review.</td>
+          </tr>
+          <tr>
+            <td><strong>Settings</strong></td>
+            <td><code>Key, Value</code></td>
+            <td>Holds <code>revision</code>, <code>updatedAt</code>, <code>cycleDay</code>, <code>language</code>, <code>notifications</code>, <code>coaching</code>, <code>onboardingComplete</code>, and <code>goal.*</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Journal</strong></td>
+            <td><code>Kind, Value</code></td>
+            <td>Stores optional <code>checkin</code> and <code>coaching</code> responses without affecting financial totals.</td>
+          </tr>
+          <tr>
+            <td><strong>_zippp_ops</strong> <em>(hidden)</em></td>
+            <td><code>Key, Fingerprint, Entity, At</code></td>
+            <td>Durable idempotency log (last 500 ops): same key + same command replays; different command returns <code>409 IDEMPOTENCY_CONFLICT</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <strong>Pure shared reducer (<code>src/lib/ledger/commands.ts</code>):</strong> Both the dev SQLite service and the connected Sheet API execute the exact same reducer
+      (<code>onboarding.complete</code>, <code>account.create</code>, <code>account.transfer</code>, <code>transaction.create/edit/undo</code>, <code>bill.create/edit/pay</code>,
+      <code>cashflow.cycle</code>, <code>goal.update/contribute</code>, <code>receipt.photo/update/approve/discard</code>, <code>statement.import</code>, <code>settings.update</code>,
+      <code>coaching.respond</code>, <code>wellbeing.checkin</code>). Connected mode refuses <code>receipt.mock</code> and <code>fixtures.reset</code>.
+      Fail-closed parsing reports <code>LEDGER_UNREADABLE</code> with the exact <code>tab</code> and <code>row</code> if a cell is corrupted.
+      <code>google-io.ts</code> (upgraded in <code>07-01</code>) uses Drive file <code>version</code> for 1-hour disposable caching, detects manual edits between read and write
+      (<code>409 LEDGER_CHANGED</code>), and writes only changed tabs via a single <code>RAW</code> <code>values:batchUpdate</code>.
+    </p>
+
+    <!-- PART 2 -->
+    <div id="part2" class="part-banner">
+      <div>
+        <div class="part-kicker">Part 2</div>
+        <h2>What We've Done So Far</h2>
+      </div>
+    </div>
+
+    <h3 class="section-title">2.1 Complete Milestone-by-Milestone Record</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Milestone / Phase</th>
+            <th>Major Deliverables</th>
+            <th>Requirements</th>
+            <th>Status &amp; Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>M0: Adopt GSD</strong></td>
+            <td>Installed GSD Core 1.22.0 locally (<code>.codex/</code> &amp; <code>.pi/</code>, executor <code>pi</code> + <code>openai-codex/gpt-6.2-sol</code>), wrote <code>.planning/CHARTER.md</code>, reconciled <code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>ROADMAP.md</code>, <code>STATE.md</code>, and demoted Software Factory to history.</td>
+            <td>M0</td>
+            <td><span class="badge badge-done">Done</span></td>
+          </tr>
+          <tr>
+            <td><strong>M1: Local Financial Vertical Slice</strong><br><code>01-01</code></td>
+            <td>Dev-only loopback HTTP finance server (<code>127.0.0.1:4318</code>) + Node SQLite (<code>.data/local-finance/fixtures.sqlite</code>), gated by <code>NODE_ENV=development</code> + <code>ZIPPP_LOCAL_FINANCE=1</code> (404 on Vercel/CI). Wired Expo client with idempotent keys, restart persistence, mock receipt review, and isolated <code>test-a</code> / <code>test-b</code> Spaces.</td>
+            <td><code>LOCAL-01</code>–<code>06</code> (6/6)</td>
+            <td><span class="badge badge-done">Done</span> HTTP tests + Android emulator journey (synthetic).</td>
+          </tr>
+          <tr>
+            <td><strong>M2: Brand v3 &amp; UI SDK</strong><br><code>02-01</code></td>
+            <td>Applied canonical Brand v3 color tokens with legacy compatibility and contrast checks. Verified Vercel Labs UI SDK on Web account selector while preserving native bottom-sheet modal.</td>
+            <td><code>BRAND-01/02</code>, <code>UI-01</code> (3/3)</td>
+            <td><span class="badge badge-done">Done</span> Checked at 360&times;715 &amp; 390&times;844.</td>
+          </tr>
+          <tr>
+            <td><strong>M3: Application Workflows</strong><br><code>03-01</code>–<code>03-10</code></td>
+            <td>Wired all 18 screens over HTTP: accounts &amp; transfers, transaction edits/undo, cash flow cycle &amp; bills (including unpaid bill edit without creating a transaction), savings goals, preferences/coaching/well-being, CSV/XLSX statement import with 15-min review &amp; duplicate detection, offline/stale/pending retry recovery, mobile Welcome &amp; setup, and 36 paired viewport comparisons.</td>
+            <td><code>APP-01</code>–<code>10</code> (10/10)</td>
+            <td><span class="badge badge-done">Audited</span> <code>v3-MILESTONE-AUDIT.md</code>: 123/123 root, 23/23 Expo, 36/36 captures, Maestro recovery pass (synthetic).</td>
+          </tr>
+          <tr>
+            <td><strong>M4: Real Data Integration</strong><br><code>04-01</code>–<code>04-24</code></td>
+            <td>
+              <strong>One UI unification &amp; live Google integration:</strong>
+              Verified Web OAuth &amp; code-free native Android handoff via Chrome; built shared <code>src/ui/</code> primitives (RN/Tamagui + UI SDK Web + dev agent bridge); split <code>demo.tsx</code> into 18 clean screen files; built connected 7-tab Sheet ledger API (<code>/api/ledger</code>, <code>/setup</code>, <code>/statement</code>), Drive receipt uploads with SHA-256 byte-hash deduplication (<code>upload-once.ts</code>), disconnect, and Upstash <code>SET NX</code> create-once claims; ported Spaces &amp; restyled Web-only Top-up; backed up &amp; deleted legacy Next <code>/app/**</code> and old Expo screens; ran <strong>live Google test-account passes</strong> on Web &amp; Android (create, RAW write <code>=1+1 Lunch</code>, reload, attach, Drive upload, disconnect).
+            </td>
+            <td><code>DATA-01</code>–<code>14</code> (14/14; <code>DATA-02</code> personal ledger per owner decision)</td>
+            <td><span class="badge badge-done">Audited</span> <code>v4-MILESTONE-AUDIT.md</code>: 188/188 root, 45/45 Expo, live Web &amp; Android test-account runs (dev/test account only).</td>
+          </tr>
+          <tr>
+            <td><strong>Post-M4 #1: Sheets Efficiency &amp; Edit Safety</strong><br><code>07-01</code></td>
+            <td>Drive <code>version</code> 1-hour caching, out-of-band manual edit detection (<code>409 LEDGER_CHANGED</code>), and changed-tabs-only <code>batchUpdate</code> in <code>google-io.ts</code>.</td>
+            <td>M7 prereq</td>
+            <td><span class="badge badge-done">Done</span> 4 unit tests in <code>google-io.test.mjs</code>; Drive <code>version</code> awaits live check.</td>
+          </tr>
+          <tr>
+            <td><strong>Post-M4 #2: Security &amp; A11y Review</strong><br><code>07-02</code></td>
+            <td>Audited M4 server/UI additions; added declared <code>content-length</code> 413 pre-checks on <code>/api/ledger</code> and <code>/statement</code>; added <code>e2e/a11y.web.mjs</code> sweeping all 18 screens; fixed 4 touch targets (&lt;24 px &rarr; 32 px).</td>
+            <td>M7 prereq</td>
+            <td><span class="badge badge-done">Done</span> Root 192/192; a11y &amp; preview sweeps pass.</td>
+          </tr>
+          <tr>
+            <td><strong>Post-M4 #3: M5 Native Capabilities</strong><br><code>05-01</code></td>
+            <td>Local-only Android payment reminders via <code>expo-notifications</code> (09:00 day-before/due-day, Android 13+ permissions, no server push); permanently-denied camera guidance; removed <code>RECORD_AUDIO</code> &amp; moved <code>SYSTEM_ALERT_WINDOW</code> to debug; batched Android emulator pass (<code>m5-setup</code>, <code>m5-reminders</code> verified in AlarmManager, <code>m5-space</code>, <code>m5-statement</code>, <code>m5-camera</code>).</td>
+            <td><code>NATIVE-01</code>–<code>04</code> (4/4); <code>NATIVE-05</code> iOS deferred</td>
+            <td><span class="badge badge-done">Done (Emulator)</span> 47/47 Expo tests. Physical phone &amp; alarm firing remain for <code>07-05</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Post-M4 #4: M6 Marketing Site</strong><br><code>06-01</code>–<code>06-03</code></td>
+            <td>Audited perf/a11y/SEO; removed 35 em dashes from <code>spec/wording.txt</code>; rewrote landing per owner decisions (Hero A, real app Home screenshots, new <code>PersonalFeatures</code>, rewritten FAQ/SEO/JSON-LD, personal <code>/for-expenses</code>, 307 redirects for business/<code>/vs-*</code> pages, memory-only PostHog).</td>
+            <td>M6</td>
+            <td><span class="badge badge-done">Done</span> Isolated Next build passed; LCP &lt; 0.7 s, zero a11y errors. Pricing page copy still legacy credits.</td>
+          </tr>
+          <tr>
+            <td><strong>M7 Plan 07-03: Connected Web Candidate</strong></td>
+            <td>Built reproducible <code>npm run build:connected-web</code> (fresh connected Expo export &rarr; <code>public/rn</code> &rarr; Next build 104/104 pages). Aligned EN/ID privacy, terms &amp; pricing disclosures to launch behavior. Completed official provider policy/quota preflight (Google OAuth, Vercel terms, Upstash 500k/mo, Sheets 300/min &amp; 60/min).</td>
+            <td><code>SHIP-01</code> (1/4 in v7)</td>
+            <td><span class="badge badge-done">Done (Local)</span> <code>07-03-SUMMARY.md</code>: real signed-out gate check, <code>connected-gate.web.mjs</code>, 192/192 root, 47/47 Expo, clean typechecks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="verification" class="section-title">2.2 Latest Verification Baseline (2026-11-25)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate / Check</th>
+            <th>Latest Recorded Result</th>
+            <th>Scope &amp; Caveat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Root tests (<code>CI=1 npm test</code>)</td>
+            <td><strong>192 / 192 passing</strong></td>
+            <td>Automated unit &amp; route tests with provider stand-ins</td>
+          </tr>
+          <tr>
+            <td>Expo tests (<code>CI=1 npm test --prefix apps/expo-compat</code>)</td>
+            <td><strong>47 / 47 passing</strong></td>
+            <td>Domain, retry client, upload-once, bill reminders, receipt flow</td>
+          </tr>
+          <tr>
+            <td>Typechecks (Root &amp; Expo)</td>
+            <td><strong>Clean (exit 0)</strong></td>
+            <td>1,446 generated app strings match working copy byte-for-byte</td>
+          </tr>
+          <tr>
+            <td>Connected Web build (<code>npm run build:connected-web</code>)</td>
+            <td><strong>Exit 0</strong> (10 Expo + 104 Next pages)</td>
+            <td>Clean scratch copy; existing Next middleware deprecation warning remains</td>
+          </tr>
+          <tr>
+            <td>Web E2E (7 suites including <code>a11y</code> &amp; <code>connected-gate</code>)</td>
+            <td><strong>All passing</strong></td>
+            <td>Stand-in APIs against real reducer &amp; production Next server</td>
+          </tr>
+          <tr>
+            <td>Android Maestro flows</td>
+            <td><strong>Passing on emulator-5554</strong></td>
+            <td>Debug dev-client on emulator; not signed release binary on hardware</td>
+          </tr>
+          <tr>
+            <td>Live Google test-account runs (<code>04-20</code>, <code>04-24</code>)</td>
+            <td><strong>Passed on localhost</strong> (Web + Android)</td>
+            <td>Dedicated test account; not HTTPS Preview or release build</td>
+          </tr>
+          <tr>
+            <td><strong>HTTPS Preview, Physical Android Release, Production</strong></td>
+            <td><span class="badge badge-warn">Not Yet Verified</span></td>
+            <td>Explicitly gated by Plans <code>07-04</code> and <code>07-05</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Worktree Protection Note:</strong> Branch <code>v2</code> (HEAD <code>0ad687f</code>) holds extensive uncommitted owner work
+      (all M0–M7 code, <code>.planning/</code>, <code>apps/expo-compat/android/</code>, deleted standalone Kotlin <code>android/</code> and legacy Next <code>/app/**</code>).
+      Outside-repo backups exist in <code>~/zippp-*-backup-*.tgz</code>. Never auto-stage, commit, reset, clean, or run <code>git add -A</code> without explicit owner approval,
+      though there is local loss risk until the owner chooses a commit checkpoint.
+    </div>
+
+    <!-- PART 3 -->
+    <div id="part3" class="part-banner">
+      <div>
+        <div class="part-kicker">Part 3</div>
+        <h2>What We're Going to Do With ZIPPP</h2>
+      </div>
+    </div>
+
+    <h3 class="section-title">3.1 Immediate Strategy: v7 First Release (Decoupled Two-Channel Rollout)</h3>
+    <p>
+      Owner direction: <strong>ship the existing connected personal-finance app as fast and safely as possible</strong> without waiting for iOS and without redesigning the 18 screens.
+      Channels are decoupled so a ready Web beta never waits on Android, and neither waits on iOS:
+    </p>
+
+<pre><code>[DONE] 07-03: Local Connected Web Candidate (/rn + bilingual disclosures + provider preflight)
+         │
+         ▼
+[NEXT] 07-04: Close 4 Multi-Instance/Beta Blockers ──► Owner Preview Checkpoint ──► Live HTTPS Preview Proof
+         │                                                                                │
+         │                                                                                ▼
+         │                                                                    Invite-Only Web Beta
+         │                                                                    (Public Web later after OAuth
+         │                                                                     verification, hosting &amp; quota sign-off)
+         ▼
+[THEN] 07-05: HTTPS Preview Native Handoff ──► Owner Channel/Signing Choice ──► Physical-Phone Signed Binary Proof
+                                                                                          │
+                                                                                          ▼
+                                                                              Controlled APK or Play Beta
+                                                                              (Production mobile stays dark
+                                                                               until separate authorization)</code></pre>
+
+    <h3 id="plan-0704" class="section-title">3.2 Next Immediate Plan: <code>07-04</code> — Web Beta Safety &amp; Live Preview Proof (<code>SHIP-02</code>, <code>SHIP-04</code>)</h3>
+
+    <p><strong>Step 1 (Local Engineering — Ready Now):</strong> Close four concrete blockers verified directly in the current codebase before touching Preview:</p>
+
+    <div class="blocker-list">
+      <div class="blocker">
+        <h4>Blocker 1: Multi-Instance Distributed Write Safety (<code>src/lib/ledger/connected.ts</code>, <code>google-io.ts</code>)</h4>
+        <p><strong>Current gap:</strong> <code>withLock()</code> in <code>connected.ts</code> is only an in-process <code>Map</code>. On a multi-instance serverless host (e.g., Vercel), concurrent requests hitting separate instances can race on the same workbook, and Drive <code>version</code> checks are not an atomic compare-and-swap.</p>
+        <p><strong>Fix &amp; proof:</strong> Add distributed per-user/workbook write coordination in Upstash Redis (or enforce a single-writer topology). Test two handler instances sharing one workbook under concurrent updates, same-key replay after a lost reply, changed workbook (<code>LEDGER_CHANGED</code>), and storage unavailable. Explicitly document the supported manual-edit boundary.</p>
+      </div>
+
+      <div class="blocker">
+        <h4>Blocker 2: Fail-Closed Durable Metadata &amp; Multi-Instance Statement Previews (<code>connection-store.ts</code>, <code>statement-preview.ts</code>, <code>ledger-cache.ts</code>)</h4>
+        <p><strong>Current gap:</strong> <code>connection-store.ts</code> falls back to local disk <code>.data/</code> when <code>remoteTextStore()</code> is absent, and <code>disposableStore()</code> silently falls back to process memory when Upstash or encryption is missing, breaking multi-instance statement review handoffs.</p>
+        <p><strong>Fix &amp; proof:</strong> Ensure deployed connected mode fails closed without filesystem fallback for durable metadata or memory-only fallback for statement previews.</p>
+      </div>
+
+      <div class="blocker">
+        <h4>Blocker 3: Account- &amp; Sheet-Scoped Web Pending Retries (<code>connected-session.web.ts</code>, <code>local-finance-client.ts</code>, <code>use-local-finance.ts</code>, <code>demo/store.tsx</code>)</h4>
+        <p><strong>Current gap:</strong> Web uses one shared constant <code>CONNECTED_SESSION_KEY = "web-cookie"</code>, so pending command retries in <code>localStorage</code> share a single namespace across accounts and workbooks.</p>
+        <p><strong>Fix &amp; proof:</strong> Namespace Web pending commands by authenticated account + connected Sheet ID, and purge stale queued commands on sign-out, account switch, or Sheet switch so pending work can never cross accounts or workbooks.</p>
+      </div>
+
+      <div class="blocker">
+        <h4>Blocker 4: Complete Cache &amp; Preview Invalidation on Unlink (<code>src/lib/google/disconnect.ts</code>)</h4>
+        <p><strong>Current gap:</strong> <code>disconnectSheet()</code> clears only the legacy cache key (<code>ledger:v1:...</code>), leaving behind the connected Sheet snapshot cache (<code>ledger-values:v1:...</code>) and pending statement preview (<code>statement:v1:...</code>).</p>
+        <p><strong>Fix &amp; proof:</strong> Delete both connected snapshot cache and statement preview for the unlinked Sheet on disconnect, preserving legacy behavior and other users' data.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Step 2: Blocking Human Checkpoint</h3>
+        <p>Owner already reported <strong>Google OAuth and Upstash are ready</strong> (2026-11-25) &mdash; reuse them without redoing setup.</p>
+        <ul>
+          <li>Confirm isolated HTTPS Preview host &amp; cohort access restriction (no public CTA to Preview).</li>
+          <li>Confirm matching <code>/api/auth/callback</code>, OAuth test-user access, Upstash + <code>TOKEN_ENCRYPTION_KEY</code>, and spend limits.</li>
+          <li>No credentials or tokens shared in chat; no Production flag changes.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Step 3: Live HTTPS Preview Proof &amp; Web Go/No-Go</h3>
+        <ul>
+          <li>End-to-end real test-account journey: sign in, create/attach Sheet, create account, record money, reload &amp; compare RAW Sheet values, upload disposable receipt to Drive (zero spend before approval), enter missing details &amp; approve once, import CSV/XLSX statement &amp; check duplicate detection, verify stale/unavailable recovery, sign out, reconnect, unlink (files stay intact), and test unauthorized denial.</li>
+          <li>Drill per-channel shutoff &amp; rollback to last known-good artifact without deleting user assets; run a11y smoke.</li>
+          <li>Write <code>07-RELEASE-CHECKLIST.md</code> with separate <strong>Invite-Only Web</strong> and <strong>Public Web</strong> go/no-go gates (Public Web additionally requires Google OAuth verification for live scopes/domain, commercial hosting eligibility beyond Vercel Hobby, quota checks, and separate owner approval).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="plan-0705" class="section-title">3.3 Subsequent Plan: <code>07-05</code> — Signed Android Beta Candidate (<code>SHIP-03</code>, <code>SHIP-04</code>)</h3>
+    <p>Runs after <code>07-04</code> without delaying the Web rollout:</p>
+    <ol>
+      <li><strong>Preview-Only Native Handoff:</strong> Replace the hardcoded loopback origin (<code>http://127.0.0.1:4320/api/ledger</code> in <code>connected-session.ts</code>) and filesystem-only dev tickets (<code>native-oauth.ts</code>) with one pinned HTTPS Preview origin and an expiring, verifier-bound, atomically single-use Upstash handoff record. Never accept arbitrary redirect targets, never place session tokens in deep links, never embed a Vercel Preview bypass secret in the APK, and fail closed in Production even if misconfigured.</li>
+      <li><strong>Owner Decision Checkpoint:</strong> Confirm final Android package ID (replacing placeholder <code>com.anonymous.zipppexpocompat</code>), owner-controlled signing, and distribution path:
+        <ul>
+          <li><strong>Option A &mdash; Controlled signed APK beta:</strong> Fastest for invited phones; manual updates; does not prove Play readiness.</li>
+          <li><strong>Option B &mdash; Google Play testing track:</strong> Proves real store/update path; requires Play target API, Data safety, account deletion URL, and Play test-track rules.</li>
+        </ul>
+      </li>
+      <li><strong>Physical-Phone Release Proof:</strong> Build a signed, non-debuggable release binary, strip unused dev/Firebase-push/launcher-badge permissions from the merged release manifest, and prove on real Android hardware (no Metro, no ADB reverse, no localhost): OAuth consent &amp; return, Sheet attach/create, expense + reload, camera/gallery receipt &amp; review, sign-out/revoke, permission-denied recovery, and (if offered) a real bill reminder firing and cancelling. Record independent Android go/no-go; Production mobile remains off unless separately authorized.</li>
+    </ol>
+
+    <h3 id="risks" class="section-title">3.4 Known Technical Debt, Open Bugs &amp; Risks</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Observed Issue / Risk</th>
+            <th>Impact &amp; Resolution Timing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Web Beta Blockers</strong></td>
+            <td>In-process lock (<code>connected.ts</code>), shared <code>"web-cookie"</code> pending key, missing connected cache/preview invalidation on disconnect, disk/memory fallbacks in deployed mode.</td>
+            <td><span class="badge badge-next">Fix in 07-04 Task 1</span> Blocks Preview beta.</td>
+          </tr>
+          <tr>
+            <td><strong>Android Beta Blockers</strong></td>
+            <td>Hardcoded loopback URL, local-disk native OAuth tickets, placeholder package ID, debug signing, extra push/badge permissions from <code>expo-notifications</code>.</td>
+            <td><span class="badge badge-warn">Fix in 07-05</span> Blocks Android release candidate.</td>
+          </tr>
+          <tr>
+            <td><strong>Billing Edge Cases (Verified in Code)</strong></td>
+            <td><code>src/lib/billing/ledger.ts</code> <code>refundScan()</code> deletes <code>bill:idem:scan:${scanId}</code> (missing <code>userId</code>), while <code>/api/sheets/append</code> spends <code>scan:${userId}:${scanId}</code> (can strand retries with <code>409 SCAN_ALREADY_SENT</code>). Also <code>/api/billing/subscribe</code> and <code>/balance</code> do not yet reject/trim mobile bearer tokens (DEC-002 gap).</td>
+            <td>Fix before enabling paid receipt extraction or production mobile; not triggered by manual-review beta.</td>
+          </tr>
+          <tr>
+            <td><strong>Sheets &amp; Upstash Quotas</strong></td>
+            <td><code>Transactions</code> tab grows unbounded and rewrites the whole tab on each expense. Google Sheets defaults: 300 req/min/project, 60/min/user. Upstash free tier: 500k commands/month.</td>
+            <td>Measure in <code>07-04</code> beta; introduce archival/incremental strategy if usage warrants.</td>
+          </tr>
+          <tr>
+            <td><strong>Policy &amp; Licensing</strong></td>
+            <td>Vercel Hobby prohibits commercial SaaS use; Google <code>spreadsheets</code> + <code>drive.file</code> scopes require Google OAuth verification for public users; Play web-only billing (DEC-002) is a strategy, not a legal guarantee.</td>
+            <td>Mandatory gate before Public Web / Play launch (<code>SHIP-04</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Marketing &amp; Repo Hygiene</strong></td>
+            <td><code>/pricing</code> still uses legacy receipt-credit copy; <code>/for-expenses</code> hero animation shows receipt rows; unused <code>AccountSelect(.web).tsx</code>; dormant <code>src/lib/wa/</code> &amp; <code>gen-android-strings.mjs</code>; old <code>zippp-progress.html</code> (frozen at M3); one orphan test JPEG in test Drive; Next middleware deprecation warning.</td>
+            <td>Pricing copy needs owner review before public launch; code cleanup after owner commit plan.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="deferred" class="section-title">3.5 Explicitly Deferred Until After First Release</h3>
+    <div class="card">
+      <ol>
+        <li><strong>iOS App (<code>NATIVE-05</code>):</strong> Deferred as <em>"coming soon"</em> with no promised date (needs Xcode or approved EAS build pipeline + Apple Developer/App Store review).</li>
+        <li><strong>Android Payment-Notification Capture (DEC-004):</strong> Distinct from local bill reminders (already built); requires a custom Expo native module / config plugin wrapping <code>NotificationListenerService</code> so it survives <code>expo prebuild</code>.</li>
+        <li><strong>Shared Space Financial Ledger:</strong> Connected ledger is personal-only (<code>spaceId: "personal"</code>). Shared Space memberships and non-ledger assets/goals stay on ZIPPP's server (<code>space-store</code>) until reconciled with the Sheets architecture later.</li>
+        <li><strong>Paid AI/OCR Expansion &amp; Subscription Billing Rewrite (DEC-006):</strong> Connected receipts use Drive photo + manual review; subscription tier prices in <code>billing/config.ts</code> stay <code>OWNER TO SET</code>; zero native billing.</li>
+        <li><strong>Legacy Rev 2 Sheet Layout (FEAT-103/104):</strong> Monthly tabs, Summary tab, and daily formula blocks from the old business-template era are superseded by the 7-tab personal ledger (<code>zippp-ledger-v1</code>).</li>
+        <li><strong>Pixel-by-Pixel Parity Across All 18 Screens:</strong> 36/36 viewport comparisons passed in M3 with minor documented deviations in <code>SCREEN-PARITY.md</code>; further cosmetic tuning is deferred.</li>
+        <li><strong>Infrastructure Migrations:</strong> No premature migration to Cloudflare Workers/D1, Neon, or Firebase while Next.js + Upstash satisfies beta requirements.</li>
+      </ol>
+    </div>
+
+    <footer class="doc-footer">
+      <span>ZIPPP Project Dossier &middot; Compiled directly from live repository code &amp; <code>.planning/</code> records on 2026-11-26</span>
+      <span>No secrets included &middot; Production mobile &amp; connected ledger remain dark</span>
+    </footer>
+  </div>
+</body>
+</html>

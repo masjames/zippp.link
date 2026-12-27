@@ -1,0 +1,84 @@
+{
+  "receipt-story": {
+    "steps": [
+      {"title": "Take or choose photo", "role": "client", "body": "Lunch receipt: Rp20,000. Send image to Rani’s Drive with sensitive metadata removed.", "glyph": "camera", "label": "1 · Capture", "metric": "Cash Rp100,000"},
+      {"title": "Pending in Inbox", "role": "pending", "body": "Check merchant, amount, date, and account. OCR can prefill the draft in the release; it does not approve it.", "glyph": "inbox", "label": "2 · Review", "metric": "Cash Rp100,000"},
+      {"title": "Only after explicit approval", "role": "confirmed", "body": "The Sheet confirms exactly one expense. Approve & next never approves the next receipt.", "glyph": "badge-check", "label": "3 · Confirmed", "metric": "Cash Rp80,000"}
+    ],
+    "branchesLabel": "Other paths from capture or review",
+    "branches": [
+      {"title": "Camera denied or unavailable", "role": "blocked", "body": "Use gallery or manual entry; permanent denial offers Open settings.", "label": "Before capture"},
+      {"title": "Save for later", "role": "pending", "body": "Keep the draft pending. No expense.", "label": "From Review"},
+      {"title": "Discard", "role": "context", "body": "Remove it from review without a transaction.", "label": "From Review"},
+      {"title": "Invalid fields or lost reply", "role": "pending", "body": "Correct invalid fields; on uncertain retry reuse upload ID and approval key. Do not show a confirmed expense yet.", "label": "At approval", "refs": [{"label": "Retry and confirmation", "target": "fig-retry"}]}
+    ]
+  },
+  "receipt-ocr": {
+    "steps": [
+      {"title":"Read and verify", "role":"ops", "glyph":"camera", "label":"Existing extractor", "body":"PaddleOCR reads the text; DeepSeek structures it. DeepSeek Vision can read the photo or reread it. Gemini can fall back. Verification flags uncertain or inconsistent values."},
+      {"title":"Prefill an editable receipt", "role":"pending", "glyph":"clipboard-check", "label":"Required in this release", "body":"Fill in what could be read. The user checks amount, description or merchant, date and account. Missing values stay blank; do not infer the account from the photo."},
+      {"title":"Approve one expense", "role":"confirmed", "glyph":"googlesheets", "label":"Connected ledger", "body":"Only explicit approval and a confirmed ledger command change the balance. The photo remains in the user’s Drive. Do not use the old receipt-to-rows append path."}
+    ],
+    "branchesLabel":"Before approval",
+    "branches":[
+      {"title":"Unreadable, failed or unavailable", "role":"pending", "label":"Read fails", "body":"Leave missing values blank. Keep manual review available; a read never creates an expense."},
+      {"title":"An extracted value is flagged", "role":"pending", "label":"Check against the photo", "body":"Legacy review required the user to edit or explicitly acknowledge unresolved hard flags. Preserve the distinction between extracted and confirmed data."},
+      {"title":"Prove the connected journey", "role":"context", "label":"Release gate", "body":"The current connected flow still uses manual review. Wire OCR prefill and prove it in approved Preview before inviting users or releasing it."}
+    ]
+  },
+  "nextjs-receipt-scan": {
+    "steps":[
+      {"title":"Receive the image", "role":"client", "glyph":"camera", "label":"1 · Next.js reader", "body":"The deployed extractor reads an image only. The connected release must bind the request to the signed-in user, workbook and pending receipt."},
+      {"title":"Read, then structure", "role":"ops", "glyph":"file-text", "label":"2 · Usual path", "body":"PaddleOCR reads the photo. DeepSeek uses numbered text rows to produce structured JSON. That text-only step does not send DeepSeek the image."},
+      {"title":"Verify against evidence", "role":"action", "glyph":"shield-check", "label":"3 · Server check", "body":"Compare possible values with OCR evidence and check arithmetic. Clear unsupported values when OCR contradicts them; flag ungrounded results."},
+      {"title":"Return a pending draft", "role":"pending", "glyph":"clipboard-check", "label":"4 · No financial write", "body":"Return values and review flags, not raw OCR or model traces. Fill the editable review; only /api/ledger handles confirmed approval."}
+    ],
+    "branchesLabel":"If the primary read is slow, uncertain or fails",
+    "branches":[
+      {"title":"DeepSeek Vision in parallel", "role":"ops", "label":"Slow OCR · When configured", "body":"Start a direct image read; check it against OCR evidence when available."},
+      {"title":"DeepSeek Vision reread", "role":"ops", "label":"Weak verified result", "body":"One verification retry can use the image and OCR rows. Use the reread only if clean or better."},
+      {"title":"Provider fallback", "role":"ops", "label":"Primary attempt fails", "body":"Usual order: direct DeepSeek Vision, then Gemini. Reuse evidence already available; configured order may differ."},
+      {"title":"Manual review", "role":"pending", "label":"Failed, unreadable or refused", "body":"Keep unknown fields blank. The user can review, enter details, defer or discard without any expense being created."}
+    ]
+  },
+  "receipt-capture": {
+    "actors": [
+      {"id": "user", "name": "User", "role": "client", "glyph": "user"},
+      {"id": "app", "name": "Expo app", "role": "client", "glyph": "smartphone"},
+      {"id": "server", "name": "ZIPPP server", "role": "action", "glyph": "layers"},
+      {"id": "google", "name": "Google", "role": "confirmed", "glyph": "google"},
+      {"id": "ops", "name": "Operational storage", "role": "ops", "glyph": "database"}
+    ],
+    "steps": [
+      {"actor": "user", "action": "Take or choose a receipt photo.", "send": "Choose a photo.", "to": "app"},
+      {"actor": "app", "action": "Request permission and strip sensitive EXIF before upload.", "send": "Send photo with original upload ID.", "to": "server"},
+      {"actor": "server", "action": "Authenticate and bind the upload to this user and receipt.", "send": "Store the photo in user Drive.", "to": "google"},
+      {"actor": "google", "action": "Drive stores the file and returns a reference.", "send": "Return the Drive reference.", "to": "server"},
+      {"actor": "server", "action": "Save receipt reference and pending status. No transaction.", "send": "Retain only scoped upload/retry state.", "to": "ops"},
+      {"actor": "ops", "action": "Retain the upload ID and temporary state for safe retry.", "send": "Return scoped result.", "to": "server"},
+      {"actor": "server", "action": "Return the pending receipt; leave balances unchanged.", "send": "Show the pending Inbox item.", "to": "app"},
+      {"actor": "app", "action": "Show known fields, leaving unknown values blank.", "send": "Review, correct, or defer.", "to": "user"},
+      {"actor": "user", "action": "Check merchant, date, amount, and account. Decide whether to approve."}
+    ]
+  },
+  "receipt-approve": {
+    "actors": [
+      {"id": "user", "name": "User", "role": "client", "glyph": "user"},
+      {"id": "app", "name": "Expo app", "role": "client", "glyph": "smartphone"},
+      {"id": "server", "name": "ZIPPP server", "role": "action", "glyph": "layers"},
+      {"id": "google", "name": "Google", "role": "confirmed", "glyph": "google"},
+      {"id": "ops", "name": "Operational storage", "role": "ops", "glyph": "database"}
+    ],
+    "steps": [
+      {"actor": "user", "action": "Explicitly approve the corrected receipt.", "send": "Confirm as an expense.", "to": "app"},
+      {"actor": "app", "action": "Keep this operation bound to the same identity and workbook.", "send": "Send approval with original operation key.", "to": "server"},
+      {"actor": "server", "action": "Validate fields, status, account, identity, workbook, revision, and key.", "send": "Coordinate safely across instances.", "to": "ops"},
+      {"actor": "ops", "action": "Require safe durable coordination; no unsafe fallback.", "send": "Return coordination or prior outcome.", "to": "server"},
+      {"actor": "server", "action": "For a new authorized command, apply one expense.", "send": "Write and read back canonical records.", "to": "google"},
+      {"actor": "google", "action": "Sheet stores linked expense and receipt with its account effect.", "send": "Return confirmed Sheet data.", "to": "server"},
+      {"actor": "server", "action": "Invalidate stale cache; return confirmation. Completed result must be replayable.", "send": "Return confirmed snapshot.", "to": "app"},
+      {"actor": "app", "action": "Display confirmed balances and Activity; reload reads back.", "send": "Show one lunch expense.", "to": "user"},
+      {"actor": "user", "action": "See Cash Rp80,000 and one lunch entry."}
+    ]
+  }
+}

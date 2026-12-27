@@ -166,7 +166,8 @@ export type DriveSpreadsheetHit = {
 };
 
 export async function getSpreadsheetMeta(
-  spreadsheetId: string
+  spreadsheetId: string,
+  userId?: string
 ): Promise<SpreadsheetMeta> {
   const params = new URLSearchParams({
     fields: "spreadsheetId,properties.title,sheets.properties.title",
@@ -176,7 +177,8 @@ export async function getSpreadsheetMeta(
     properties?: { title?: string };
     sheets?: { properties?: { title?: string } }[];
   }>(
-    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}?${params}`
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}?${params}`,
+    { userId, cache: "no-store" }
   );
 
   const title = data.properties?.title ?? "Untitled";
@@ -194,14 +196,16 @@ export async function getSpreadsheetMeta(
 
 export async function getHeaderRow(
   spreadsheetId: string,
-  sheetTab: string
+  sheetTab: string,
+  userId?: string
 ): Promise<string[]> {
   const range = headerRange(sheetTab);
   const params = new URLSearchParams({
     majorDimension: "ROWS",
   });
   const data = await googleFetch<{ values?: string[][] }>(
-    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}?${params}`
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}?${params}`,
+    { userId, cache: "no-store" }
   );
   const row = data.values?.[0] ?? [];
   return row.map((cell) => String(cell ?? "").trim()).filter((h) => h !== "");
@@ -226,10 +230,41 @@ export async function readSheetValues(
   return data.values ?? [];
 }
 
+/** A1 column letters for a zero-based index (0 → A, 26 → AA). */
+export function columnLetter(index: number): string {
+  if (!Number.isSafeInteger(index) || index < 0) throw new Error("Invalid column index");
+  let n = index + 1;
+  let out = "";
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    out = String.fromCharCode(65 + rem) + out;
+    n = Math.floor((n - 1) / 26);
+  }
+  return out;
+}
+
+/** Read one column of a tab as formatted strings (row 1 included). */
+export async function readColumnValues(
+  spreadsheetId: string,
+  sheetTab: string,
+  columnIndex: number,
+  userId: string
+): Promise<string[]> {
+  const letter = columnLetter(columnIndex);
+  const range = `'${sheetTab.replace(/'/g, "''")}'!${letter}:${letter}`;
+  const params = new URLSearchParams({ majorDimension: "COLUMNS" });
+  const data = await googleFetch<{ values?: unknown[][] }>(
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}?${params}`,
+    { userId, cache: "no-store" }
+  );
+  return (data.values?.[0] ?? []).map((cell) => String(cell ?? "").trim());
+}
+
 export async function writeHeaderRow(
   spreadsheetId: string,
   sheetTab: string,
-  headers: readonly string[]
+  headers: readonly string[],
+  userId?: string
 ): Promise<void> {
   const range = headerRange(sheetTab);
   const params = new URLSearchParams({
@@ -239,6 +274,7 @@ export async function writeHeaderRow(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}?${params}`,
     {
       method: "PUT",
+      userId,
       body: JSON.stringify({
         range,
         majorDimension: "ROWS",
@@ -252,11 +288,12 @@ export async function writeHeaderRow(
  * Search Drive for spreadsheets whose name contains `[zippp]`.
  * With drive.file scope, only files this app created/opened are visible.
  */
-export async function findZippSpreadsheets(): Promise<DriveSpreadsheetHit[]> {
+export async function findZippSpreadsheets(userId?: string, options?: { ownedOnly: boolean }): Promise<DriveSpreadsheetHit[]> {
   const q = [
     "mimeType='application/vnd.google-apps.spreadsheet'",
     "trashed=false",
     `name contains '${ZIPPP_NAME_MARKER}'`,
+    ...(options?.ownedOnly ? ["'me' in owners"] : []),
   ].join(" and ");
 
   const params = new URLSearchParams({
@@ -269,7 +306,7 @@ export async function findZippSpreadsheets(): Promise<DriveSpreadsheetHit[]> {
 
   const data = await googleFetch<{
     files?: { id?: string; name?: string; modifiedTime?: string }[];
-  }>(`https://www.googleapis.com/drive/v3/files?${params}`);
+  }>(`https://www.googleapis.com/drive/v3/files?${params}`, { userId, cache: "no-store" });
 
   const marker = ZIPPP_NAME_MARKER.toLowerCase();
   return (data.files ?? [])
@@ -283,7 +320,8 @@ export async function findZippSpreadsheets(): Promise<DriveSpreadsheetHit[]> {
 
 /** Create a new spreadsheet titled like `[zippp] Resto inventory`. */
 export async function createSpreadsheet(
-  title: string = ZIPPP_RESTO_SHEET_TITLE
+  title: string = ZIPPP_RESTO_SHEET_TITLE,
+  userId?: string
 ): Promise<SpreadsheetMeta> {
   const data = await googleFetch<{
     spreadsheetId?: string;
@@ -291,6 +329,7 @@ export async function createSpreadsheet(
     sheets?: { properties?: { title?: string } }[];
   }>("https://sheets.googleapis.com/v4/spreadsheets", {
     method: "POST",
+    userId,
     body: JSON.stringify({
       properties: { title },
       sheets: [{ properties: { title: "Sheet1" } }],
@@ -317,18 +356,20 @@ export async function createSpreadsheet(
 /** Create a new sheet for any template, writing its headers as row 1. */
 export async function createTemplateSpreadsheet(
   templateId: TemplateId,
-  title?: string
+  title?: string,
+  userId?: string
 ): Promise<{
   meta: SpreadsheetMeta;
   sheetTab: string;
   headers: string[];
 }> {
   const meta = await createSpreadsheet(
-    title?.trim() || TEMPLATE_SHEET_TITLE[templateId]
+    title?.trim() || TEMPLATE_SHEET_TITLE[templateId],
+    userId
   );
   const sheetTab = meta.sheetTabs[0] || "Sheet1";
   const headers = [...TEMPLATE_HEADERS[templateId]];
-  await writeHeaderRow(meta.spreadsheetId, sheetTab, headers);
+  await writeHeaderRow(meta.spreadsheetId, sheetTab, headers, userId);
   return { meta, sheetTab, headers };
 }
 
@@ -395,3 +436,6 @@ export async function appendRows(
     updatedRange: data.updates?.updatedRange ?? null,
   };
 }
+
+/** Authenticated Google API call as the given user (Drive receipt files reuse this). */
+export const googleUserFetch = googleFetch;

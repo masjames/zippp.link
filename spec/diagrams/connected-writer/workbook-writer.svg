@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="832" viewBox="0 0 1280 832" role="img" aria-labelledby="title desc">
+  <title id="title">ZIPPP system diagram: one writer per workbook</title>
+  <desc id="desc">Proposed, not enabled. Web and Android send saves to any ZIPPP Next.js ledger API instance. The API checks the session and selected workbook, and uses the same request ID on retry. Upstash Redis provides the shared writer guard. The guard does not contain financial records. Only after claiming the guard may the API write to the user’s Google Sheet, which owns accepted records and processed request IDs. On confirmed success release the guard. On an unknown result, hold it and reconcile against the Sheet. If the guard cannot be acquired, do not write. Direct edits in Google Sheets bypass this guard. In a local stand-in test, both concurrent saves were acknowledged but only one expense survived. The proposed fix has not been proven.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="m2 1 6 4-6 4" fill="none" stroke="#4B453E" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill:#25211D; }
+      .kicker { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; font-weight:700; letter-spacing:1.45px; }
+      .title { font-size:44px; font-weight:750; letter-spacing:-1.7px; }
+      .subtitle { font-size:19px; fill:#665F55; }
+      .card-title { font-size:22px; font-weight:700; letter-spacing:-.45px; }
+      .body { font-size:16px; fill:#4B453E; }
+      .small { font-size:14px; fill:#665F55; }
+      .edge-label { font-size:13px; font-weight:700; fill:#4B453E; }
+      .edge { fill:none; stroke:#4B453E; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; marker-end:url(#arrow); }
+      .icon { fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+      .blue { fill:#285B74; }
+      .terra { fill:#783721; }
+      .forest { fill:#284832; }
+      .plum { fill:#593352; }
+      .amber { fill:#69440B; }
+      .crimson { fill:#6C2120; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="832" fill="#FFFBF7"/>
+  <circle cx="56" cy="42" r="5.5" fill="#3C7354"/>
+  <text x="72" y="47" class="kicker forest">ZIPPP / LEDGER SAFETY</text>
+  <rect x="974" y="25" width="258" height="34" rx="17" fill="#FEF3D1" stroke="#EFCE7D"/>
+  <text x="1103" y="47" text-anchor="middle" class="kicker amber">PROPOSED · NOT ENABLED</text>
+  <text x="48" y="99" class="title">One writer per workbook</text>
+  <text x="48" y="130" class="subtitle">Google Sheets holds the ledger. Upstash Redis coordinates who can write.</text>
+
+  <rect x="48" y="160" width="1184" height="408" rx="24" fill="#FFFFFF" stroke="#DED5CB"/>
+  <text x="72" y="204" class="kicker blue">SAVE REQUESTS</text>
+  <text x="389" y="204" class="kicker terra">ZIPPP SERVER</text>
+  <text x="925" y="204" class="kicker forest">USER-OWNED RECORD</text>
+
+  <g id="clients">
+    <rect x="72" y="226" width="230" height="81" rx="14" fill="#F0F7FA" stroke="#C1DDEB"/>
+    <g class="icon" transform="translate(91 242)" style="color:#285B74">
+      <rect x="1" y="2" width="24" height="16" rx="2"/><path d="M13 18v5m-6 0h12"/>
+    </g>
+    <text x="129" y="258" class="card-title blue">Web</text>
+    <text x="129" y="283" class="body">Lunch · request A</text>
+
+    <rect x="72" y="322" width="230" height="81" rx="14" fill="#F0F7FA" stroke="#C1DDEB"/>
+    <g class="icon" transform="translate(94 336)" style="color:#285B74">
+      <rect x="2" y="1" width="17" height="27" rx="3"/><path d="M9 23h3"/>
+    </g>
+    <text x="129" y="354" class="card-title blue">Android</text>
+    <text x="129" y="379" class="body">Groceries · request B</text>
+    <text x="72" y="440" class="small">Different devices can save</text>
+    <text x="72" y="462" class="small">to the same workbook.</text>
+  </g>
+
+  <path class="edge" d="M302 266H328Q344 266 344 282V295Q344 306 355 306H385"/>
+  <path class="edge" d="M302 362H328Q344 362 344 346V317Q344 306 355 306H385"/>
+
+  <g id="ledger-api">
+    <rect x="389" y="226" width="399" height="177" rx="16" fill="#FFF5EF" stroke="#F5CEBA"/>
+    <g class="icon" transform="translate(408 245)" style="color:#783721">
+      <rect x="1" y="1" width="24" height="9" rx="2"/><rect x="1" y="15" width="24" height="9" rx="2"/><path d="M6 5.5h2m-2 14h2"/>
+    </g>
+    <text x="447" y="267" class="card-title terra">Next.js ledger API</text>
+    <text x="409" y="301" class="body">Check session and selected workbook.</text>
+    <text x="409" y="330" class="body">Keep the same request ID on retry.</text>
+    <rect x="409" y="350" width="273" height="31" rx="15.5" fill="#F7E5D9"/>
+    <text x="424" y="371" class="small terra">Every instance uses the same guard</text>
+  </g>
+
+  <text x="856" y="278" text-anchor="middle" class="edge-label">After claim</text>
+  <path class="edge" d="M788 306H921"/>
+  <text x="856" y="331" text-anchor="middle" class="small">Send write</text>
+
+  <g id="workbook">
+    <rect x="925" y="226" width="283" height="177" rx="16" fill="#F1F8F2" stroke="#C0DBC9"/>
+    <g class="icon" transform="translate(944 244)" style="color:#2F5E43">
+      <path d="M3 2h14l6 6v17H3zM16 2v7h7M7 13h12M7 18h12M11 13v10"/>
+    </g>
+    <text x="982" y="267" class="card-title forest">Google Sheets</text>
+    <text x="945" y="301" class="body">Accepted financial records</text>
+    <text x="945" y="330" class="body">Processed request IDs</text>
+    <rect x="945" y="350" width="151" height="31" rx="15.5" fill="#E1EEE4"/>
+    <text x="959" y="371" class="small forest">Source of truth</text>
+  </g>
+
+  <path class="edge" d="M588 403V457"/>
+  <text x="602" y="438" class="edge-label">Claim workbook guard</text>
+  <g id="redis">
+    <rect x="389" y="462" width="399" height="82" rx="15" fill="#FBF3FA" stroke="#E5CBE2"/>
+    <g class="icon" transform="translate(407 485)" style="color:#593352">
+      <path d="m2 7 12-5 12 5-12 5zM2 13l12 5 12-5M2 19l12 5 12-5"/>
+    </g>
+    <text x="447" y="495" class="card-title plum">Upstash Redis</text>
+    <text x="447" y="521" class="body">One in-flight save per workbook.</text>
+  </g>
+
+  <path class="edge" stroke-dasharray="4 5" d="M1066 462V407"/>
+  <g id="external-edits">
+    <rect x="925" y="462" width="283" height="82" rx="15" fill="#FCFBF5" stroke="#CABF9E" stroke-dasharray="5 4"/>
+    <text x="945" y="494" class="card-title" style="font-size:19px">Direct edits in Sheets</text>
+    <text x="945" y="520" class="body">Bypass ZIPPP’s guard.</text>
+  </g>
+
+  <text x="48" y="607" class="kicker">WHAT HAPPENS TO THE SAVE</text>
+  <g id="outcomes">
+    <rect x="48" y="625" width="378" height="116" rx="16" fill="#F1F8F2" stroke="#C0DBC9"/>
+    <text x="70" y="655" class="kicker forest">01 / CONFIRMED</text>
+    <text x="70" y="685" class="card-title forest">Save recorded</text>
+    <text x="70" y="713" class="body">Return success and release the guard.</text>
+
+    <rect x="451" y="625" width="378" height="116" rx="16" fill="#FFFAE9" stroke="#EFCE7D"/>
+    <text x="473" y="655" class="kicker amber">02 / UNCERTAIN</text>
+    <text x="473" y="685" class="card-title amber">Sheet write outcome unknown</text>
+    <text x="473" y="713" class="body">Hold the guard and check the Sheet.</text>
+
+    <rect x="854" y="625" width="378" height="116" rx="16" fill="#FFF2F1" stroke="#F8C9C4"/>
+    <text x="876" y="655" class="kicker crimson">03 / BLOCKED</text>
+    <text x="876" y="685" class="card-title crimson">Could not claim the guard</text>
+    <text x="876" y="713" class="body">Workbook busy or Redis down: no write.</text>
+  </g>
+
+  <path d="M48 766H1232" stroke="#DED5CB"/>
+  <text x="48" y="795" class="kicker crimson">LOCAL NO-GO</text>
+  <text x="180" y="795" class="body">In the stand-in test, two saves reported success but only one expense survived. The proposed fix is unverified.</text>
+</svg>

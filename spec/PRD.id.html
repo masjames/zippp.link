@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRD ZIPPP: Rilis Pertama (v7)</title>
+<meta name="description" content="Dokumen kebutuhan produk ZIPPP dalam bahasa Indonesia: peta perjalanan, alur pengguna, desain sistem, user story, sistem desain, dan stack.">
+<style>
+:root{--bg:#FFFBF7;--surface:#F6F1E9;--line:#E8DFD5;--ctl:#777B70;--text:#1F3529;--muted:#62665B;
+--accent:#CE714A;--action:#A64E2E;--focus:#34728F;--balance:#DCE3D2;--expense:#FAE9DF;--capture:#1C3427;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--action)}
+a:focus-visible,.table-wrap:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--action);color:#FFFBF7;padding:8px 12px;border-radius:7px;z-index:10}
+.skip:focus{left:8px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:20px 16px 40px}
+.brand{font:700 22px/1 Archivo,"Arial Narrow",sans-serif;letter-spacing:-.5px;color:var(--text);margin:0 0 4px}
+.brand span{color:var(--accent)}
+.meta{font-size:12px;color:var(--muted);margin:0 0 16px}
+.filter{width:100%;height:37px;border:1px solid var(--ctl);border-radius:7px;padding:0 10px;font:inherit;font-size:14px;background:var(--bg);color:var(--text);margin-bottom:12px}
+.filter:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+nav ol{list-style:none;margin:0;padding:0}
+nav>ol>li{margin:2px 0}
+nav>ol>li>a{display:block;font-weight:600;font-size:13px;padding:6px 8px;border-radius:7px;text-decoration:none;color:var(--text)}
+nav a:hover,nav a.active{background:var(--balance)}
+nav .sub a{display:block;font-size:12px;padding:3px 8px 3px 18px;color:var(--muted);text-decoration:none;border-radius:6px}
+nav .sub{display:none}
+nav li.open .sub{display:block}
+main{min-width:0;padding:40px clamp(16px,5vw,64px) 96px;max-width:1180px}
+h1{font:700 clamp(28px,4vw,40px)/1.15 Archivo,"Arial Narrow",sans-serif;margin:0 0 8px;letter-spacing:-.5px}
+h1+p{color:var(--muted);font-size:16px;margin-top:0}
+h2{font:700 26px/1.25 Archivo,"Arial Narrow",sans-serif;margin:56px 0 12px;padding-top:16px;border-top:2px solid var(--line)}
+h3{font-size:19px;margin:36px 0 8px}
+h4{font-size:16px;margin:28px 0 6px;color:var(--action)}
+.anchor{margin-left:8px;color:var(--ctl);text-decoration:none;font-weight:400;opacity:0}
+h2:hover .anchor,h3:hover .anchor,h4:hover .anchor,.anchor:focus{opacity:1}
+hr{display:none}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:5px;word-break:break-word}
+.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--surface);text-align:left;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);font-weight:600}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td code{white-space:nowrap}
+.diagram{margin:14px 0 22px;background:var(--capture);border-radius:12px;overflow:auto}
+.diagram pre{margin:0;padding:18px 20px;color:#F1F8F2;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+blockquote{margin:12px 0;padding:10px 16px;background:var(--expense);border-left:4px solid var(--accent);border-radius:0 12px 12px 0}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+.top{position:fixed;right:18px;bottom:18px;background:var(--action);color:#FFFBF7;border-radius:7px;padding:10px 14px;text-decoration:none;font-weight:600;font-size:13px}
+.menu{display:none}
+@media (max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 25% 0 0;transform:translateX(-102%);transition:transform .2s;z-index:5;box-shadow:0 0 40px rgba(0,0,0,.25)}
+ aside.show{transform:none}
+ .menu{display:inline-flex;position:sticky;top:0;z-index:4;margin:0;width:100%;height:48px;align-items:center;gap:8px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:var(--surface);font:600 14px Inter,system-ui,sans-serif;color:var(--text)}
+ main{padding-top:20px}
+}
+@media print{aside,.menu,.top{display:none}.layout{display:block}.diagram{background:#fff;border:1px solid #999}.diagram pre{color:#000}h2{break-before:page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke isi</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="daftar-isi">☰ Daftar isi</button>
+<div class="layout">
+<aside id="daftar-isi" aria-label="Daftar isi">
+<p class="brand">zippp<span>.</span></p>
+<p class="meta">PRD v1.0 · 2 Desember 2026 · Draf</p>
+<label class="meta" for="filter" style="display:block;margin-bottom:4px">Cari bagian</label>
+<input id="filter" class="filter" type="search" placeholder="mis. struk, Sheet, token">
+<nav><ol><li><a href="#urutan-source-of-truth">Urutan source of truth</a></li><li><a href="#1-ringkasan-eksekutif">1. Ringkasan eksekutif</a></li><li><a href="#2-latar-belakang-dan-masalah">2. Latar belakang dan masalah</a><ol class="sub"><li><a href="#2-1-masalah-pengguna">2.1 Masalah pengguna</a></li><li><a href="#2-2-jawaban-zippp">2.2 Jawaban ZIPPP</a></li><li><a href="#2-3-sejarah-singkat-produk">2.3 Sejarah singkat produk</a></li></ol></li><li><a href="#3-visi-nilai-inti-dan-prinsip-produk">3. Visi, nilai inti, dan prinsip produk</a><ol class="sub"><li><a href="#3-1-visi">3.1 Visi</a></li><li><a href="#3-2-nilai-inti">3.2 Nilai inti</a></li><li><a href="#3-3-prinsip-produk">3.3 Prinsip produk</a></li></ol></li><li><a href="#4-goals-non-goals-dan-success-metrics">4. Goals, non-goals, dan success metrics</a><ol class="sub"><li><a href="#4-1-goals-rilis-pertama">4.1 Goals rilis pertama</a></li><li><a href="#4-2-non-goals-rilis-pertama">4.2 Non-goals rilis pertama</a></li><li><a href="#4-3-success-metrics">4.3 Success metrics</a></li></ol></li><li><a href="#5-persona">5. Persona</a><ol class="sub"><li><a href="#5-1-rani-pembayar-campuran-persona-utama">5.1 Rani, pembayar campuran (persona utama)</a></li><li><a href="#5-2-dimas-mate-dalam-space-persona-sekunder">5.2 Dimas, mate dalam Space (persona sekunder)</a></li><li><a href="#5-3-operator-zippp-persona-internal">5.3 Operator ZIPPP (persona internal)</a></li><li><a href="#5-4-invited-tester-persona-rilis">5.4 Invited tester (persona rilis)</a></li></ol></li><li><a href="#6-scope-rilis">6. Scope rilis</a><ol class="sub"><li><a href="#6-1-ringkasan-scope-per-lapisan">6.1 Ringkasan scope per lapisan</a></li><li><a href="#6-2-scope-per-channel">6.2 Scope per channel</a></li><li><a href="#6-3-stop-ship">6.3 Stop-ship</a></li></ol></li><li><a href="#7-user-journey-map-lengkap">7. User journey map lengkap</a><ol class="sub"><li><a href="#7-1-ikhtisar-tahap">7.1 Ikhtisar tahap</a></li><li><a href="#7-2-rincian-per-tahap">7.2 Rincian per tahap</a></li><li><a href="#7-3-moments-of-truth">7.3 Moments of truth</a></li></ol></li><li><a href="#8-user-flow-lengkap">8. User flow lengkap</a><ol class="sub"><li><a href="#8-1-peta-navigasi-global">8.1 Peta navigasi global</a></li><li><a href="#8-2-alur-login-dan-persiapan-f1">8.2 Alur login dan persiapan (F1)</a></li><li><a href="#8-3-alur-pengeluaran-dan-pemasukan-manual-f2">8.3 Alur pengeluaran dan pemasukan manual (F2)</a></li><li><a href="#8-4-alur-struk-tangkap-sekarang-tinjau-nanti-f3">8.4 Alur struk: tangkap sekarang, tinjau nanti (F3)</a></li><li><a href="#8-5-alur-impor-mutasi-rekening-f4">8.5 Alur impor mutasi rekening (F4)</a></li><li><a href="#8-6-alur-cari-koreksi-dan-batalkan-f5">8.6 Alur cari, koreksi, dan batalkan (F5)</a></li><li><a href="#8-7-alur-transfer-tagihan-dan-tabungan-f6">8.7 Alur transfer, tagihan, dan tabungan (F6)</a></li><li><a href="#8-8-alur-preferensi-dan-reminder-f7a">8.8 Alur preferensi dan reminder (F7a)</a></li><li><a href="#8-9-alur-space-dan-undangan-f7b">8.9 Alur Space dan undangan (F7b)</a></li><li><a href="#8-10-alur-top-up-kredit-di-web-f7c">8.10 Alur top-up kredit di Web (F7c)</a></li><li><a href="#8-11-alur-disconnect-dan-logout-f8">8.11 Alur disconnect dan logout (F8)</a></li><li><a href="#8-12-alur-status-error-dan-pemulihan-lintas-fitur">8.12 Alur status error dan pemulihan (lintas fitur)</a></li></ol></li><li><a href="#9-screen-inventory">9. Screen inventory</a><ol class="sub"><li><a href="#9-1-layar-aplikasi-satu-ui-18-layar-plus-layar-pendukung">9.1 Layar aplikasi (satu UI, 18 layar plus layar pendukung)</a></li><li><a href="#9-2-route">9.2 Route</a></li><li><a href="#9-3-state-wajib-per-layar">9.3 State wajib per layar</a></li></ol></li><li><a href="#10-kebutuhan-fungsional">10. Kebutuhan fungsional</a><ol class="sub"><li><a href="#f1-hubungkan-sheet-atau-buka-ulang-workspace">F1. Hubungkan Sheet atau buka ulang workspace</a></li><li><a href="#f2-catat-manual-dan-pahami-hasilnya">F2. Catat manual dan pahami hasilnya</a></li><li><a href="#f3-tangkap-sekarang-tinjau-nanti">F3. Tangkap sekarang, tinjau nanti</a></li><li><a href="#f4-pilih-baris-mutasi-yang-diimpor">F4. Pilih baris mutasi yang diimpor</a></li><li><a href="#f5-cari-koreksi-atau-batalkan">F5. Cari, koreksi, atau batalkan</a></li><li><a href="#f6-pindahkan-uang-menabung-dan-bayar-tagihan">F6. Pindahkan uang, menabung, dan bayar tagihan</a></li><li><a href="#f7-preferensi-berbagi-dan-billing">F7. Preferensi, berbagi, dan billing</a></li><li><a href="#f8-pergi-dengan-aman">F8. Pergi dengan aman</a></li><li><a href="#f9-admin-dan-operator">F9. Admin dan operator</a></li></ol></li><li><a href="#11-user-stories-lengkap">11. User stories lengkap</a><ol class="sub"><li><a href="#epic-e1-akses-dan-akun">Epic E1. Akses dan akun</a></li><li><a href="#epic-e2-persiapan-workbook">Epic E2. Persiapan workbook</a></li><li><a href="#epic-e3-beranda-dan-pemantauan">Epic E3. Beranda dan pemantauan</a></li><li><a href="#epic-e4-pencatatan-manual">Epic E4. Pencatatan manual</a></li><li><a href="#epic-e5-struk">Epic E5. Struk</a></li><li><a href="#epic-e6-mutasi-rekening">Epic E6. Mutasi rekening</a></li><li><a href="#epic-e7-aktivitas-dan-koreksi">Epic E7. Aktivitas dan koreksi</a></li><li><a href="#epic-e8-akun-dan-transfer">Epic E8. Akun dan transfer</a></li><li><a href="#epic-e9-arus-kas-dan-tagihan">Epic E9. Arus kas dan tagihan</a></li><li><a href="#epic-e10-tabungan">Epic E10. Tabungan</a></li><li><a href="#epic-e11-pendampingan-dan-preferensi">Epic E11. Pendampingan dan preferensi</a></li><li><a href="#epic-e12-space">Epic E12. Space</a></li><li><a href="#epic-e13-billing-web">Epic E13. Billing Web</a></li><li><a href="#epic-e14-pergi">Epic E14. Pergi</a></li><li><a href="#epic-e15-keandalan">Epic E15. Keandalan</a></li><li><a href="#epic-e16-aksesibilitas">Epic E16. Aksesibilitas</a></li><li><a href="#epic-e17-operator">Epic E17. Operator</a></li><li><a href="#11-1-matriks-traceability-story-ke-fitur">11.1 Matriks traceability story ke fitur</a></li></ol></li><li><a href="#12-kebutuhan-non-fungsional">12. Kebutuhan non-fungsional</a><ol class="sub"><li><a href="#12-1-keamanan">12.1 Keamanan</a></li><li><a href="#12-2-privasi">12.2 Privasi</a></li><li><a href="#12-3-keandalan-dan-integritas-data">12.3 Keandalan dan integritas data</a></li><li><a href="#12-4-kinerja-dan-kuota">12.4 Kinerja dan kuota</a></li><li><a href="#12-5-aksesibilitas">12.5 Aksesibilitas</a></li><li><a href="#12-6-internasionalisasi">12.6 Internasionalisasi</a></li><li><a href="#12-7-kompatibilitas">12.7 Kompatibilitas</a></li></ol></li><li><a href="#13-system-design">13. System design</a><ol class="sub"><li><a href="#13-1-context-diagram">13.1 Context diagram</a></li><li><a href="#13-2-container-diagram">13.2 Container diagram</a></li><li><a href="#13-3-komponen-backend-ledger">13.3 Komponen backend ledger</a></li><li><a href="#13-4-sequence-diagram-login-web">13.4 Sequence diagram: login Web</a></li><li><a href="#13-5-sequence-diagram-login-android">13.5 Sequence diagram: login Android</a></li><li><a href="#13-6-sequence-diagram-buat-workbook-sekali">13.6 Sequence diagram: buat workbook sekali</a></li><li><a href="#13-7-sequence-diagram-struk-dari-foto-sampai-disetujui">13.7 Sequence diagram: struk dari foto sampai disetujui</a></li><li><a href="#13-8-sequence-diagram-impor-mutasi">13.8 Sequence diagram: impor mutasi</a></li><li><a href="#13-9-sequence-diagram-top-up-web">13.9 Sequence diagram: top-up Web</a></li><li><a href="#13-10-model-data-ledger-di-google-sheet">13.10 Model data ledger di Google Sheet</a></li><li><a href="#13-11-entity-relationship-diagram-erd">13.11 Entity relationship diagram (ERD)</a></li><li><a href="#13-12-object-diagram-satu-struk-setelah-disetujui">13.12 Object diagram: satu struk setelah disetujui</a></li><li><a href="#13-13-state-diagram-struk">13.13 State diagram struk</a></li><li><a href="#13-14-operational-storage">13.14 Operational storage</a></li><li><a href="#13-15-katalog-api-yang-dipakai-rilis-pertama">13.15 Katalog API yang dipakai rilis pertama</a></li><li><a href="#13-16-katalog-command-ledger">13.16 Katalog command ledger</a></li><li><a href="#13-17-topologi-environment">13.17 Topologi environment</a></li><li><a href="#13-18-failure-handling">13.18 Failure handling</a></li></ol></li><li><a href="#14-design-system">14. Design system</a><ol class="sub"><li><a href="#14-1-prinsip-visual">14.1 Prinsip visual</a></li><li><a href="#14-2-semantic-color-token-tema-terang">14.2 Semantic color token (tema terang)</a></li><li><a href="#14-3-color-family-palet-dasar">14.3 Color family (palet dasar)</a></li><li><a href="#14-4-tipografi">14.4 Tipografi</a></li><li><a href="#14-5-size-radius-dan-layout">14.5 Size, radius, dan layout</a></li><li><a href="#14-6-komponen">14.6 Komponen</a></li><li><a href="#14-7-ilustrasi-dan-motion">14.7 Ilustrasi dan motion</a></li><li><a href="#14-8-voice-dan-copy">14.8 Voice dan copy</a></li></ol></li><li><a href="#15-tech-stack-lengkap">15. Tech stack lengkap</a><ol class="sub"><li><a href="#15-1-aplikasi-klien-apps-expo-compat">15.1 Aplikasi klien (apps/expo-compat)</a></li><li><a href="#15-2-backend-dan-situs-root">15.2 Backend dan situs (root)</a></li><li><a href="#15-3-infrastruktur-dan-layanan">15.3 Infrastruktur dan layanan</a></li><li><a href="#15-4-testing-dan-tooling">15.4 Testing dan tooling</a></li></ol></li><li><a href="#16-billing-dan-kredit">16. Billing dan kredit</a></li><li><a href="#17-analitik-dan-telemetri">17. Analitik dan telemetri</a></li><li><a href="#18-rilis-gate-dan-rencana-peluncuran">18. Rilis, gate, dan rencana peluncuran</a><ol class="sub"><li><a href="#18-1-gate-per-channel">18.1 Gate per channel</a></li><li><a href="#18-2-urutan-rencana">18.2 Urutan rencana</a></li><li><a href="#18-3-acceptance-checklist-release-candidate-web">18.3 Acceptance checklist release candidate Web</a></li><li><a href="#18-4-rollback-dan-kill-switch">18.4 Rollback dan kill switch</a></li></ol></li><li><a href="#19-riwayat-evidence-milestone">19. Riwayat evidence milestone</a></li><li><a href="#20-risiko-dan-mitigasi">20. Risiko dan mitigasi</a></li><li><a href="#21-open-questions-dan-poin-konfirmasi">21. Open questions dan poin konfirmasi</a></li><li><a href="#22-glosarium">22. Glosarium</a></li><li><a href="#23-lampiran-rujukan-berkas">23. Lampiran: rujukan berkas</a></li></ol></nav>
+</aside>
+<main id="isi">
+<h1 id="prd-zippp-rilis-pertama-v7">PRD ZIPPP: Rilis Pertama (v7)</h1>
+<p><em>Product Requirements Document</em> (PRD) untuk aplikasi keuangan pribadi ZIPPP</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Atribut</th><th scope="col">Nilai</th></tr></thead><tbody><tr><td>Versi dokumen</td><td>1.0 (bahasa Indonesia)</td></tr><tr><td>Tanggal</td><td>2 Desember 2026</td></tr><tr><td>Status</td><td>Draf untuk ditinjau owner</td></tr><tr><td>Milestone aktif</td><td>v7 Rilis pertama, Fase 7 <em>Release hardening</em></td></tr><tr><td>Rencana berikutnya</td><td>07-04: menutup celah keamanan ledger dan memverifikasi beta Web terbatas</td></tr><tr><td>Channel sasaran</td><td>Beta Web khusus undangan, lalu Android setelah lolos gate-nya sendiri. iOS ditunda.</td></tr><tr><td>Pengganti</td><td>Melengkapi <code>spec/PRD.html</code> (versi Inggris, sembilan bab naratif). Berkas lama tidak diubah.</td></tr><tr><td>Domain</td><td>Aplikasi di <code>/rn</code> pada backend Next.js. Marketing site terpisah di zippp.link.</td></tr></tbody></table></div>
+<h3 id="urutan-source-of-truth">Urutan source of truth<a class="anchor" href="#urutan-source-of-truth" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Jika ada pertentangan antardokumen, pakai urutan berikut, dan butir yang lebih atas selalu menang.</p>
+<ol><li>Keputusan owner yang tercatat di <code>.planning/PROJECT.md</code>, <code>.planning/ROADMAP.md</code>, <code>.planning/STATE.md</code>, dan <code>.planning/CHARTER.md</code>.</li><li>Konteks fase aktif: <code>.planning/phases/07-release-hardening/07-CONTEXT.md</code>.</li><li>Kontrak API dan billing yang sudah ada: <code>spec/themes/03-zippp-software-factory/zippp-context-for-claude.md</code>.</li><li>PRD ini.</li><li>Spesifikasi historis di <code>spec/themes/01-mvp/</code> dan <code>spec/themes/02-android-telegram-pivot/</code>. Bagian yang bertentangan dengan butir 1 sampai 3 sudah tidak berlaku.</li></ol>
+<p>Seluruh teks yang tampil ke pengguna berasal dari <code>spec/wording.txt</code>. Contoh label di dokumen ini dikutip dari berkas itu dan tidak boleh dipakai sebagai sumber product copy.</p>
+<hr>
+<h2 id="1-ringkasan-eksekutif">1. Ringkasan eksekutif<a class="anchor" href="#1-ringkasan-eksekutif" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>ZIPPP membantu orang biasa memahami uang hariannya tanpa harus menyusun anggaran. Pengguna mencatat pengeluaran dan pemasukan dari tiga sumber: jumlah yang diingat, foto struk, atau mutasi rekening dalam berkas CSV dan XLSX. Catatan yang sudah diterima disimpan di Google Sheet milik pengguna sendiri, dan foto struk disimpan di Google Drive miliknya. ZIPPP tidak menyimpan ledger keuangan kedua.</p>
+<p>Aplikasinya dibangun dengan Expo dan React Native, dengan Tamagui sebagai sistem UI, sehingga satu codebase dapat melayani Web dan Android, sementara backend-nya tetap memakai Next.js yang sudah ada. Billing dan kredit juga tetap berada di server dan hanya tersedia di Web.</p>
+<p>Untuk rilis pertama, sasarannya adalah <strong>beta Web khusus undangan</strong>, dan release candidate Web itu sudah berjalan secara lokal sejak rencana 07-03. Undangan baru boleh dikirim setelah tim membuktikan dua hal pada environment Preview HTTPS yang terisolasi: dua concurrent write tidak menghilangkan uang, dan retry tidak mengirim uang ke workbook yang salah. Android menyusul setelah signed release build lolos uji di ponsel fisik. iOS ditunda tanpa tanggal.</p>
+<p>Pertanyaan inti yang harus dijawab produk ini setiap kali dibuka:</p>
+<ol><li>Posisi uang saya sekarang bagaimana?</li><li>Apa yang akan datang (tagihan, tanggal gajian)?</li><li>Tindakan berguna apa yang bisa saya ambil berikutnya?</li></ol>
+<hr>
+<h2 id="2-latar-belakang-dan-masalah">2. Latar belakang dan masalah<a class="anchor" href="#2-latar-belakang-dan-masalah" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="2-1-masalah-pengguna">2.1 Masalah pengguna<a class="anchor" href="#2-1-masalah-pengguna" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Banyak orang di Indonesia membayar dengan campuran uang tunai, rekening bank, dan e-wallet. Uangnya tersebar di beberapa tempat, sehingga sulit menjawab pertanyaan sederhana seperti "masih boleh belanja berapa sampai gajian?". Aplikasi anggaran yang ada menuntut tiga hal yang jarang mau dilakukan pengguna awam:</p>
+<ul><li>menyusun kategori dan batas anggaran di awal,</li><li>menghubungkan akun bank (bank sync) dan menyerahkan kredensial perbankan,</li><li>mencatat setiap transaksi saat itu juga, ketika pengguna sedang terburu-buru di kasir.</li></ul>
+<p>Akibatnya pencatatan itu biasanya berhenti dalam beberapa minggu, sementara data keuangan yang sudah terkumpul terkunci di aplikasi pihak ketiga yang dapat tutup sewaktu-waktu.</p>
+<h3 id="2-2-jawaban-zippp">2.2 Jawaban ZIPPP<a class="anchor" href="#2-2-jawaban-zippp" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Hambatan</th><th scope="col">Cara ZIPPP menanganinya</th></tr></thead><tbody><tr><td>Harus menyusun anggaran</td><td>Tidak ada anggaran wajib. Beranda langsung menampilkan pengeluaran hari ini, saldo harian, dan tagihan yang akan datang.</td></tr><tr><td>Harus menyerahkan login bank</td><td>Tidak ada bank sync. Pengguna mengimpor mutasi rekening sendiri dalam CSV atau XLSX, lalu memilih baris mana yang masuk.</td></tr><tr><td>Harus mencatat saat itu juga</td><td>Foto struk bisa diambil di kasir dan ditinjau nanti. Foto tidak mengubah saldo sampai pengguna menyetujuinya.</td></tr><tr><td>Data terkunci di aplikasi</td><td>Catatan ada di Google Sheet milik pengguna dan tetap ada walaupun ZIPPP diputus atau berhenti dipakai.</td></tr><tr><td>Takut angka dikarang mesin</td><td>Kolom yang tidak diketahui dibiarkan kosong. Tidak ada transaksi yang diterima tanpa konfirmasi pengguna.</td></tr></tbody></table></div>
+<h3 id="2-3-sejarah-singkat-produk">2.3 Sejarah singkat produk<a class="anchor" href="#2-3-sejarah-singkat-produk" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Periode</th><th scope="col">Arah</th><th scope="col">Status sekarang</th></tr></thead><tbody><tr><td>Era awal (mill)</td><td>Web app untuk memindai struk ke Sheet dengan sistem kredit per pindaian</td><td>Kontrak kredit, top-up, dan OAuth dipakai ulang</td></tr><tr><td>Pivot Android dan Telegram</td><td>Aplikasi pendamping Android (Kotlin) dan bot Telegram</td><td>Kotlin dihapus atas keputusan owner. Host native Expo di <code>apps/expo-compat/android/</code> dipertahankan.</td></tr><tr><td>Pivot Zippp Space (1 November 2026)</td><td>Sistem operasi keuangan pribadi dengan Space bersama</td><td>Istilah Space dan <em>mate</em> dipertahankan. Tampilan yang terlalu "OS" diganti pendamping yang tenang.</td></tr><tr><td>Owner charter (20 November 2026)</td><td>GSD menjadi alur kerja utama. Satu UI 18 layar.</td><td>Berlaku</td></tr><tr><td>M1 sampai M5</td><td>Alur lokal, Brand v3, alur aplikasi, integrasi data nyata, kemampuan native</td><td>Lulus (lihat bagian 19)</td></tr><tr><td>M7 (sekarang)</td><td>Rilis pertama</td><td>Berjalan, rencana 07-04 berikutnya</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-visi-nilai-inti-dan-prinsip-produk">3. Visi, nilai inti, dan prinsip produk<a class="anchor" href="#3-visi-nilai-inti-dan-prinsip-produk" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="3-1-visi">3.1 Visi<a class="anchor" href="#3-1-visi" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Pendamping keuangan pribadi yang tenang. Orang membuka ZIPPP untuk tahu posisinya, lalu menutupnya lagi dengan perasaan lebih tenang, tanpa merasa dihakimi atau dibebani pekerjaan pembukuan.</p>
+<h3 id="3-2-nilai-inti">3.2 Nilai inti<a class="anchor" href="#3-2-nilai-inti" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Memahami uang harian tanpa beban pembukuan.</p>
+<h3 id="3-3-prinsip-produk">3.3 Prinsip produk<a class="anchor" href="#3-3-prinsip-produk" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Prinsip</th><th scope="col">Konsekuensi pada desain</th></tr></thead><tbody><tr><td>P1</td><td><strong>Tinjau dulu, baru terima.</strong></td><td>Foto, preview mutasi, dan draf tidak pernah mengubah saldo. Hanya tindakan eksplisit (Simpan, Setujui, Impor pilihan, Tandai lunas) yang menulis ke ledger.</td></tr><tr><td>P2</td><td><strong>Jangan mengarang fakta keuangan.</strong></td><td>Nilai yang tidak terbaca tetap kosong. Mock extraction di environment lokal diberi label jelas. Tampilan gagal muat menulis "tidak tersedia", bukan nol.</td></tr><tr><td>P3</td><td><strong>Data milik pengguna.</strong></td><td>Ledger di Sheet pengguna, foto di Drive pengguna. Penyimpanan ZIPPP hanya berisi metadata operasional dan cache yang bisa dibuang.</td></tr><tr><td>P4</td><td><strong>Tepat satu kali.</strong></td><td>Setiap write command membawa <em>operation key</em>. Retry dengan key yang sama tidak membuat transaksi kedua.</td></tr><tr><td>P5</td><td><strong>Server yang memutuskan.</strong></td><td>Validasi jumlah, kepemilikan akun, keanggotaan Space, entitlement, dan saldo kredit selalu di server. Route admin mengembalikan 404 untuk non-admin.</td></tr><tr><td>P6</td><td><strong>Tenang dan jujur.</strong></td><td>Tanpa bahasa hype, tanpa tanda pisah panjang di product copy, tanpa skor kesehatan keuangan yang menghakimi.</td></tr><tr><td>P7</td><td><strong>Hanya iklankan yang sudah teruji.</strong></td><td>Fitur hanya disebut di marketing site dan app store untuk channel yang sudah lolos gate-nya.</td></tr></tbody></table></div>
+<hr>
+<h2 id="4-goals-non-goals-dan-success-metrics">4. Goals, non-goals, dan success metrics<a class="anchor" href="#4-goals-non-goals-dan-success-metrics" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="4-1-goals-rilis-pertama">4.1 Goals rilis pertama<a class="anchor" href="#4-1-goals-rilis-pertama" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Goal</th><th scope="col">Bukti selesai</th></tr></thead><tbody><tr><td>G1</td><td>Invited tester bisa menyiapkan workbook tanpa bantuan staf.</td><td>Uji S1 lulus pada Preview dengan test account khusus.</td></tr><tr><td>G2</td><td>Jumlah yang sama tampil di Aktivitas dan di Sheet setelah reload.</td><td>Uji rekonsiliasi pada bagian 20.2 lulus.</td></tr><tr><td>G3</td><td>Tidak ada transaksi yang hilang, tercatat dua kali, tersimpan tanpa konfirmasi, atau tampil ke orang yang salah.</td><td>Uji dua writer, operation key sama, dan isolasi akun lulus (SHIP-02).</td></tr><tr><td>G4</td><td>Pengguna bisa disconnect tanpa kehilangan berkas.</td><td>Uji S6 lulus: Sheet dan foto tetap ada setelah disconnect.</td></tr><tr><td>G5</td><td>Channel Android lolos gate-nya sendiri tanpa menahan Web.</td><td>Signed build, non-<em>debuggable</em>, lulus di ponsel fisik (SHIP-03).</td></tr></tbody></table></div>
+<h3 id="4-2-non-goals-rilis-pertama">4.2 Non-goals rilis pertama<a class="anchor" href="#4-2-non-goals-rilis-pertama" aria-label="Tautan ke bagian ini">#</a></h3>
+<ul><li>Anggaran wajib atau batas kategori.</li><li>Bank sync, <em>open banking</em>, atau scraping notifikasi aplikasi bank.</li><li>Ledger bersama (Sheet bersama untuk satu Space).</li><li>Pembacaan struk otomatis berbayar (OCR atau model AI) di alur keuangan rilis ini.</li><li>Backend baru, migrasi provider, atau migrasi data.</li><li>Checkout native (pembelian dalam aplikasi Android atau iOS).</li><li>Pembaca notifikasi Android (<em>notification listener</em>). Reminder tagihan lokal tetap ada.</li><li>Paritas visual penuh dengan prototipe HTML 30 layar.</li><li>Build, uji perangkat, atau tanggal rilis iOS.</li></ul>
+<h3 id="4-3-success-metrics">4.3 Success metrics<a class="anchor" href="#4-3-success-metrics" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Metrik di bawah ini adalah <strong>usulan</strong> dan belum disetujui owner. Telemetri tidak boleh memuat jumlah uang, isi mutasi, foto, kredensial, atau nomor rekening (lihat bagian 13.4).</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Metrik</th><th scope="col">Definisi</th><th scope="col">Usulan sasaran beta</th><th scope="col">Cara ukur</th></tr></thead><tbody><tr><td>Aktivasi</td><td>Persentase tester yang menyelesaikan login, memilih atau membuat Sheet, dan membuat akun pertama</td><td>Perlu ditetapkan owner</td><td>Event <code>onboarding.complete</code> tanpa jumlah</td></tr><tr><td>Catatan pertama</td><td>Persentase tester aktif yang menyimpan minimal satu transaksi dalam 24 jam pertama</td><td>Perlu ditetapkan owner</td><td>Event jenis command, tanpa nilai</td></tr><tr><td>Retensi minggu ke-2</td><td>Tester yang membuka aplikasi pada hari 8 sampai 14</td><td>Perlu ditetapkan owner</td><td>Event sesi</td></tr><tr><td>Integritas ledger</td><td>Jumlah insiden transaksi hilang, ganda, atau salah workbook</td><td><strong>0</strong> (hard requirement, bukan usulan)</td><td>Uji rekonsiliasi dan laporan insiden</td></tr><tr><td>Kebocoran lintas pengguna</td><td>Jumlah kejadian data satu pengguna tampil ke pengguna lain</td><td><strong>0</strong> (hard requirement)</td><td>Uji isolasi dan laporan insiden</td></tr><tr><td>Penyelesaian tugas</td><td>Persentase tester yang menyelesaikan perjalanan utama dalam dua bahasa tanpa mouse</td><td>Perlu ditetapkan owner</td><td>Sesi usability testing</td></tr><tr><td>Pemulihan error</td><td>Persentase tester yang pulih dari jumlah tidak valid, izin ditolak, kotak masuk kosong, dan data stale</td><td>Perlu ditetapkan owner</td><td>Sesi usability testing</td></tr></tbody></table></div>
+<hr>
+<h2 id="5-persona">5. Persona<a class="anchor" href="#5-persona" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>Semua persona fiktif. Nama dan angka hanya untuk ilustrasi.</p>
+<h3 id="5-1-rani-pembayar-campuran-persona-utama">5.1 Rani, pembayar campuran (persona utama)<a class="anchor" href="#5-1-rani-pembayar-campuran-persona-utama" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Atribut</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Usia dan pekerjaan</td><td>27 tahun, karyawan swasta di Jakarta</td></tr><tr><td>Alat bayar</td><td>Uang tunai untuk makan siang dan parkir, e-wallet untuk transportasi daring, rekening bank untuk gaji dan tagihan</td></tr><tr><td>Perangkat</td><td>Ponsel Android kelas menengah, laptop kantor</td></tr><tr><td>Kebiasaan</td><td>Pernah mencoba dua aplikasi anggaran, berhenti setelah tiga minggu karena repot</td></tr><tr><td>Tujuan</td><td>Tahu sisa uang sampai gajian tanggal 25, tidak lupa bayar listrik dan internet</td></tr><tr><td>Ketakutan</td><td>Data bocor, harus menyerahkan login bank, angka di aplikasi berbeda dengan kenyataan</td></tr><tr><td>Kutipan</td><td>"Saya cuma mau tahu uang makan siang saya ke mana."</td></tr></tbody></table></div>
+<h3 id="5-2-dimas-mate-dalam-space-persona-sekunder">5.2 Dimas, <em>mate</em> dalam Space (persona sekunder)<a class="anchor" href="#5-2-dimas-mate-dalam-space-persona-sekunder" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Atribut</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Hubungan</td><td>Teman serumah Rani, ikut membayar listrik dan internet</td></tr><tr><td>Kebutuhan</td><td>Melihat dan mengubah aset atau target bersama di Space yang diundang Rani</td></tr><tr><td>Batas</td><td>Tidak boleh melihat transaksi pribadi Rani, Sheet pribadi Rani, atau Drive Rani</td></tr><tr><td>Kutipan</td><td>"Saya perlu tahu bagian saya untuk tagihan rumah, bukan isi dompet Rani."</td></tr></tbody></table></div>
+<p>Istilah yang dipakai di produk adalah Space dan <em>mate</em>. Jangan memberi label "keluarga" secara bawaan.</p>
+<h3 id="5-3-operator-zippp-persona-internal">5.3 Operator ZIPPP (persona internal)<a class="anchor" href="#5-3-operator-zippp-persona-internal" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Atribut</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Peran</td><td>Owner atau staf yang mengelola undangan beta, grant kredit, order top-up, dan support</td></tr><tr><td>Akses</td><td>Route admin di server, hanya untuk email admin. Pengguna lain mendapat 404.</td></tr><tr><td>Batas</td><td>Tidak bisa membaca Sheet atau Drive pengguna. Hanya melihat metadata operasional.</td></tr></tbody></table></div>
+<h3 id="5-4-invited-tester-persona-rilis">5.4 Invited tester (persona rilis)<a class="anchor" href="#5-4-invited-tester-persona-rilis" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Tester beta memakai test account khusus dan angka karangan. Mereka tidak boleh diminta membeli kredit untuk fitur yang belum tersedia.</p>
+<hr>
+<h2 id="6-scope-rilis">6. Scope rilis<a class="anchor" href="#6-scope-rilis" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="6-1-ringkasan-scope-per-lapisan">6.1 Ringkasan scope per lapisan<a class="anchor" href="#6-1-ringkasan-scope-per-lapisan" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Layer</th><th scope="col">Masuk beta Web</th><th scope="col">Boleh ikut jika sudah teruji di channel itu</th><th scope="col">Di luar rilis</th></tr></thead><tbody><tr><td>Akses</td><td>Login dengan Google, sesi Web, logout</td><td>Pairing perangkat dan pencabutan perangkat</td><td>Magic link sebagai jalur utama</td></tr><tr><td>Workbook</td><td>Buat atau pilih Sheet milik sendiri, sambung ulang, disconnect</td><td></td><td>Ledger bersama</td></tr><tr><td>Pencatatan</td><td>Pengeluaran dan pemasukan manual, saldo per akun</td><td></td><td>Anggaran wajib</td></tr><tr><td>Struk</td><td>Foto ke Drive, tinjau manual, setujui, simpan untuk nanti, buang (setelah lolos uji Preview langsung)</td><td></td><td>Ekstraksi otomatis berbayar</td></tr><tr><td>Mutasi</td><td>Impor CSV atau XLSX dengan preview dan deteksi duplikat (setelah lolos uji Preview langsung)</td><td></td><td>PDF bank, bank sync</td></tr><tr><td>Koreksi</td><td>Ubah transaksi, batalkan (<em>undo</em>)</td><td></td><td>Hapus baris Sheet secara langsung</td></tr><tr><td>Perencanaan</td><td></td><td>Transfer antarakun, tagihan terjadwal, siklus gajian, target tabungan</td><td></td></tr><tr><td>Pendampingan</td><td></td><td>Panduan (<em>coaching</em>) opsional, cek kondisi keuangan</td><td>Skor keuangan</td></tr><tr><td>Berbagi</td><td></td><td>Space, undangan, bergabung, aset dan target bersama</td><td>Transaksi bersama</td></tr><tr><td>Billing</td><td></td><td>Top-up kredit di Web dengan alur order server yang ada</td><td>Checkout native, harga baru</td></tr><tr><td>Notifikasi</td><td>Penjelasan bahwa reminder tidak tersedia di Web</td><td>Reminder tagihan lokal di Android</td><td>Push server, pembaca notifikasi</td></tr></tbody></table></div>
+<h3 id="6-2-scope-per-channel">6.2 Scope per channel<a class="anchor" href="#6-2-scope-per-channel" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Channel</th><th scope="col">Status</th><th scope="col">Syarat buka</th></tr></thead><tbody><tr><td>Lokal dan pengembangan</td><td>Lulus. M3 10/10, M4 14/14 (scope ledger pribadi), M5 lulus di emulator, 07-03 release candidate Web lokal.</td><td>Sudah</td></tr><tr><td>Beta Web undangan</td><td>Belum dibuka</td><td>Lulus 07-04 di Preview HTTPS terisolasi, <em>rollback drill</em>, approval owner</td></tr><tr><td>Web publik</td><td>Belum dibuka</td><td>Verifikasi OAuth Google untuk scope dan domain, kelayakan komersial host, durable storage terenkripsi, kuota provider, support channel dan penghapusan akun, approval terpisah owner</td></tr><tr><td>Android beta</td><td>Belum dibuka</td><td>Signed build non-<em>debuggable</em> di ponsel fisik terhadap Preview, tanpa Metro, <em>loopback</em>, ADB <em>reverse</em>, atau embedded credential. Owner memilih signing dan channel distribusi.</td></tr><tr><td>iOS</td><td>Ditunda</td><td>Bukan gate Web maupun Android</td></tr></tbody></table></div>
+<h3 id="6-3-stop-ship">6.3 Stop-ship<a class="anchor" href="#6-3-stop-ship" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Rilis dihentikan jika ZIPPP:</p>
+<ul><li>kehilangan satu entri,</li><li>mencatat satu entri dua kali,</li><li>menyimpan entri tanpa konfirmasi pengguna,</li><li>menampilkan entri ke orang yang salah,</li><li>menampilkan saldo contoh seolah-olah milik akun yang terhubung.</li></ul>
+<hr>
+<h2 id="7-user-journey-map-lengkap">7. User journey map lengkap<a class="anchor" href="#7-user-journey-map-lengkap" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>Peta ini mengikuti Rani dari pertama kali mendengar ZIPPP sampai disconnect. Contoh angka yang dipakai sepanjang dokumen: Rani punya uang tunai Rp100.000, lalu membeli makan siang Rp20.000.</p>
+<h3 id="7-1-ikhtisar-tahap">7.1 Ikhtisar tahap<a class="anchor" href="#7-1-ikhtisar-tahap" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> TAHAP     01 Kenal   02 Login   03 Siapkan  04 Catat   05 Tinjau  06 Pantau  07 Rencana 08 Koreksi 09 Berbagi 10 Top-up  11 Pergi
+           ────────   ────────   ─────────   ───────    ────────   ────────   ───────── ───────── ───────── ────────── ────────
+ TOUCH     zippp.link Google     Persiapan   Beranda    Kotak      Beranda    Arus kas  Aktivitas Space     Pengaturan Pengaturan
+ POINT     /id        consent    awal        Ambil      masuk      Aktivitas  Tagihan   Detail    Gabung    Top-up Web Putus
+                                             struk      Tinjau     Rincian    Tabungan  transaksi                      Keluar
+
+ EMOSI
+  senang                                       ●                     ●                    ●
+                                    ●        ╱   ╲                 ╱   ╲         ●      ╱   ╲
+  netral  ●──────────●            ╱   ╲    ╱       ╲     ●───────●       ╲     ╱   ╲  ╱       ╲   ●─────●          ●
+                       ╲        ╱       ●●           ╲ ╱                   ╲ ╱       ●          ●╱       ╲        ╱
+  cemas                  ●────●                       ●                     ●                              ●────●
+
+ PAIN      ragu       takut      bingung     buru-buru  struk      angka      lupa       salah     takut     takut      takut
+ POINT     soal data  izin       Sheet mana  di kasir   buram      beda       tagihan    akun      privasi   tertagih   data
+                      Google                                       dengan                                    ganda      hilang
+                                                                   bank</pre></div>
+<p>Kurva emosi di atas bersifat hipotesis dan perlu divalidasi dengan sesi usability testing beta.</p>
+<h3 id="7-2-rincian-per-tahap">7.2 Rincian per tahap<a class="anchor" href="#7-2-rincian-per-tahap" aria-label="Tautan ke bagian ini">#</a></h3>
+<h4 id="tahap-01-kenal">Tahap 01. Kenal<a class="anchor" href="#tahap-01-kenal" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Tahu apa itu ZIPPP dan apakah aman</td></tr><tr><td>Tindakan</td><td>Membuka zippp.link atau zippp.link/id dari invite link, membaca cara kerja, harga, dan pertanyaan umum</td></tr><tr><td>Touchpoint</td><td>Marketing site (Next.js), halaman privasi dua bahasa, invite link <code>/?invite=&lt;kode&gt;</code></td></tr><tr><td>Pikiran</td><td>"Data saya disimpan di mana? Perlu login bank tidak?"</td></tr><tr><td>Emosi</td><td>Netral, sedikit curiga</td></tr><tr><td>Pain point</td><td>Takut data keuangan dibaca pihak lain</td></tr><tr><td>Peluang</td><td>Tegaskan above the fold: data di Google Sheet milik pengguna, tanpa login bank. Situs publik tidak menampilkan saldo pribadi.</td></tr><tr><td>Kebutuhan produk</td><td>Copy marketing hanya menyebut fitur yang sudah lolos gate channel (P7). Tidak ada CTA publik ke Preview.</td></tr><tr><td>Metrik</td><td>Klik "Masuk" dari halaman landing</td></tr></tbody></table></div>
+<h4 id="tahap-02-login">Tahap 02. Login<a class="anchor" href="#tahap-02-login" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Login tanpa membuat password baru</td></tr><tr><td>Tindakan</td><td>Menekan "Atur keuanganku", memilih akun Google, menyetujui scope Sheets dan Drive</td></tr><tr><td>Touchpoint</td><td><code>/rn</code> (Expo Web), consent screen Google, <code>/api/auth/login</code>, <code>/api/auth/callback</code>. Di Android, system browser membuka alur yang sama lalu kembali ke aplikasi lewat one-time handoff yang terikat perangkat.</td></tr><tr><td>Pikiran</td><td>"Kenapa ZIPPP minta akses Drive?"</td></tr><tr><td>Emosi</td><td>Cemas</td></tr><tr><td>Pain point</td><td>Layar izin Google terlihat menakutkan. Consent bisa ditolak atau tidak lengkap.</td></tr><tr><td>Peluang</td><td>Jelaskan sebelum redirect: ZIPPP hanya memakai berkas yang dibuatnya atau dipilih pengguna (<code>drive.file</code>).</td></tr><tr><td>Kebutuhan produk</td><td>Jika consent ditolak, tetap di layar login dengan pesan jelas. Jangan pernah membuka akun contoh sebagai gantinya.</td></tr><tr><td>Metrik</td><td>Rasio consent berhasil terhadap percobaan login</td></tr></tbody></table></div>
+<h4 id="tahap-03-siapkan">Tahap 03. Siapkan<a class="anchor" href="#tahap-03-siapkan" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Mulai dengan saldo sendiri tanpa membangun spreadsheet</td></tr><tr><td>Tindakan</td><td>Memilih Sheet kompatibel milik sendiri atau membuat baru secara eksplisit, lalu menamai akun pertama (misalnya Tunai) dengan saldo awal Rp100.000</td></tr><tr><td>Touchpoint</td><td>Layar Selamat datang dan Persiapan awal, <code>/api/ledger/setup</code></td></tr><tr><td>Pikiran</td><td>"Kalau saya berhenti pakai, catatan saya masih ada?"</td></tr><tr><td>Emosi</td><td>Bingung lalu lega</td></tr><tr><td>Pain point</td><td>Tidak tahu Sheet mana yang dipilih. Takut workbook lama tertimpa.</td></tr><tr><td>Peluang</td><td>Daftar hanya workbook kompatibel milik pengguna. Tampilkan tautan untuk membuka Sheet di Google.</td></tr><tr><td>Kebutuhan produk</td><td>Menyambung tidak pernah mengganti workbook. Request create yang response-nya hilang harus menemukan workbook yang baru dibuat, tidak membuat yang kedua.</td></tr><tr><td>Metrik</td><td>Waktu dari consent sampai Beranda pertama</td></tr></tbody></table></div>
+<h4 id="tahap-04-catat">Tahap 04. Catat<a class="anchor" href="#tahap-04-catat" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Mencatat makan siang Rp20.000 secepat mungkin</td></tr><tr><td>Tindakan</td><td>Jalur A: Tambah pengeluaran, isi jumlah, deskripsi, akun, Simpan. Jalur B: Ambil struk, foto, simpan ponsel. Jalur C: impor mutasi nanti malam.</td></tr><tr><td>Touchpoint</td><td>Beranda, Tambah pengeluaran, Catat pemasukan, Ambil struk, <code>/api/ledger</code>, <code>/api/receipts/file</code></td></tr><tr><td>Pikiran</td><td>"Nanti saja cek angkanya."</td></tr><tr><td>Emosi</td><td>Buru-buru, lalu puas karena cepat</td></tr><tr><td>Pain point</td><td>Antrean kasir, tangan penuh, kamera ditolak</td></tr><tr><td>Peluang</td><td>Foto langsung tersimpan di Drive tanpa mengubah saldo. Jika kamera tidak tersedia, arahkan ke catat manual.</td></tr><tr><td>Kebutuhan produk</td><td>Jumlah harus bilangan bulat rupiah lebih dari nol. Batal tidak menyentuh Sheet.</td></tr><tr><td>Metrik</td><td>Waktu dari buka aplikasi sampai Simpan</td></tr></tbody></table></div>
+<h4 id="tahap-05-tinjau">Tahap 05. Tinjau<a class="anchor" href="#tahap-05-tinjau" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Memastikan struk dicatat dengan benar</td></tr><tr><td>Tindakan</td><td>Membuka Kotak masuk struk, membuka struk pending, memeriksa pedagang dan tanggal, mengisi jumlah Rp20.000, memilih Tunai, menekan "Setujui sebagai pengeluaran"</td></tr><tr><td>Touchpoint</td><td>Kotak masuk struk, Tinjau struk</td></tr><tr><td>Pikiran</td><td>"Itu tadi Rp20.000, bayar tunai."</td></tr><tr><td>Emosi</td><td>Fokus</td></tr><tr><td>Pain point</td><td>Struk buram, jumlah tidak terbaca</td></tr><tr><td>Peluang</td><td>Kolom yang tidak diketahui tetap kosong. "Simpan untuk nanti" mengembalikan struk ke kotak masuk.</td></tr><tr><td>Kebutuhan produk</td><td>Satu approval menghasilkan tepat satu pengeluaran dan satu foto, termasuk saat retry.</td></tr><tr><td>Metrik</td><td>Rasio struk disetujui terhadap struk ditangkap, median waktu tunggu sebelum review</td></tr></tbody></table></div>
+<h4 id="tahap-06-pantau">Tahap 06. Pantau<a class="anchor" href="#tahap-06-pantau" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Tahu posisi uang</td></tr><tr><td>Tindakan</td><td>Melihat Beranda: pengeluaran hari ini, akun harian, aktivitas terbaru. Membuka Aktivitas dan Detail pengeluaran. Membuka Sheet di Google untuk mencocokkan.</td></tr><tr><td>Touchpoint</td><td>Beranda, Aktivitas, Detail pengeluaran, Akun &amp; saldo</td></tr><tr><td>Pikiran</td><td>"Jadi sisa tunai saya Rp80.000?"</td></tr><tr><td>Emosi</td><td>Lega jika cocok, cemas jika beda</td></tr><tr><td>Pain point</td><td>Angka berbeda dengan kenyataan, data gagal dimuat</td></tr><tr><td>Peluang</td><td>Tampilkan waktu terakhir diperiksa. Gagal load pertama menampilkan "tidak tersedia" dan tombol coba lagi.</td></tr><tr><td>Kebutuhan produk</td><td>Setelah reload, Beranda, Aktivitas, dan Sheet harus sama. Pengguna bisa menyembunyikan angka mingguan dan saldo harian secara terpisah.</td></tr><tr><td>Metrik</td><td>Frekuensi buka Beranda per minggu</td></tr></tbody></table></div>
+<h4 id="tahap-07-rencana">Tahap 07. Rencana<a class="anchor" href="#tahap-07-rencana" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Tidak lupa tagihan, tahu sisa sampai gajian, menyisihkan tabungan</td></tr><tr><td>Tindakan</td><td>Mengatur hari mulai siklus (1 sampai 28), menambah tagihan listrik, menandai lunas dengan memilih akun, memindahkan uang ke target tabungan</td></tr><tr><td>Touchpoint</td><td>Arus kas, Detail pembayaran, Target tabungan, reminder Android</td></tr><tr><td>Pikiran</td><td>"Listrik tanggal berapa ya?"</td></tr><tr><td>Emosi</td><td>Tenang jika terencana</td></tr><tr><td>Pain point</td><td>Lupa jatuh tempo, salah akun saat bayar</td></tr><tr><td>Peluang</td><td>Reminder pukul 09.00 sehari sebelum jatuh tempo di Android, dengan izin eksplisit</td></tr><tr><td>Kebutuhan produk</td><td>Menjadwalkan tagihan hanya mengubah forecast. Tandai lunas mencatat satu pengeluaran dan menjadwalkan kemunculan berikutnya sekali untuk tagihan bulanan.</td></tr><tr><td>Metrik</td><td>Jumlah tagihan terjadwal per pengguna aktif</td></tr></tbody></table></div>
+<h4 id="tahap-08-koreksi">Tahap 08. Koreksi<a class="anchor" href="#tahap-08-koreksi" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Memperbaiki makan siang yang tercatat di e-wallet padahal dibayar tunai</td></tr><tr><td>Tindakan</td><td>Membuka transaksi dari Aktivitas, mengganti akun ke Tunai, Simpan perubahan. Atau membatalkan dengan konfirmasi.</td></tr><tr><td>Touchpoint</td><td>Aktivitas (cari dan saring), Detail transaksi</td></tr><tr><td>Pikiran</td><td>"Saldo e-wallet saya harus kembali."</td></tr><tr><td>Emosi</td><td>Kesal lalu lega</td></tr><tr><td>Pain point</td><td>Takut koreksi merusak total</td></tr><tr><td>Peluang</td><td>Tampilkan jumlah, tanggal, dan akun tersimpan sebelum mengubah</td></tr><tr><td>Kebutuhan produk</td><td>Saldo e-wallet dikembalikan, Tunai didebit, total pengeluaran tetap. Perubahan dari versi stale ditolak.</td></tr><tr><td>Metrik</td><td>Rasio koreksi per transaksi</td></tr></tbody></table></div>
+<h4 id="tahap-09-berbagi">Tahap 09. Berbagi<a class="anchor" href="#tahap-09-berbagi" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Mengelola aset dan target rumah bersama Dimas</td></tr><tr><td>Tindakan</td><td>Rani membuat Space, mengundang Dimas. Dimas login dan menerima lewat Gabung.</td></tr><tr><td>Touchpoint</td><td>Pengaturan, Space, <code>/join</code>, <code>/api/spaces/*</code></td></tr><tr><td>Pikiran</td><td>"Dimas bisa lihat semua pengeluaran saya?"</td></tr><tr><td>Emosi</td><td>Waspada</td></tr><tr><td>Pain point</td><td>Takut privasi bocor</td></tr><tr><td>Peluang</td><td>Jelaskan sebelum mengundang: undangan tidak memberi akses ke transaksi pribadi atau Drive</td></tr><tr><td>Kebutuhan produk</td><td>Server memeriksa keanggotaan dan peran pada setiap tindakan, termasuk mengeluarkan anggota, keluar, dan mengubah aset atau target bersama</td></tr><tr><td>Metrik</td><td>Space dengan minimal dua anggota</td></tr></tbody></table></div>
+<h4 id="tahap-10-top-up-kredit-khusus-web">Tahap 10. Top-up kredit (khusus Web)<a class="anchor" href="#tahap-10-top-up-kredit-khusus-web" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Menambah kredit untuk fitur berbayar yang tersedia</td></tr><tr><td>Tindakan</td><td>Pengaturan, Top-up, memilih nominal, membayar lewat alur order server yang ada</td></tr><tr><td>Touchpoint</td><td><code>/topup</code> (Web saja), <code>/api/topup/*</code>, <code>/api/billing/balance</code></td></tr><tr><td>Pikiran</td><td>"Kalau gagal bayar, saya tertagih?"</td></tr><tr><td>Emosi</td><td>Cemas</td></tr><tr><td>Pain point</td><td>Pembayaran batal atau belum terkonfirmasi</td></tr><tr><td>Peluang</td><td>Status order jelas. Pembatalan atau pembayaran yang belum terkonfirmasi bukan grant kredit.</td></tr><tr><td>Kebutuhan produk</td><td>Grant idempoten, pemakaian atomik. Native tidak punya checkout. Tester beta tidak diarahkan membeli kredit untuk fitur yang belum ada.</td></tr><tr><td>Metrik</td><td>Rasio order selesai</td></tr></tbody></table></div>
+<h4 id="tahap-11-pergi">Tahap 11. Pergi<a class="anchor" href="#tahap-11-pergi" aria-label="Tautan ke bagian ini">#</a></h4>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aspek</th><th scope="col">Isi</th></tr></thead><tbody><tr><td>Tujuan pengguna</td><td>Berhenti memakai ZIPPP tanpa kehilangan catatan</td></tr><tr><td>Tindakan</td><td>Disconnect Sheet di Pengaturan, logout, atau meminta penghapusan akun</td></tr><tr><td>Touchpoint</td><td>Pengaturan, <code>/api/sheets/disconnect</code>, <code>/api/auth/logout</code>, halaman privasi</td></tr><tr><td>Pikiran</td><td>"Catatan saya tetap ada di Google?"</td></tr><tr><td>Emosi</td><td>Cemas lalu tenang</td></tr><tr><td>Pain point</td><td>Takut berkas dihapus</td></tr><tr><td>Peluang</td><td>Konfirmasi bahwa baris Sheet dan foto tetap di Drive pengguna</td></tr><tr><td>Kebutuhan produk</td><td>Cache dan preview mutasi untuk workbook itu dihapus. Pengguna berikutnya di perangkat yang sama tidak melihat total, preview, atau pending write pengguna sebelumnya.</td></tr><tr><td>Metrik</td><td>Jumlah tiket support terkait kehilangan data (sasaran 0)</td></tr></tbody></table></div>
+<h3 id="7-3-moments-of-truth">7.3 Moments of truth<a class="anchor" href="#7-3-moments-of-truth" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Momen</th><th scope="col">Kenapa penting</th><th scope="col">Syarat lulus</th></tr></thead><tbody><tr><td>Layar izin Google</td><td>Kegagalan di sini berarti pengguna tidak pernah login</td><td>Penjelasan scope sebelum redirect, penolakan ditangani tanpa data contoh</td></tr><tr><td>Saldo pertama setelah Simpan</td><td>Membangun kepercayaan pada angka</td><td>Rp100.000 menjadi Rp80.000, sama di Sheet setelah reload</td></tr><tr><td>Response hilang saat Setujui</td><td>Risiko pengeluaran ganda</td><td>Retry dengan operation key yang sama, satu pengeluaran</td></tr><tr><td>Impor mutasi kedua kali</td><td>Risiko duplikat massal</td><td>Baris yang sudah tercatat tidak bisa dipilih lagi</td></tr><tr><td>Disconnect</td><td>Bukti kepemilikan data</td><td>Sheet dan foto tetap ada</td></tr></tbody></table></div>
+<hr>
+<h2 id="8-user-flow-lengkap">8. User flow lengkap<a class="anchor" href="#8-user-flow-lengkap" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>Notasi diagram:</p>
+<div class="diagram"><pre> [ Layar ]        layar atau tampilan
+ ( Aksi )         tindakan pengguna
+ &lt; Keputusan? &gt;   percabangan
+ {{ WRITE }}      command yang mengubah ledger di Sheet
+ ── ▶             arah alur</pre></div>
+<h3 id="8-1-peta-navigasi-global">8.1 Peta navigasi global<a class="anchor" href="#8-1-peta-navigasi-global" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre>                               zippp.link  /  zippp.link/id
+                                    │ (Masuk / invite link)
+                                    ▼
+                               /rn  Expo Web          Android: aplikasi ZIPPP
+                                    │                        │
+                                    └──────────┬─────────────┘
+                                               ▼
+                                    &lt; Sesi valid? &gt; ──tidak──▶ [ Masuk dengan Google ]
+                                               │ya
+                                               ▼
+                                    &lt; Workbook tersambung? &gt; ──tidak──▶ [ Selamat datang ] ─▶ [ Persiapan awal ]
+                                               │ya                                                   │
+                                               ▼                                                     │
+ ┌──────────────────────── Navigasi bawah (ponsel) / bilah samping (layar lebar) ─────────────────────┼──────┐
+ │                                                                                                    ▼      │
+ │   ┌─────────────── Beranda ───────────────┐   ┌──────── Ambil struk ────────┐   ┌───── Arus kas ──────┐   │
+ │   │ [ Beranda ]                           │   │ [ Ambil struk ]             │   │ [ Arus kas ]        │   │
+ │   │   ├─▶ [ Tambah pengeluaran ]          │   │   ├─▶ [ Kotak masuk struk ] │   │   ├─▶ [ Detail      │   │
+ │   │   ├─▶ [ Catat pemasukan ]             │   │   │      └─▶ [ Tinjau struk ]│   │   │      pembayaran ]│   │
+ │   │   ├─▶ [ Aktivitas ]                   │   │   └─▶ [ Tambah pengeluaran ]│   │   ├─▶ [ Target      │   │
+ │   │   │      ├─▶ [ Detail transaksi ]     │   │        (jalur manual)       │   │   │      tabungan ]  │   │
+ │   │   │      └─▶ ( Impor mutasi )         │   └─────────────────────────────┘   │   └─▶ [ Panduan ]   │   │
+ │   │   ├─▶ [ Detail pengeluaran ]          │                                     └─────────────────────┘   │
+ │   │   ├─▶ [ Akun &amp; saldo ] ─▶ ( Transfer )│                                                               │
+ │   │   └─▶ ( Kotak masuk struk )           │                                                               │
+ │   └───────────────────────────────────────┘                                                               │
+ │                                                                                                           │
+ │   Kontrol Pengaturan (dari header): [ Pengaturan ]                                                        │
+ │        ├─▶ Bahasa EN / ID      ├─▶ [ Cek kondisi keuangan ]   ├─▶ Reminder (Android)                      │
+ │        ├─▶ Panduan aktif/mati  ├─▶ [ Space ] ─▶ [ Gabung ]     ├─▶ Top-up (Web saja)                       │
+ │        └─▶ Putuskan Sheet      └─▶ Keluar                      └─▶ Privasi                                 │
+ └───────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ Kembali: tombol Kembali, Escape, atau usap kanan kembali ke tampilan sebelumnya.
+ Navigasi produk tetap bisa dipakai tanpa indeks workbench, animasi, atau gestur usap.</pre></div>
+<h3 id="8-2-alur-login-dan-persiapan-f1">8.2 Alur login dan persiapan (F1)<a class="anchor" href="#8-2-alur-login-dan-persiapan-f1" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Landing ] ─(Atur keuanganku)─▶ &lt; Platform? &gt;
+                                      │
+             ┌────────── Web ─────────┴────────── Android ──────────┐
+             ▼                                                      ▼
+   GET /api/auth/login                                 Buka browser sistem (Chrome)
+   cookie state httpOnly                               verifier terikat perangkat
+             │                                                      │
+             └───────────────▶ [ Consent Google ] ◀─────────────────┘
+                                      │
+                       &lt; Disetujui dan lengkap? &gt;
+                        │tidak                 │ya
+                        ▼                      ▼
+        [ Masuk ] + pesan error     /api/auth/callback
+        (tanpa data contoh)          ├─ Web: set cookie zippp_sid terenkripsi
+                                     └─ Android: one-time handoff ke aplikasi
+                                               │
+                                     &lt; Sudah ada workbook tersambung? &gt;
+                                      │ya                      │tidak
+                                      ▼                        ▼
+                               muat snapshot           [ Selamat datang ]
+                                      │                        │
+                                      │              [ Persiapan awal ]
+                                      │                        │
+                                      │          &lt; Pilih workbook atau buat baru? &gt;
+                                      │           │pilih                 │buat
+                                      │           ▼                      ▼
+                                      │   daftar workbook          ( Konfirmasi buat )
+                                      │   kompatibel milik         {{ ledger.setup create }}
+                                      │   pengguna                 klaim create-once
+                                      │           │                      │
+                                      │   {{ ledger.setup attach }}      │
+                                      │           └──────────┬───────────┘
+                                      │                      ▼
+                                      │            &lt; Sudah punya akun? &gt;
+                                      │             │tidak          │ya
+                                      │             ▼               │
+                                      │   ( Nama akun + saldo awal )│
+                                      │   {{ account.create }}      │
+                                      │   {{ onboarding.complete }} │
+                                      │             └───────┬───────┘
+                                      ▼                     ▼
+                                  [ Beranda ] ◀─────────────┘
+
+ Error: penyimpanan tidak tersedia atau ledger mati ─▶ tampilkan masalah, tombol Coba lagi.
+        Jangan pernah mengganti dengan saldo contoh.</pre></div>
+<h3 id="8-3-alur-pengeluaran-dan-pemasukan-manual-f2">8.3 Alur pengeluaran dan pemasukan manual (F2)<a class="anchor" href="#8-3-alur-pengeluaran-dan-pemasukan-manual-f2" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Beranda ] ─(Tambah pengeluaran)─▶ [ Tambah pengeluaran ]
+      │                                     │
+      └─(Catat pemasukan)─▶ [ Catat pemasukan ]
+                                            │
+                       ( isi jumlah, deskripsi, kategori opsional, akun, tanggal )
+                                            │
+                                   &lt; Ada akun? &gt; ──tidak──▶ [ Persiapan awal ]
+                                            │ya
+                                     &lt; Batal? &gt; ──ya──▶ [ Beranda ]  (Sheet tidak tersentuh)
+                                            │tidak
+                                        ( Simpan )
+                                            │
+                              &lt; Valid di klien? &gt;──tidak──▶ pesan &quot;Masukkan deskripsi, tanggal yang valid,
+                                            │ya                dan jumlah bilangan bulat lebih dari nol.&quot;
+                                            ▼
+                       POST /api/ledger  { type: transaction.create, operationKey }
+                                            │
+                              &lt; Valid di server? &gt;──tidak──▶ error code (ACCOUNT_NOT_FOUND, INVALID_REQUEST)
+                                            │ya
+                                 {{ tulis Transactions + Accounts + _zippp_ops }}
+                                            │
+                              &lt; Response diterima? &gt;──tidak──▶ status pending ─▶ retry, key sama
+                                            │ya                                        │
+                                            ▼                                          ▼
+                        [ Beranda ] saldo baru, entri di Aktivitas ◀─── muat snapshot terkonfirmasi
+
+ Efek: pengeluaran mengurangi saldo akun terpilih dan masuk pengeluaran pada tanggal entri.
+       Pemasukan menambah saldo akun penerima tanpa mengubah pengeluaran.</pre></div>
+<h3 id="8-4-alur-struk-tangkap-sekarang-tinjau-nanti-f3">8.4 Alur struk: tangkap sekarang, tinjau nanti (F3)<a class="anchor" href="#8-4-alur-struk-tangkap-sekarang-tinjau-nanti-f3" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Ambil struk ] ─▶ &lt; Kamera tersedia? &gt; ──tidak──▶ [ Tambah pengeluaran ] (jalur manual)
+                          │ya
+                          ▼
+                 &lt; Izin kamera? &gt;
+                  │ditolak permanen ──▶ pesan &quot;Akses kamera untuk ZIPPP mati...&quot; + ( Buka pengaturan )
+                  │ditolak ──────────▶ minta lagi atau pilih dari galeri
+                  │diberikan
+                  ▼
+        ( Potret ) atau ( Pilih foto )
+                  │
+                  ▼
+   hapus metadata sensitif (EXIF), upload-once key
+                  │
+   POST /api/receipts/file ──▶ Drive pengguna (folder ZIPPP)     ◀── BUKAN approval
+                  │
+   {{ receipt.photo }} baris Receipts status=pending, photo=drive:&lt;id&gt;
+                  │                                   saldo TIDAK berubah
+                  ▼
+        [ Kotak masuk struk ] ─(pilih)─▶ [ Tinjau struk ]
+                                                │
+                       ( periksa / isi jumlah, pedagang, tanggal, akun )
+                       kolom yang tidak diketahui tetap kosong
+                                                │
+                   ┌────────────────────────────┼────────────────────────────┐
+                   ▼                            ▼                            ▼
+       ( Simpan untuk nanti )     ( Setujui sebagai pengeluaran )      ( Buang struk )
+       {{ receipt.update }}       {{ receipt.approve }}                {{ receipt.discard }}
+       tetap pending              Receipts: approved, transactionId    keluar dari tinjauan
+       kembali ke kotak masuk     Transactions: 1 pengeluaran          tanpa pengeluaran
+                                  Accounts: saldo turun
+                                               │
+                                  &lt; Setujui &amp; berikutnya? &gt;──ya──▶ buka struk berikutnya
+                                               │                    (tetap butuh approval sendiri)
+                                               ▼
+                                          [ Beranda ]
+
+ Retry: pakai ulang upload ID dan approval key asli,
+ sehingga tidak ada foto kedua atau pengeluaran kedua.</pre></div>
+<h3 id="8-5-alur-impor-mutasi-rekening-f4">8.5 Alur impor mutasi rekening (F4)<a class="anchor" href="#8-5-alur-impor-mutasi-rekening-f4" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Aktivitas ] ─(Impor mutasi rekening)─▶ ( pilih rekening tujuan ) ─▶ ( pilih berkas CSV / XLSX )
+                                                                              │
+                                                       &lt; ≤ 256 KiB dan ≤ 100 baris? &gt;──tidak──▶ error berkas
+                                                                              │ya
+                                       POST /api/ledger/statement  (preview, belum menulis)
+                                                                              │
+                                                                              ▼
+                                                 [ Preview ] tiap baris ditandai:
+                                                    ✓ valid baru   ✗ tidak valid   ≡ duplikat
+                                                                              │
+                                                   &lt; Ada baris baru? &gt;──tidak──▶ &quot;Tidak ada baris baru untuk diimpor.&quot;
+                                                                              │ya
+                                                     ( centang baris ) ─▶ ( Impor pilihan (n) )
+                                                                              │
+                                       POST /api/ledger { type: statement.import, previewId, selected }
+                                                                              │
+                                    &lt; Preview kedaluwarsa? &gt;──ya──▶ STATEMENT_REVIEW_EXPIRED ─▶ tinjau ulang
+                                                                              │tidak
+                                    &lt; Duplikat berubah sejak preview? &gt;──ya──▶ STATEMENT_DUPLICATES_CHANGED
+                                                                              │tidak
+                                              {{ tulis baris terpilih + Statement key }}
+                                                                              │
+                                                     &quot;Transaksi pilihan berhasil diimpor.&quot; ─▶ [ Aktivitas ]
+
+ Tutup preview tanpa konfirmasi ─▶ tidak ada transaksi ditambahkan.
+ Kunci duplikat: rekening + tanggal + arah + jumlah + deskripsi ternormalisasi.</pre></div>
+<h3 id="8-6-alur-cari-koreksi-dan-batalkan-f5">8.6 Alur cari, koreksi, dan batalkan (F5)<a class="anchor" href="#8-6-alur-cari-koreksi-dan-batalkan-f5" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Beranda ] aktivitas terbaru ──┐
+ [ Detail pengeluaran ] ─────────┼──▶ [ Aktivitas ] ( cari teks / saring jenis )
+                                 │            │
+                                 │   &lt; Ada hasil? &gt;──tidak──▶ ( Hapus saringan )
+                                 │            │ya
+                                 └────────────▼
+                                     [ Detail transaksi ]
+                                      tampil: jumlah, tanggal, akun tersimpan
+                                      transfer: tampil dua akun
+                                              │
+                         ┌────────────────────┴────────────────────┐
+                         ▼                                         ▼
+                ( Ubah ) ─▶ ( Simpan perubahan )          ( Batalkan ) ─▶ &lt; Konfirmasi? &gt;
+                {{ transaction.edit, version }}                             │ya
+                         │                                  {{ transaction.undo }}
+              &lt; Versi masih terbaru? &gt;──tidak──▶ reload, lalu coba lagi     │
+                         │ya                                                │
+                         ▼                                                  ▼
+      saldo akun lama dikembalikan, akun baru didebit,        efek entri dibalik
+      total pengeluaran disesuaikan dengan jumlah baru
+
+ Entri sudah tidak ada ─▶ tautan kembali ke Aktivitas.</pre></div>
+<h3 id="8-7-alur-transfer-tagihan-dan-tabungan-f6">8.7 Alur transfer, tagihan, dan tabungan (F6)<a class="anchor" href="#8-7-alur-transfer-tagihan-dan-tabungan-f6" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> TRANSFER
+ [ Akun &amp; saldo ] ─( Transfer )─▶ ( akun asal ≠ akun tujuan, jumlah ) ─▶ &lt; Saldo asal cukup? &gt;
+                                                                          │tidak ──▶ INSUFFICIENT_BALANCE
+                                                                          │ya
+                                                              {{ account.transfer }}
+                                                 asal turun, tujuan naik, total dana dan pengeluaran tetap
+
+ TAGIHAN
+ [ Arus kas ] ─( Tambah / ubah pembayaran )─▶ ( judul, jumlah, jatuh tempo, berulang, reminder )
+                                                         │
+                                           {{ bill.create }} / {{ bill.edit + version }}
+                                           hanya forecast berubah, tidak ada transaksi
+                                                         │
+ [ Detail pembayaran ] ─( Tandai lunas )─▶ ( pilih akun ) ─▶ ( konfirmasi )
+                                                         │
+                                                 {{ bill.pay }}
+                                  1 pengeluaran + (bulanan) kemunculan berikutnya dijadwalkan sekali
+                                  edit dari versi stale ditolak
+
+ SIKLUS
+ [ Arus kas ] ─( hari mulai siklus 1..28 )─▶ {{ cashflow.cycle }}
+
+ TABUNGAN
+ [ Target tabungan ] ─( nama, target )─▶ {{ goal.update }}
+                     ─( Pindahkan ke tabungan, akun asal, jumlah )─▶ {{ goal.contribute }}
+                       saldo harian turun, progres tabungan naik, bukan pengeluaran, bukan pemasukan</pre></div>
+<h3 id="8-8-alur-preferensi-dan-reminder-f7a">8.8 Alur preferensi dan reminder (F7a)<a class="anchor" href="#8-8-alur-preferensi-dan-reminder-f7a" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Pengaturan ]
+    ├─( Bahasa EN / ID )─────────────▶ {{ settings.update language }}
+    ├─( Panduan aktif / mati )───────▶ {{ settings.update coaching }}
+    │        └─ aktif ─▶ [ Panduan ] ─( Membantu / Lewati )─▶ {{ coaching.respond }}  tanpa skor
+    ├─( Cek kondisi keuangan )───────▶ [ Cek kondisi keuangan ] ─( Stabil / Khawatir )─▶ {{ wellbeing.checkin }}
+    └─( Reminder )─▶ &lt; Platform? &gt;
+                        │Web ─▶ jelaskan reminder tidak tersedia di Web
+                        │Android
+                        ▼
+                  &lt; Android 13+? &gt;──ya──▶ minta izin notifikasi
+                        │                    │ditolak ─▶ jelaskan
+                        │                    │ditolak permanen ─▶ ( Buka pengaturan )
+                        │                    │diberikan
+                        ▼◀───────────────────┘
+               {{ settings.update notifications=true }}
+               jadwalkan reminder lokal 09.00 sehari sebelum jatuh tempo (atau hari jatuh tempo)
+               sinkron dengan perubahan tagihan, batal saat dimatikan
+               reminder terjadwal BUKAN bukti reminder terkirim</pre></div>
+<h3 id="8-9-alur-space-dan-undangan-f7b">8.9 Alur Space dan undangan (F7b)<a class="anchor" href="#8-9-alur-space-dan-undangan-f7b" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> RANI (owner)                                     SERVER                                DIMAS (mate)
+ [ Pengaturan ] ─▶ [ Space ]
+ ( Buat Space ) ──────────────────────▶ POST /api/spaces
+                                        owner = Rani
+ ( Undang ) ──────────────────────────▶ POST /api/spaces/{id}/invite
+                                        undangan + kedaluwarsa
+        tautan undangan ───────────────────────────────────────────────────────▶ buka /join
+                                                                                     │
+                                                                          &lt; Sudah masuk? &gt;──tidak──▶ Masuk Google
+                                                                                     │ya
+                                        POST /api/spaces/join ◀──────────────── ( Terima )
+                                        cek undangan, tambah member
+                                                │
+ [ Space ] anggota bertambah ◀──────────────────┴─────────────────────────────▶ [ Space ] aset &amp; target bersama
+ ( Keluarkan anggota ) ───────────────▶ DELETE /members/{userId}  (owner saja)
+                                        POST /api/spaces/{id}/leave ◀────────── ( Keluar dari Space )
+ ( Ubah aset / target ) ──────────────▶ /api/spaces/{id}/assets  (cek keanggotaan dan peran)
+
+ Undangan TIDAK memberi akses ke transaksi pribadi, Sheet pribadi, atau Drive pihak lain.</pre></div>
+<h3 id="8-10-alur-top-up-kredit-di-web-f7c">8.10 Alur top-up kredit di Web (F7c)<a class="anchor" href="#8-10-alur-top-up-kredit-di-web-f7c" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Pengaturan ] ─( Top-up )─▶ &lt; Platform? &gt;──Android──▶ tidak ada checkout native
+                                   │Web
+                                   ▼
+                       GET /api/topup/config  (preset, minimum, undangan khusus)
+                                   │
+                       ( pilih nominal ≥ minimum )
+                                   │
+                       POST /api/topup/orders  ─▶ order berlaku 60 menit
+                                   │
+                       ( bayar lewat kanal yang aktif )
+                                   │
+                       &lt; Pembayaran terkonfirmasi server? &gt;
+                         │tidak / batal ─▶ tidak ada grant kredit
+                         │ya
+                         ▼
+               grant idempoten per key, credit lot 30 hari
+                         │
+               GET /api/billing/balance ─▶ saldo kredit baru</pre></div>
+<h3 id="8-11-alur-disconnect-dan-logout-f8">8.11 Alur disconnect dan logout (F8)<a class="anchor" href="#8-11-alur-disconnect-dan-logout-f8" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> [ Pengaturan ]
+    ├─( Putuskan Sheet )─▶ &lt; Konfirmasi? &gt;──ya──▶ POST /api/sheets/disconnect
+    │                                               hapus metadata koneksi, cache snapshot,
+    │                                               preview mutasi untuk workbook itu
+    │                                               Sheet dan foto Drive TETAP ADA
+    │                                                        │
+    │                                                        ▼
+    │                                               [ Persiapan awal ] (sambung ulang)
+    │
+    └─( Keluar )─▶ POST /api/auth/logout ─▶ akhiri sesi, akun dan berkas tetap ─▶ [ Masuk ]
+
+ Pengguna berikutnya di perangkat yang sama tidak melihat total, preview mutasi,
+ atau pending write milik pengguna sebelumnya.</pre></div>
+<h3 id="8-12-alur-status-error-dan-pemulihan-lintas-fitur">8.12 Alur status error dan pemulihan (lintas fitur)<a class="anchor" href="#8-12-alur-status-error-dan-pemulihan-lintas-fitur" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre>                              ( buka layar yang butuh data )
+                                           │
+                               &lt; Muat pertama berhasil? &gt;
+                                │tidak                  │ya
+                                ▼                       ▼
+            &quot;Google Sheet Anda tidak bisa dimuat.   tampilkan snapshot + waktu terakhir diperiksa
+             Muat ulang dari Sheet untuk                        │
+             mencoba lagi.&quot;                         &lt; Muat berikutnya gagal? &gt;──ya──▶ tandai &quot;belum terbaru&quot;
+             (BUKAN nol)                                        │tidak                (jumlah lama tetap tampil)
+                                                                ▼
+                                                     ( tulis perubahan )
+                                                                │
+                                                  &lt; Response hilang? &gt;──ya──▶ tampil pending
+                                                                │tidak          │
+                                                                │       retry dengan operation key SAMA,
+                                                                │       pengguna SAMA, workbook SAMA
+                                                                │               │
+                                                  &lt; Konflik revisi? &gt;◀──────────┘
+                                                    │ya ─▶ refresh, lalu coba lagi
+                                                    │tidak
+                                                    ▼
+                                              muat snapshot terkonfirmasi
+
+ Writer lintas instans tidak bisa dikoordinasi dengan aman ─▶ tolak write.
+ Pending write tidak pernah dikirim ke workbook lain.</pre></div>
+<hr>
+<h2 id="9-screen-inventory">9. Screen inventory<a class="anchor" href="#9-screen-inventory" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="9-1-layar-aplikasi-satu-ui-18-layar-plus-layar-pendukung">9.1 Layar aplikasi (satu UI, 18 layar plus layar pendukung)<a class="anchor" href="#9-1-layar-aplikasi-satu-ui-18-layar-plus-layar-pendukung" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Nama layar diambil dari <code>spec/wording.txt</code> (key <code>demo.&lt;id&gt;</code>). Berkas implementasi ada di <code>apps/expo-compat/src/demo/screens/</code>.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">No</th><th scope="col">ID</th><th scope="col">Nama (ID)</th><th scope="col">Nama (EN)</th><th scope="col">Berkas</th><th scope="col">Tab</th><th scope="col">Fungsi utama</th><th scope="col">Command ledger</th></tr></thead><tbody><tr><td>1</td><td>welcome</td><td>Selamat datang</td><td>Welcome</td><td><code>WelcomeScreen.tsx</code></td><td>tanpa</td><td>Sambutan dan janji produk</td><td>tidak ada</td></tr><tr><td>2</td><td>setup</td><td>Persiapan awal</td><td>Initial setup</td><td><code>SetupScreen.tsx</code></td><td>tanpa</td><td>Pilih atau buat workbook, akun pertama</td><td><code>account.create</code>, <code>onboarding.complete</code></td></tr><tr><td>3</td><td>home</td><td>Beranda</td><td>Home</td><td><code>HomeScreen.tsx</code></td><td>Beranda</td><td>Pengeluaran hari ini, akun harian, aktivitas terbaru, kotak masuk</td><td>tidak ada</td></tr><tr><td>4</td><td>expense</td><td>Tambah pengeluaran</td><td>Add expense</td><td><code>ExpenseScreen.tsx</code></td><td>Ambil struk</td><td>Catat pengeluaran manual</td><td><code>transaction.create</code></td></tr><tr><td>5</td><td>receipt</td><td>Ambil struk</td><td>Capture receipt</td><td><code>ReceiptScreen.tsx</code></td><td>Ambil struk</td><td>Kamera dan galeri</td><td><code>receipt.photo</code></td></tr><tr><td>6</td><td>inbox</td><td>Kotak masuk struk</td><td>Receipt inbox</td><td><code>InboxScreen.tsx</code></td><td>Ambil struk</td><td>Daftar struk pending</td><td>tidak ada</td></tr><tr><td>7</td><td>receiptReview</td><td>Tinjau struk</td><td>Review receipt</td><td><code>ReceiptReviewScreen.tsx</code></td><td>Ambil struk</td><td>Koreksi dan putuskan</td><td><code>receipt.update</code>, <code>receipt.approve</code>, <code>receipt.discard</code></td></tr><tr><td>8</td><td>income</td><td>Catat pemasukan</td><td>Record income</td><td><code>IncomeScreen.tsx</code></td><td>Beranda</td><td>Catat pemasukan</td><td><code>transaction.create</code></td></tr><tr><td>9</td><td>activity</td><td>Aktivitas</td><td>Activity</td><td><code>ActivityScreen.tsx</code></td><td>Beranda</td><td>Cari, saring, impor mutasi</td><td><code>statement.import</code></td></tr><tr><td>10</td><td>transaction</td><td>Detail transaksi</td><td>Transaction details</td><td><code>TransactionScreen.tsx</code></td><td>Beranda</td><td>Ubah dan batalkan</td><td><code>transaction.edit</code>, <code>transaction.undo</code></td></tr><tr><td>11</td><td>spending</td><td>Detail pengeluaran</td><td>Spending details</td><td><code>SpendingScreen.tsx</code></td><td>Beranda</td><td>Rincian pengeluaran per periode</td><td>tidak ada</td></tr><tr><td>12</td><td>accounts</td><td>Akun &amp; saldo</td><td>Accounts</td><td><code>AccountsScreen.tsx</code></td><td>Beranda</td><td>Saldo, tambah akun, transfer</td><td><code>account.create</code>, <code>account.transfer</code></td></tr><tr><td>13</td><td>cashflow (plans)</td><td>Arus kas</td><td>Cash flow</td><td><code>PlansScreen.tsx</code></td><td>Arus kas</td><td>Pemasukan, pengeluaran, tagihan mendatang, siklus</td><td><code>cashflow.cycle</code></td></tr><tr><td>14</td><td>payment (bill)</td><td>Detail pembayaran</td><td>Payment details</td><td><code>BillScreen.tsx</code></td><td>Arus kas</td><td>Tambah, ubah, tandai lunas</td><td><code>bill.create</code>, <code>bill.edit</code>, <code>bill.pay</code></td></tr><tr><td>15</td><td>goal</td><td>Target tabungan</td><td>Savings goal</td><td><code>GoalScreen.tsx</code></td><td>Arus kas</td><td>Target dan kontribusi</td><td><code>goal.update</code>, <code>goal.contribute</code></td></tr><tr><td>16</td><td>coaching</td><td>Panduan</td><td>Coaching</td><td><code>CoachingScreen.tsx</code></td><td>Arus kas</td><td>Saran opsional</td><td><code>coaching.respond</code></td></tr><tr><td>17</td><td>settings</td><td>Pengaturan</td><td>Settings</td><td><code>SettingsScreen.tsx</code></td><td>header</td><td>Bahasa, reminder, Space, top-up, disconnect, logout</td><td><code>settings.update</code></td></tr><tr><td>18</td><td>wellbeing</td><td>Cek kondisi keuangan</td><td>Well-being check-in</td><td><code>WellbeingScreen.tsx</code></td><td>header</td><td>Cek perasaan tanpa skor</td><td><code>wellbeing.checkin</code></td></tr><tr><td>+</td><td>spaces</td><td>Space</td><td>Spaces</td><td><code>SpacesScreen.tsx</code></td><td>header</td><td>Buat, pilih, undang, keluarkan</td><td>API Space</td></tr><tr><td>+</td><td>join</td><td>Gabung</td><td>Join</td><td><code>JoinScreen.tsx</code>, <code>app/join.tsx</code></td><td>tanpa</td><td>Terima undangan</td><td>API Space</td></tr><tr><td>+</td><td>topup</td><td>Top-up</td><td>Top-up</td><td><code>app/topup.tsx</code></td><td>tanpa</td><td>Top-up kredit (Web saja)</td><td>API top-up</td></tr><tr><td>+</td><td>statement</td><td>Impor mutasi rekening</td><td>Statement import</td><td><code>StatementImport.tsx</code></td><td>Beranda</td><td>Preview dan konfirmasi</td><td><code>statement.import</code></td></tr></tbody></table></div>
+<p>Bottom nav tampil di semua layar kecuali Selamat datang, Persiapan awal, dan Tinjau struk. Tab aktif: Ambil struk untuk <code>receipt</code>, <code>expense</code>, <code>inbox</code>, <code>receiptReview</code>; Arus kas untuk <code>plans</code>, <code>bill</code>, <code>goal</code>, <code>coaching</code>; sisanya Beranda.</p>
+<h3 id="9-2-route">9.2 Route<a class="anchor" href="#9-2-route" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Route</th><th scope="col">Owner</th><th scope="col">Isi</th></tr></thead><tbody><tr><td><code>/</code> dan <code>/id</code></td><td>Next.js</td><td>Marketing site EN dan ID</td></tr><tr><td><code>/rn</code></td><td>Ekspor Expo Web yang disajikan Next.js dari origin yang sama</td><td>Aplikasi terhubung</td></tr><tr><td><code>/demo</code></td><td>Expo Router</td><td>Satu UI dalam mode preview in-memory, fixture lokal, atau terhubung</td></tr><tr><td><code>/join</code></td><td>Expo Router</td><td>Terima undangan Space</td></tr><tr><td><code>/space</code></td><td>Expo Router</td><td>Space</td></tr><tr><td><code>/topup</code></td><td>Expo Router (Web)</td><td>Top-up kredit</td></tr><tr><td><code>/privacy</code> dan halaman legal</td><td>Next.js</td><td>Privacy notice dua bahasa</td></tr><tr><td><code>/admin</code></td><td>Next.js</td><td>Operator. Non-admin mendapat 404.</td></tr></tbody></table></div>
+<h3 id="9-3-state-wajib-per-layar">9.3 State wajib per layar<a class="anchor" href="#9-3-state-wajib-per-layar" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Setiap layar yang memuat data harus punya state berikut. State ini sudah diuji untuk fixture lokal di APP-07 dan wajib diuji ulang pada jalur terhubung yang diiklankan.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">State</th><th scope="col">Perilaku</th></tr></thead><tbody><tr><td>Loading</td><td>Skeleton atau indikator, tanpa angka nol palsu</td></tr><tr><td>Empty</td><td>Penjelasan dan aksi berikutnya, misalnya kotak masuk kosong mengarahkan ke Ambil struk</td></tr><tr><td>Error saat load pertama</td><td>"tidak tersedia" dan Coba lagi</td></tr><tr><td>Stale</td><td>Angka lama dengan penanda "belum terbaru" dan waktu terakhir diperiksa</td></tr><tr><td>Offline</td><td>Indikator offline, write ditahan sebagai pending</td></tr><tr><td>Pending</td><td>Write menunggu konfirmasi dengan operation key asli</td></tr><tr><td>Ditolak</td><td>Pesan error code yang bisa dipahami, misalnya saldo tidak cukup</td></tr><tr><td>Permission ditolak</td><td>Pesan spesifik dan Buka pengaturan jika ditolak permanen</td></tr></tbody></table></div>
+<hr>
+<h2 id="10-kebutuhan-fungsional">10. Kebutuhan fungsional<a class="anchor" href="#10-kebutuhan-fungsional" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>Kode F1 sampai F8 mengikuti PRD Inggris agar traceability tetap sama. Setiap butir aturan diberi kode <code>F&lt;n&gt;.&lt;m&gt;</code> supaya bisa dirujuk dari user story dan uji.</p>
+<h3 id="f1-hubungkan-sheet-atau-buka-ulang-workspace">F1. Hubungkan Sheet atau buka ulang workspace<a class="anchor" href="#f1-hubungkan-sheet-atau-buka-ulang-workspace" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F1.1</td><td>Saldo pribadi hanya tampil di aplikasi. Situs publik zippp.link menjelaskan ZIPPP dan menautkan ke aplikasi, tanpa saldo pribadi.</td></tr><tr><td>F1.2</td><td>Di Web, server mengautentikasi sesi lewat cookie <code>zippp_sid</code> terenkripsi AES-256-GCM dan httpOnly. Klien bertanya ke <code>/api/auth/me</code> sebelum merender workspace.</td></tr><tr><td>F1.3</td><td>Di Android, aplikasi membuka system browser. Redirect kembali diikat ke perangkat yang memulai login lewat one-time handoff dengan <em>verifier</em>.</td></tr><tr><td>F1.4</td><td>Scope OAuth: <code>spreadsheets</code>, <code>drive.file</code>, <code>userinfo.email</code>. Tidak ada Gmail. <code>access_type=offline</code>, <em>refresh token</em> wajib.</td></tr><tr><td>F1.5</td><td><code>state</code> OAuth disimpan di cookie httpOnly berumur pendek. State tidak valid, consent tidak lengkap, atau identitas tidak terverifikasi tidak menyimpan kredensial dan tidak membuat sesi.</td></tr><tr><td>F1.6</td><td>Hanya workbook kompatibel milik pengguna yang didaftar. Pengguna memilih satu atau membuat baru secara eksplisit.</td></tr><tr><td>F1.7</td><td>Menyambung tidak pernah mengganti atau menulis ulang workbook yang sudah ada. Sambung ulang workbook lama mempertahankan tab dan mapping yang dikenal.</td></tr><tr><td>F1.8</td><td>Pembuatan workbook memakai klaim <em>create-once</em> yang durable. Request bersamaan, atau request yang hasilnya tidak pasti, dengan judul sama tidak membuat workbook kedua. Retry hanya mengembalikan koneksi yang cocok.</td></tr><tr><td>F1.9</td><td>Pengguna pertama menamai akun bank, e-wallet, tunai, atau tabungan dan memasukkan saldo awal. Pengguna lama melihat catatan terkonfirmasi.</td></tr><tr><td>F1.10</td><td>Consent ditolak, penyimpanan tidak tersedia, atau ledger mati ditampilkan sebagai masalah. Saldo contoh tidak pernah menggantikan.</td></tr></tbody></table></div>
+<h3 id="f2-catat-manual-dan-pahami-hasilnya">F2. Catat manual dan pahami hasilnya<a class="anchor" href="#f2-catat-manual-dan-pahami-hasilnya" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F2.1</td><td>Jumlah harus bilangan bulat aman (<em>safe integer</em>) rupiah, minimal 1, maksimal 1.000.000.000.000.</td></tr><tr><td>F2.2</td><td>Deskripsi wajib, maksimal 200 karakter setelah dipangkas. Kategori opsional.</td></tr><tr><td>F2.3</td><td>Tanggal berformat <code>YYYY-MM-DD</code> dan harus tanggal yang valid.</td></tr><tr><td>F2.4</td><td>Akun harus ada di ledger pengguna. Jika tidak, <code>ACCOUNT_NOT_FOUND</code> (404).</td></tr><tr><td>F2.5</td><td>Pengeluaran mengurangi saldo akun terpilih dan dihitung sebagai pengeluaran pada tanggal entri.</td></tr><tr><td>F2.6</td><td>Pemasukan menambah saldo akun penerima tanpa mengubah total pengeluaran.</td></tr><tr><td>F2.7</td><td>Batal tidak menyentuh Sheet.</td></tr><tr><td>F2.8</td><td>Setelah reload, Beranda dan Detail transaksi sama dengan Sheet.</td></tr><tr><td>F2.9</td><td>Teks pengguna ditulis sebagai nilai RAW, sehingga deskripsi yang diawali <code>=</code> tetap teks dan tidak menjadi rumus.</td></tr><tr><td>F2.10</td><td>Jika belum ada akun, arahkan pengguna ke Persiapan awal.</td></tr><tr><td>F2.11</td><td>Beranda bisa menyembunyikan angka pengeluaran mingguan dan saldo harian secara terpisah.</td></tr></tbody></table></div>
+<h3 id="f3-tangkap-sekarang-tinjau-nanti">F3. Tangkap sekarang, tinjau nanti<a class="anchor" href="#f3-tangkap-sekarang-tinjau-nanti" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F3.1</td><td>Kamera tidak tersedia: tawarkan catat manual.</td></tr><tr><td>F3.2</td><td>Izin kamera ditolak permanen: pesan spesifik dan Buka pengaturan, jalur galeri tetap berfungsi.</td></tr><tr><td>F3.3</td><td>Aplikasi terhubung menyimpan foto di Drive pengguna dan menyimpan referensi <code>drive:&lt;fileId&gt;</code> di baris Receipts. Gambar tidak disimpan di server ZIPPP.</td></tr><tr><td>F3.4</td><td>Metadata gambar yang sensitif dihapus sebelum upload.</td></tr><tr><td>F3.5</td><td>Pengeluaran tidak berubah saat foto tiba. Status struk <code>pending</code>.</td></tr><tr><td>F3.6</td><td>Jumlah, pedagang, dan tanggal yang tidak diketahui dibiarkan kosong. Mock extraction di fixture lokal diberi label.</td></tr><tr><td>F3.7</td><td>Pengguna memeriksa kolom dan akun, lalu memilih Setujui sebagai pengeluaran, Simpan untuk nanti, atau Buang struk.</td></tr><tr><td>F3.8</td><td>Setujui &amp; berikutnya membuka struk berikutnya, yang tetap butuh approval-nya sendiri.</td></tr><tr><td>F3.9</td><td>Response hilang: pakai ulang Upload ID dan approval key asli. Hasil akhirnya satu foto dan satu pengeluaran.</td></tr><tr><td>F3.10</td><td>Struk yang disetujui menyimpan <code>transactionId</code>. Transaksi menyimpan <code>receiptId</code>.</td></tr></tbody></table></div>
+<h3 id="f4-pilih-baris-mutasi-yang-diimpor">F4. Pilih baris mutasi yang diimpor<a class="anchor" href="#f4-pilih-baris-mutasi-yang-diimpor" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F4.1</td><td>Terima CSV atau XLSX maksimal 256 KiB dan 100 baris. PDF bank tidak didukung.</td></tr><tr><td>F4.2</td><td>Setiap baris butuh tanggal, deskripsi, dan jumlah bertanda dalam rupiah bulat.</td></tr><tr><td>F4.3</td><td>Preview menandai baris tidak valid dan duplikat sebelum menulis apa pun.</td></tr><tr><td>F4.4</td><td>Saat konfirmasi, server memeriksa ulang kecocokan rekening, tanggal, arah, jumlah, dan deskripsi ternormalisasi (<code>statementKey</code>).</td></tr><tr><td>F4.5</td><td>Preview kedaluwarsa: <code>STATEMENT_REVIEW_EXPIRED</code> (409). Baris terpilih kini duplikat: <code>STATEMENT_DUPLICATES_CHANGED</code> (409). Pilihan tidak valid: <code>STATEMENT_INVALID_SELECTION</code> (400).</td></tr><tr><td>F4.6</td><td>Impor mutasi yang sama dua kali tidak pernah mencatat baris yang sama dua kali.</td></tr><tr><td>F4.7</td><td>Fitur ini dibatasi oleh entitlement tier (<code>canImportStatements</code>).</td></tr></tbody></table></div>
+<h3 id="f5-cari-koreksi-atau-batalkan">F5. Cari, koreksi, atau batalkan<a class="anchor" href="#f5-cari-koreksi-atau-batalkan" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F5.1</td><td>Tampilkan jumlah, tanggal, dan akun tersimpan sebelum pengguna mengubah.</td></tr><tr><td>F5.2</td><td>Koreksi memperbarui entri yang memenuhi syarat di tempat.</td></tr><tr><td>F5.3</td><td>Pindah akun mengembalikan saldo akun lama dan mendebit akun baru. Total pengeluaran mengikuti jumlah baru.</td></tr><tr><td>F5.4</td><td>Batalkan membalik efek entri setelah konfirmasi.</td></tr><tr><td>F5.5</td><td>Transfer menampilkan dua akun.</td></tr><tr><td>F5.6</td><td>Setiap transaksi membawa <code>version</code>. Perubahan dari versi stale ditolak, klien melakukan refresh lalu mencoba lagi.</td></tr><tr><td>F5.7</td><td>Pencarian tanpa hasil menawarkan hapus saringan. Entri yang sudah tidak ada menautkan kembali ke Aktivitas.</td></tr></tbody></table></div>
+<h3 id="f6-pindahkan-uang-menabung-dan-bayar-tagihan">F6. Pindahkan uang, menabung, dan bayar tagihan<a class="anchor" href="#f6-pindahkan-uang-menabung-dan-bayar-tagihan" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F6.1</td><td>Transfer butuh dua akun berbeda dan jumlah. Ditolak jika saldo asal tidak cukup (<code>INSUFFICIENT_BALANCE</code>, 409). Total dana dan pengeluaran tetap.</td></tr><tr><td>F6.2</td><td>Target tabungan punya nama dan target. Kontribusi memindahkan uang dari akun non-tabungan ke akun tabungan target. Bukan pengeluaran, bukan pemasukan.</td></tr><tr><td>F6.3</td><td>Tagihan menyimpan judul, jumlah, jatuh tempo, berulang, reminder. Menjadwalkan hanya mengubah forecast.</td></tr><tr><td>F6.4</td><td>Tandai lunas meminta akun dan konfirmasi, mencatat satu pengeluaran, dan untuk tagihan bulanan menjadwalkan kemunculan berikutnya sekali (<code>nextBillId</code>).</td></tr><tr><td>F6.5</td><td>Edit tagihan berdasarkan versi lama ditolak.</td></tr><tr><td>F6.6</td><td>Hari mulai siklus 1 sampai 28 (<code>MAX_CYCLE_DAY</code>).</td></tr></tbody></table></div>
+<h3 id="f7-preferensi-berbagi-dan-billing">F7. Preferensi, berbagi, dan billing<a class="anchor" href="#f7-preferensi-berbagi-dan-billing" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F7.1</td><td>Bahasa EN atau ID tersimpan di tab Settings.</td></tr><tr><td>F7.2</td><td>Panduan bersifat opsional. Respons hanya <code>helpful</code> atau <code>skip</code>. Ditolak jika panduan mati (<code>COACHING_DISABLED</code>). Tidak ada skor keuangan.</td></tr><tr><td>F7.3</td><td>Cek kondisi keuangan hanya <code>steady</code> atau <code>concern</code>, disimpan di tab Journal, tidak mengubah catatan keuangan.</td></tr><tr><td>F7.4</td><td>Reminder Android butuh izin (Android 13+), bisa dimatikan, dijadwalkan lokal pukul 09.00 sehari sebelum jatuh tempo atau pada hari jatuh tempo. Web menjelaskan bahwa reminder tidak tersedia. Tidak ada push server. Tidak ada pengambilan isi notifikasi.</td></tr><tr><td>F7.5</td><td>Space: owner membuat Space, mengundang <em>mate</em>. Penerima yang sudah login menerima lewat Gabung. Peran <code>owner</code> atau <code>member</code>.</td></tr><tr><td>F7.6</td><td>Server memeriksa keanggotaan dan peran pada setiap aksi Space, termasuk mengeluarkan anggota, keluar, dan mengubah aset atau target bersama.</td></tr><tr><td>F7.7</td><td>Undangan bukan akses ke transaksi atau Drive orang lain. Aset dan target Space disimpan sebagai catatan server terpisah, bukan Sheet bersama.</td></tr><tr><td>F7.8</td><td>Top-up hanya di Web memakai alur order server yang ada. Pembatalan atau pembayaran belum terkonfirmasi bukan grant kredit. Native tidak punya checkout.</td></tr></tbody></table></div>
+<h3 id="f8-pergi-dengan-aman">F8. Pergi dengan aman<a class="anchor" href="#f8-pergi-dengan-aman" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F8.1</td><td>Disconnect di Pengaturan melepas Sheet terpilih. Baris dan foto tetap di Drive pengguna.</td></tr><tr><td>F8.2</td><td>Logout mengakhiri sesi, akun dan berkas tetap ada.</td></tr><tr><td>F8.3</td><td>Saat kembali, minta login atau sambung ulang sesuai kebutuhan.</td></tr><tr><td>F8.4</td><td>Sediakan instruksi terpisah untuk penghapusan akun dan support. Pencabutan izin Google diarahkan ke <code>myaccount.google.com/permissions</code>.</td></tr><tr><td>F8.5</td><td>Pengguna berikutnya tidak pernah melihat total, preview mutasi, atau pending write milik pengguna sebelumnya.</td></tr><tr><td>F8.6</td><td>Pencabutan perangkat (<code>/api/auth/device/revoke</code>) membuat kredensial perangkat itu ditolak, dan pemulihan perangkat tidak menampilkan workspace untuk kredensial yang ditolak.</td></tr></tbody></table></div>
+<h3 id="f9-admin-dan-operator">F9. Admin dan operator<a class="anchor" href="#f9-admin-dan-operator" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Aturan</th></tr></thead><tbody><tr><td>F9.1</td><td>Semua route <code>/api/admin/*</code> dan <code>/admin</code> mengembalikan 404 untuk non-admin, termasuk pengguna yang belum login.</td></tr><tr><td>F9.2</td><td>Grant kredit manual idempoten per key. Grant dengan alasan menulis pemberitahuan sekali tampil dan mengirim email. Email yang gagal tidak memblokir grant.</td></tr><tr><td>F9.3</td><td>Undangan eksklusif: admin menambah email, server membuat link unik <code>/?invite=&lt;kode&gt;</code> yang diklaim sekali oleh akun Google yang cocok.</td></tr><tr><td>F9.4</td><td>Operator tidak punya akses baca ke Sheet atau Drive pengguna.</td></tr></tbody></table></div>
+<hr>
+<h2 id="11-user-stories-lengkap">11. User stories lengkap<a class="anchor" href="#11-user-stories-lengkap" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>Format: <em>Sebagai &lt;peran&gt;, saya ingin &lt;kemampuan&gt;, supaya &lt;manfaat&gt;.</em> Acceptance criteria ditulis dengan pola Given, When, Then. Prioritas: <strong>P0</strong> wajib untuk beta Web, <strong>P1</strong> ikut jika sudah teruji di channel-nya, <strong>P2</strong> setelah rilis pertama.</p>
+<p>Enam story utama dari PRD Inggris (S1 sampai S6) dipertahankan sebagai uji gate dan dipetakan ke ID baru.</p>
+<h3 id="epic-e1-akses-dan-akun">Epic E1. Akses dan akun<a class="anchor" href="#epic-e1-akses-dan-akun" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-01 Login dengan Google (P0)</strong> Sebagai pengguna baru, saya ingin login dengan akun Google, supaya tidak perlu membuat password baru.</p>
+<ul><li><strong>Given</strong> saya belum login, <strong>when</strong> saya menekan "Atur keuanganku" dan menyetujui scope, <strong>then</strong> saya kembali ke aplikasi dalam keadaan sudah login.</li><li><strong>Given</strong> saya menolak consent, <strong>then</strong> saya tetap di layar login dengan pesan jelas dan tidak melihat data contoh.</li><li><strong>Given</strong> consent tidak lengkap (tanpa <em>refresh token</em>), <strong>then</strong> tidak ada kredensial disimpan dan tidak ada sesi dibuat.</li><li>Rujukan: F1.2, F1.4, F1.5, F1.10.</li></ul>
+<p><strong>US-02 Tetap login saat membuka ulang (P0)</strong> Sebagai pengguna lama, saya ingin aplikasi mengingat sesi saya, supaya tidak harus login setiap kali.</p>
+<ul><li><strong>Given</strong> saya pernah login di browser ini, <strong>when</strong> saya membuka <code>/rn</code>, <strong>then</strong> aplikasi memeriksa <code>/api/auth/me</code> dan langsung membuka Beranda.</li><li><strong>Given</strong> cookie sesi tidak ada atau tidak valid, <strong>then</strong> saya diarahkan ke layar login.</li></ul>
+<p><strong>US-03 Login dari Android tanpa kode pairing (P1)</strong> Sebagai pengguna Android, saya ingin login lewat system browser lalu kembali ke aplikasi, supaya alur login sama mudahnya dengan Web.</p>
+<ul><li><strong>Given</strong> saya menekan login di aplikasi, <strong>then</strong> Chrome terbuka ke consent screen Google.</li><li><strong>When</strong> consent selesai, <strong>then</strong> aplikasi menerima one-time handoff yang hanya berlaku untuk perangkat yang memulai.</li><li>Handoff yang dipakai ulang atau dari perangkat lain ditolak.</li></ul>
+<p><strong>US-04 Logout (P0)</strong> Sebagai pengguna, saya ingin logout, supaya orang lain di perangkat ini tidak bisa melihat keuangan saya.</p>
+<ul><li><strong>When</strong> saya menekan Keluar (logout), <strong>then</strong> sesi berakhir, cache dan preview saya dibersihkan, dan Sheet serta foto saya tetap ada.</li></ul>
+<p><strong>US-05 Cabut perangkat (P1)</strong> Sebagai pengguna dengan beberapa perangkat, saya ingin mencabut perangkat yang hilang, supaya perangkat itu tidak bisa lagi membaca ledger saya.</p>
+<ul><li><strong>Given</strong> perangkat sudah dicabut, <strong>when</strong> perangkat itu mencoba memulihkan sesi, <strong>then</strong> ditolak dan tidak ada workspace yang tampil.</li></ul>
+<h3 id="epic-e2-persiapan-workbook">Epic E2. Persiapan workbook<a class="anchor" href="#epic-e2-persiapan-workbook" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-06 Buat workbook baru secara eksplisit (P0, S1)</strong> Sebagai pengguna pertama kali, saya ingin membuat Sheet baru dengan satu tombol, supaya saya bisa mulai tanpa membangun spreadsheet.</p>
+<ul><li><strong>Given</strong> belum ada workbook tersambung, <strong>when</strong> saya mengonfirmasi Buat, <strong>then</strong> satu workbook dengan tab Accounts, Transactions, Bills, Receipts, Settings, Journal, dan <code>_zippp_ops</code> dibuat di Drive saya.</li><li><strong>When</strong> saya mereload, <strong>then</strong> workbook yang sama terbuka, tanpa workbook duplikat dan tanpa baris contoh.</li><li><strong>Given</strong> response request create hilang, <strong>when</strong> saya mencoba lagi, <strong>then</strong> sistem menemukan workbook yang baru dibuat dan tidak membuat yang kedua.</li></ul>
+<p><strong>US-07 Pilih workbook yang sudah saya punya (P0)</strong> Sebagai pengguna yang pernah memakai ZIPPP, saya ingin menyambung ulang Sheet lama, supaya catatan lama saya tetap dipakai.</p>
+<ul><li>Daftar hanya berisi workbook kompatibel milik saya.</li><li>Menyambung tidak mengubah baris Google yang sudah ada dan mempertahankan tab My spending serta mapping yang dikenal.</li></ul>
+<p><strong>US-08 Buat akun pertama dengan saldo awal (P0)</strong> Sebagai pengguna baru, saya ingin menambahkan Tunai dengan saldo Rp100.000, supaya Beranda langsung menunjukkan posisi saya.</p>
+<ul><li><strong>Given</strong> workbook tersambung tanpa akun, <strong>when</strong> saya mengisi nama, jenis (bank, e-wallet, tunai, tabungan), dan saldo, <strong>then</strong> akun tercatat dan saya masuk Beranda.</li></ul>
+<p><strong>US-09 Buka Sheet saya di Google (P1)</strong> Sebagai pengguna, saya ingin membuka Sheet saya langsung dari aplikasi, supaya saya tahu catatan saya ada di luar ZIPPP.</p>
+<ul><li>Tautan membuka workbook yang tersambung di Google Sheets.</li></ul>
+<h3 id="epic-e3-beranda-dan-pemantauan">Epic E3. Beranda dan pemantauan<a class="anchor" href="#epic-e3-beranda-dan-pemantauan" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-10 Lihat posisi uang hari ini (P0)</strong> Sebagai pengguna, saya ingin melihat pengeluaran hari ini, saldo akun harian, dan aktivitas terbaru, supaya tahu posisi saya dalam sekali lihat.</p>
+<ul><li>Angka di Beranda sama dengan Sheet setelah reload.</li><li>Gagal load pertama menampilkan "tidak tersedia" dan Coba lagi, bukan nol.</li></ul>
+<p><strong>US-11 Sembunyikan angka (P1)</strong> Sebagai pengguna yang membuka aplikasi di tempat umum, saya ingin menyembunyikan angka mingguan dan saldo harian secara terpisah, supaya orang di sebelah tidak melihat.</p>
+<ul><li>Masing-masing tombol tampil atau sembunyi bekerja sendiri dan punya accessible name yang bisa dibaca screen reader.</li></ul>
+<p><strong>US-12 Lihat rincian pengeluaran (P1)</strong> Sebagai pengguna, saya ingin melihat rincian pengeluaran per kategori dan periode, supaya tahu uang saya paling banyak ke mana.</p>
+<ul><li>Dari Detail pengeluaran saya bisa membuka transaksi tersimpan.</li></ul>
+<p><strong>US-13 Tahu data sudah stale (P0)</strong> Sebagai pengguna, saya ingin tahu jika angka belum terbaru, supaya tidak mengambil keputusan dari data lama.</p>
+<ul><li><strong>Given</strong> load berikutnya gagal, <strong>then</strong> angka lama tetap tampil dengan penanda belum terbaru dan waktu terakhir diperiksa.</li></ul>
+<h3 id="epic-e4-pencatatan-manual">Epic E4. Pencatatan manual<a class="anchor" href="#epic-e4-pencatatan-manual" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-14 Catat pengeluaran tanpa struk (P0, S2)</strong> Sebagai pembayar tunai, saya ingin mencatat makan siang secara manual, supaya saldo saya sesuai dengan yang saya bayar.</p>
+<ul><li><strong>Given</strong> Tunai Rp100.000, <strong>when</strong> saya menyimpan pengeluaran Rp20.000, <strong>then</strong> setelah reload Tunai Rp80.000 dan Aktivitas berisi satu pengeluaran.</li><li><strong>When</strong> saya membatalkan sebelum menyimpan, <strong>then</strong> saldo dan Aktivitas tidak berubah.</li><li><strong>When</strong> saya mencoba menyimpan Rp0, <strong>then</strong> formulir tetap terbuka dengan pesan validasi.</li></ul>
+<p><strong>US-15 Catat pemasukan (P0)</strong> Sebagai pengguna, saya ingin mencatat pemasukan Rp10.000, supaya saldo bertambah tanpa mengubah total pengeluaran.</p>
+<ul><li><strong>Given</strong> Tunai Rp80.000, <strong>when</strong> saya mencatat pemasukan Rp10.000, <strong>then</strong> Tunai Rp90.000 dan pengeluaran tidak berubah.</li></ul>
+<p><strong>US-16 Deskripsi aman dari rumus (P0)</strong> Sebagai pengguna, saya ingin deskripsi seperti "=SUM" tersimpan sebagai teks, supaya Sheet saya tidak menjalankan rumus yang tidak saya maksud.</p>
+<ul><li>Nilai ditulis RAW dan tampil persis di Sheet.</li></ul>
+<p><strong>US-17 Kategori opsional (P1)</strong> Sebagai pengguna yang terburu-buru, saya ingin bisa melewati kategori, supaya pencatatan tetap cepat.</p>
+<ul><li>Transaksi tanpa kategori tampil sebagai Tanpa kategori.</li></ul>
+<h3 id="epic-e5-struk">Epic E5. Struk<a class="anchor" href="#epic-e5-struk" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-18 Potret struk dan simpan ponsel (P0, S3)</strong> Sebagai orang di kasir, saya ingin memotret struk lalu menyimpan ponsel, supaya tidak harus menyetujui jumlah yang belum saya baca.</p>
+<ul><li><strong>When</strong> saya memotret, <strong>then</strong> satu foto tersimpan di Drive saya dan struk pending muncul di Kotak masuk struk.</li><li>Saldo tidak berubah.</li></ul>
+<p><strong>US-19 Pilih foto dari galeri (P1)</strong> Sebagai pengguna, saya ingin memilih foto struk yang sudah ada, supaya struk lama juga bisa dicatat.</p>
+<ul><li>Jalur galeri tetap berfungsi walaupun izin kamera ditolak.</li></ul>
+<p><strong>US-20 Tinjau dan setujui struk (P0, S3)</strong> Sebagai pengguna, saya ingin mengoreksi jumlah, pedagang, tanggal, dan akun lalu menyetujui, supaya pengeluaran tercatat benar.</p>
+<ul><li>Kolom yang tidak diketahui kosong.</li><li><strong>When</strong> saya menyetujui sekali lalu request yang sama dikirim ulang, <strong>then</strong> hasilnya satu foto dan satu pengeluaran.</li></ul>
+<p><strong>US-21 Simpan struk untuk nanti (P0)</strong> Sebagai pengguna yang tidak bisa membaca struk sekarang, saya ingin menyimpannya sebagai draf, supaya bisa dilanjutkan nanti.</p>
+<ul><li>Struk kembali ke kotak masuk dengan isian yang sudah saya ketik, tanpa pengeluaran.</li></ul>
+<p><strong>US-22 Buang struk (P0)</strong> Sebagai pengguna, saya ingin membuang struk yang salah foto, supaya kotak masuk bersih.</p>
+<ul><li>Struk keluar dari antrean review dan tidak menghasilkan pengeluaran.</li></ul>
+<p><strong>US-23 Setujui dan lanjut ke berikutnya (P1)</strong> Sebagai pengguna dengan banyak struk, saya ingin langsung pindah ke struk berikutnya setelah menyetujui, supaya review cepat.</p>
+<ul><li>Struk berikutnya terbuka dan tetap butuh approval-nya sendiri.</li></ul>
+<p><strong>US-24 Kamera ditolak (P0)</strong> Sebagai pengguna yang pernah menolak izin kamera, saya ingin tahu cara menyalakannya, supaya bisa memotret struk.</p>
+<ul><li>Ditolak permanen: pesan "Akses kamera untuk ZIPPP mati. Nyalakan di pengaturan ponsel untuk memotret struk." dan tombol Buka pengaturan.</li><li>Kamera tidak tersedia: arahkan ke catat manual.</li></ul>
+<p><strong>US-25 Lihat foto struk dari transaksi (P2)</strong> Sebagai pengguna, saya ingin membuka foto struk dari detail transaksi, supaya punya bukti.</p>
+<ul><li>Transaksi dengan <code>receiptId</code> menautkan ke file Drive.</li></ul>
+<h3 id="epic-e6-mutasi-rekening">Epic E6. Mutasi rekening<a class="anchor" href="#epic-e6-mutasi-rekening" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-26 Impor baris yang belum tercatat (P0, S4)</strong> Sebagai pemegang mutasi rekening, saya ingin melihat baris mana yang sudah tercatat, supaya hanya mengimpor sisanya.</p>
+<ul><li><strong>Given</strong> berkas berisi satu baris yang cocok dan satu baris baru, <strong>when</strong> saya mengimpor baris baru, <strong>then</strong> satu transaksi tercatat.</li><li><strong>When</strong> saya membuka preview berkas yang sama lagi, <strong>then</strong> kedua baris tidak bisa diimpor ulang.</li></ul>
+<p><strong>US-27 Tahu baris yang tidak valid (P0)</strong> Sebagai pengguna, saya ingin baris yang salah format ditandai sebelum impor, supaya saya tahu apa yang dilewati.</p>
+<ul><li>Baris tanpa tanggal, deskripsi, atau jumlah bulat ditandai tidak valid dan tidak bisa dipilih.</li></ul>
+<p><strong>US-28 Preview kedaluwarsa (P0)</strong> Sebagai pengguna yang meninggalkan preview terlalu lama, saya ingin diminta meninjau ulang, supaya tidak mengimpor data stale.</p>
+<ul><li>Server mengembalikan <code>STATEMENT_REVIEW_EXPIRED</code> dan klien membuka ulang preview.</li></ul>
+<p><strong>US-29 Batas berkas (P0)</strong> Sebagai pengguna, saya ingin tahu batas ukuran berkas, supaya tidak bingung saat ditolak.</p>
+<ul><li>Berkas di atas 256 KiB atau 100 baris ditolak dengan pesan. PDF tidak diterima.</li></ul>
+<h3 id="epic-e7-aktivitas-dan-koreksi">Epic E7. Aktivitas dan koreksi<a class="anchor" href="#epic-e7-aktivitas-dan-koreksi" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-30 Cari dan saring aktivitas (P0)</strong> Sebagai pengguna, saya ingin mencari teks dan menyaring jenis transaksi, supaya cepat menemukan entri.</p>
+<ul><li>Tanpa hasil: tombol Hapus saringan.</li></ul>
+<p><strong>US-31 Perbaiki akun yang salah pilih (P0, S5)</strong> Sebagai pengguna lama, saya ingin memindahkan makan siang dari e-wallet ke Tunai, supaya saldo keduanya masuk akal.</p>
+<ul><li>Saldo e-wallet dikembalikan, Tunai didebit, total pengeluaran tetap.</li></ul>
+<p><strong>US-32 Ubah jumlah (P0)</strong> Sebagai pengguna, saya ingin mengubah pengeluaran Rp20.000 menjadi Rp18.000, supaya sesuai struk.</p>
+<ul><li><strong>Given</strong> Tunai Rp85.000 setelah transfer, <strong>when</strong> saya mengoreksi, <strong>then</strong> Tunai Rp87.000 dan pengeluaran tercatat Rp18.000.</li></ul>
+<p><strong>US-33 Batalkan transaksi (P0)</strong> Sebagai pengguna, saya ingin membatalkan entri yang salah dengan konfirmasi, supaya efeknya hilang.</p>
+<ul><li>Efek entri dibalik setelah konfirmasi. Tanpa konfirmasi tidak ada perubahan.</li></ul>
+<p><strong>US-34 Tolak perubahan stale (P0)</strong> Sebagai pengguna dengan dua perangkat, saya ingin perubahan dari versi lama ditolak, supaya perubahan terbaru tidak tertimpa.</p>
+<ul><li>Versi tidak cocok: klien melakukan refresh lalu menawarkan coba lagi.</li></ul>
+<h3 id="epic-e8-akun-dan-transfer">Epic E8. Akun dan transfer<a class="anchor" href="#epic-e8-akun-dan-transfer" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-35 Tambah akun (P1)</strong> Sebagai pengguna, saya ingin menambah e-wallet baru, supaya semua tempat uang tercatat.</p>
+<ul><li>Akun baru tampil di Akun &amp; saldo dan di account picker.</li></ul>
+<p><strong>US-36 Transfer antarakun (P1)</strong> Sebagai pengguna, saya ingin memindahkan uang dari bank ke e-wallet, supaya saldo keduanya benar.</p>
+<ul><li>Akun asal dan tujuan harus berbeda. Saldo asal tidak cukup ditolak. Total dana dan pengeluaran tetap.</li></ul>
+<h3 id="epic-e9-arus-kas-dan-tagihan">Epic E9. Arus kas dan tagihan<a class="anchor" href="#epic-e9-arus-kas-dan-tagihan" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-37 Atur hari gajian (P1)</strong> Sebagai karyawan bergaji tanggal 25, saya ingin siklus dimulai tanggal 25, supaya arus kas mengikuti gaji saya.</p>
+<ul><li>Hari 1 sampai 28 diterima, di luar itu ditolak.</li></ul>
+<p><strong>US-38 Tambah tagihan (P1)</strong> Sebagai pengguna, saya ingin menambah tagihan listrik bulanan, supaya tahu uang yang sudah terpakai nanti.</p>
+<ul><li>Tagihan muncul di Arus kas sebagai forecast, tanpa transaksi.</li></ul>
+<p><strong>US-39 Ubah tagihan yang belum lunas (P1)</strong> Sebagai pengguna, saya ingin mengubah jumlah tagihan, supaya forecast tepat.</p>
+<ul><li>Forecast berubah, tidak ada transaksi. Edit dari versi lama ditolak.</li></ul>
+<p><strong>US-40 Tandai tagihan lunas (P1)</strong> Sebagai pengguna, saya ingin menandai listrik lunas dari rekening bank, supaya pengeluaran tercatat sekali.</p>
+<ul><li>Satu pengeluaran tercatat dari akun terpilih. Tagihan bulanan menjadwalkan bulan berikutnya sekali.</li></ul>
+<p><strong>US-41 Reminder tagihan di Android (P1)</strong> Sebagai pengguna Android, saya ingin diingatkan sehari sebelum jatuh tempo, supaya tidak telat bayar.</p>
+<ul><li>Izin diminta saat saya menyalakan reminder. Ditolak dijelaskan. Reminder dijadwalkan pukul 09.00 dan batal saat dimatikan.</li></ul>
+<p><strong>US-42 Penjelasan reminder di Web (P1)</strong> Sebagai pengguna Web, saya ingin tahu reminder tidak tersedia, supaya tidak mengira akan diingatkan.</p>
+<h3 id="epic-e10-tabungan">Epic E10. Tabungan<a class="anchor" href="#epic-e10-tabungan" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-43 Buat target tabungan (P1)</strong> Sebagai pengguna, saya ingin memberi nama dan target tabungan, supaya punya tujuan.</p>
+<p><strong>US-44 Sisihkan uang ke tabungan (P1)</strong> Sebagai pengguna, saya ingin memindahkan Rp5.000 dari Tunai ke tabungan, supaya progres naik.</p>
+<ul><li>Tunai turun Rp5.000, tabungan naik Rp5.000, pengeluaran dan pemasukan tetap.</li></ul>
+<h3 id="epic-e11-pendampingan-dan-preferensi">Epic E11. Pendampingan dan preferensi<a class="anchor" href="#epic-e11-pendampingan-dan-preferensi" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-45 Ganti bahasa (P0)</strong> Sebagai pengguna, saya ingin memilih bahasa Indonesia atau Inggris, supaya nyaman membaca.</p>
+<ul><li>Semua teks berasal dari <code>wording.txt</code> dan berganti tanpa mereload data.</li></ul>
+<p><strong>US-46 Panduan opsional (P1)</strong> Sebagai pengguna, saya ingin menyalakan atau mematikan panduan, supaya tidak diganggu jika tidak mau.</p>
+<ul><li>Panduan mati: tidak ada saran. Respons hanya Membantu atau Lewati. Tidak ada skor.</li></ul>
+<p><strong>US-47 Cek kondisi keuangan (P1)</strong> Sebagai pengguna, saya ingin mencatat perasaan saya soal uang minggu ini, supaya bisa melihat polanya.</p>
+<ul><li>Jawaban tersimpan di Journal dan tidak mengubah catatan keuangan.</li></ul>
+<h3 id="epic-e12-space">Epic E12. Space<a class="anchor" href="#epic-e12-space" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-48 Buat Space (P1)</strong> Sebagai Rani, saya ingin membuat Space untuk rumah, supaya punya tempat aset dan target bersama.</p>
+<p><strong>US-49 Undang mate (P1)</strong> Sebagai owner Space, saya ingin mengundang Dimas, supaya ia bisa ikut mengelola aset bersama.</p>
+<ul><li>Undangan punya masa berlaku. Undangan tidak memberi akses ke transaksi pribadi.</li></ul>
+<p><strong>US-50 Terima undangan (P1)</strong> Sebagai Dimas, saya ingin menerima undangan setelah login, supaya bergabung ke Space Rani.</p>
+<ul><li>Belum login: diminta login dulu. Undangan kedaluwarsa ditolak.</li></ul>
+<p><strong>US-51 Keluarkan anggota atau keluar dari Space (P1)</strong> Sebagai owner, saya ingin mengeluarkan anggota. Sebagai anggota, saya ingin keluar dari Space.</p>
+<ul><li>Hanya owner yang bisa mengeluarkan. Server memeriksa peran di setiap aksi.</li></ul>
+<p><strong>US-52 Ubah aset dan target bersama (P1)</strong> Sebagai anggota, saya ingin memperbarui aset bersama, supaya semua anggota melihat angka yang sama.</p>
+<ul><li>Bukan anggota: ditolak.</li></ul>
+<h3 id="epic-e13-billing-web">Epic E13. Billing Web<a class="anchor" href="#epic-e13-billing-web" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-53 Lihat saldo kredit (P1)</strong> Sebagai pengguna Web, saya ingin melihat sisa kredit dan tanggal kedaluwarsa terdekat.</p>
+<p><strong>US-54 Top-up kredit (P1)</strong> Sebagai pengguna Web, saya ingin top-up kredit dengan nominal preset, supaya fitur berbayar tetap jalan.</p>
+<ul><li>Nominal di bawah minimum ditolak. Order batal tidak memberi kredit. Grant idempoten.</li></ul>
+<p><strong>US-55 Top-up dengan undangan khusus (P2)</strong> Sebagai pengguna undangan eksklusif, saya ingin minimum top-up lebih rendah sesuai undangan saya.</p>
+<h3 id="epic-e14-pergi">Epic E14. Pergi<a class="anchor" href="#epic-e14-pergi" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-56 Disconnect Sheet tanpa kehilangan data (P0, S6)</strong> Sebagai pemilik Sheet, saya ingin disconnect tanpa kehilangan baris atau foto.</p>
+<ul><li><strong>When</strong> saya disconnect, logout, dan pengguna lain login, <strong>then</strong> berkas asli tetap ada dan pengguna berikutnya tidak melihat catatan, preview, atau pending write saya.</li></ul>
+<p><strong>US-57 Minta penghapusan akun (P0)</strong> Sebagai pengguna, saya ingin tahu cara menghapus akun ZIPPP dan mencabut izin Google, supaya keluar sepenuhnya.</p>
+<h3 id="epic-e15-keandalan">Epic E15. Keandalan<a class="anchor" href="#epic-e15-keandalan" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-58 Response hilang tidak menggandakan uang (P0)</strong> Sebagai pengguna di jaringan buruk, saya ingin retry tidak mencatat transaksi kedua, supaya saldo tidak salah.</p>
+<ul><li>Pending write dikirim ulang dengan operation key yang sama, untuk pengguna dan workbook yang sama.</li></ul>
+<p><strong>US-59 Dua concurrent writer (P0)</strong> Sebagai pengguna yang membuka Web dan Android bersamaan, saya ingin kedua write tercatat tepat sekali.</p>
+<ul><li>Uji dua instans server: setiap perubahan terkonfirmasi bertahan tepat satu kali. Jika koordinasi lintas instans tidak aman, write ditolak.</li></ul>
+<p><strong>US-60 Ganti akun tanpa salah workbook (P0)</strong> Sebagai pengguna yang berganti akun Google, saya ingin pending write tidak terkirim ke workbook akun lain.</p>
+<p><strong>US-61 Edit langsung di Sheet (P1)</strong> Sebagai pengguna yang mengedit Sheet langsung, saya ingin aplikasi membaca perubahan yang didukung, atau memberi tahu baris yang tidak bisa dibaca.</p>
+<ul><li>Baris tidak terbaca memunculkan <code>LEDGER_UNREADABLE:&lt;tab&gt;:&lt;baris&gt;</code> dan aplikasi tidak menebak nilainya.</li></ul>
+<h3 id="epic-e16-aksesibilitas">Epic E16. Aksesibilitas<a class="anchor" href="#epic-e16-aksesibilitas" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-62 Pakai tanpa mouse (P0)</strong> Sebagai pengguna keyboard, saya ingin menyelesaikan perjalanan utama dengan Tab, Enter, dan Escape.</p>
+<ul><li>Fokus terlihat dengan focus ring <code>#34728F</code>.</li></ul>
+<p><strong>US-63 Pembaca layar (P0)</strong> Sebagai pengguna screen reader, saya ingin setiap kontrol punya nama dan setiap perubahan saldo diumumkan.</p>
+<p><strong>US-64 Gerak dikurangi (P1)</strong> Sebagai pengguna yang sensitif terhadap animasi, saya ingin animasi Lottie berhenti jika reduced motion aktif.</p>
+<p><strong>US-65 Jenis transaksi tanpa bergantung warna (P0)</strong> Sebagai pengguna buta warna, saya ingin setiap jenis transaksi diberi label teks, supaya tidak harus membedakan warna.</p>
+<h3 id="epic-e17-operator">Epic E17. Operator<a class="anchor" href="#epic-e17-operator" aria-label="Tautan ke bagian ini">#</a></h3>
+<p><strong>US-66 Route admin tersembunyi (P0)</strong> Sebagai operator, saya ingin non-admin mendapat 404 di semua route admin, supaya keberadaan admin tidak terungkap.</p>
+<p><strong>US-67 Kelola undangan beta (P1)</strong> Sebagai operator, saya ingin menambah email tester dan membuat invite link, supaya akses beta terbatas.</p>
+<p><strong>US-68 Grant kredit manual (P1)</strong> Sebagai operator, saya ingin memberi kredit dengan alasan, supaya bisa mengganti kerugian tester.</p>
+<ul><li>Grant idempoten, pemberitahuan tampil sekali, email gagal tidak memblokir.</li></ul>
+<p><strong>US-69 Kill switch write darurat (P0)</strong> Sebagai operator, saya ingin mematikan write dan mengembalikan build sebelumnya, supaya insiden bisa dihentikan cepat.</p>
+<ul><li><em>Rollback drill</em> dan kill switch write dicatat sebelum undangan dikirim.</li></ul>
+<h3 id="11-1-matriks-traceability-story-ke-fitur">11.1 Matriks traceability story ke fitur<a class="anchor" href="#11-1-matriks-traceability-story-ke-fitur" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Fitur</th><th scope="col">Story</th></tr></thead><tbody><tr><td>F1</td><td>US-01 sampai US-09</td></tr><tr><td>F2</td><td>US-10, US-11, US-13 sampai US-17</td></tr><tr><td>F3</td><td>US-18 sampai US-25</td></tr><tr><td>F4</td><td>US-26 sampai US-29</td></tr><tr><td>F5</td><td>US-12, US-30 sampai US-34</td></tr><tr><td>F6</td><td>US-35 sampai US-41, US-43, US-44</td></tr><tr><td>F7</td><td>US-42, US-45 sampai US-55</td></tr><tr><td>F8</td><td>US-04, US-05, US-56, US-57</td></tr><tr><td>F9</td><td>US-66 sampai US-69</td></tr><tr><td>Lintas fitur</td><td>US-58 sampai US-65</td></tr></tbody></table></div>
+<hr>
+<h2 id="12-kebutuhan-non-fungsional">12. Kebutuhan non-fungsional<a class="anchor" href="#12-kebutuhan-non-fungsional" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="12-1-keamanan">12.1 Keamanan<a class="anchor" href="#12-1-keamanan" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Kebutuhan</th></tr></thead><tbody><tr><td>NF-SEC-01</td><td>Autorisasi, isolasi pengguna dan Space, entitlement, dan pemeriksaan admin dilakukan di server.</td></tr><tr><td>NF-SEC-02</td><td>Token Google (<em>access</em> dan <em>refresh</em>) dienkripsi saat disimpan dengan AES-256-GCM memakai <code>TOKEN_ENCRYPTION_KEY</code>.</td></tr><tr><td>NF-SEC-03</td><td>Tidak ada rahasia di bundel klien, log, atau variabel <code>NEXT_PUBLIC_*</code>.</td></tr><tr><td>NF-SEC-04</td><td>API mobile tetap gelap (<code>MOBILE_API_ENABLED</code>) sampai ada otorisasi terpisah. <code>MOBILE_JWT_SECRET</code> minimal 32 byte, production fail closed.</td></tr><tr><td>NF-SEC-05</td><td>Build Android rilis tanpa origin <em>loopback</em>, tanpa jalur handoff lokal, tanpa <em>debug signing</em>. Penjaga ini tidak boleh dimatikan agar Preview lulus.</td></tr><tr><td>NF-SEC-06</td><td>Kesalahan remote storage dicatat dan request langsung gagal (<em>fail loudly</em>), tanpa silent fallback ke <code>/tmp</code>.</td></tr><tr><td>NF-SEC-07</td><td>Izin Android hanya yang dipakai di rilis: tanpa mikrofon, <em>overlay</em> hanya di debug.</td></tr></tbody></table></div>
+<h3 id="12-2-privasi">12.2 Privasi<a class="anchor" href="#12-2-privasi" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Kebutuhan</th></tr></thead><tbody><tr><td>NF-PRV-01</td><td>ZIPPP tidak menyimpan ledger keuangan pribadi kedua.</td></tr><tr><td>NF-PRV-02</td><td>Telemetri tidak memuat foto, isi mutasi, jumlah uang, kredensial, atau nomor rekening.</td></tr><tr><td>NF-PRV-03</td><td>Cache finansial dibatasi per pengguna, Space, dan workbook, punya TTL, waktu terakhir diperiksa, dan dihapus saat koneksi berubah.</td></tr><tr><td>NF-PRV-04</td><td>Privacy notice dua bahasa menjelaskan akses baris Sheet, cache sementara, dan penyimpanan struk sesuai perilaku nyata.</td></tr><tr><td>NF-PRV-05</td><td>Tidak ada pengambilan data dari layanan aksesibilitas Android.</td></tr></tbody></table></div>
+<h3 id="12-3-keandalan-dan-integritas-data">12.3 Keandalan dan integritas data<a class="anchor" href="#12-3-keandalan-dan-integritas-data" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Kebutuhan</th></tr></thead><tbody><tr><td>NF-REL-01</td><td>Setiap write command membawa operation key. Tab <code>_zippp_ops</code> menyimpan key, fingerprint, entitas, dan waktu.</td></tr><tr><td>NF-REL-02</td><td>Key sama dengan fingerprint berbeda ditolak. Key sama dengan fingerprint sama mengembalikan hasil sebelumnya (<em>replay</em>).</td></tr><tr><td>NF-REL-03</td><td>Writer saat ini hanya memakai lock dalam satu proses, dan pemeriksaan versi Drive bukan <em>compare-and-swap</em> atomik. Skenario dua instans wajib diverifikasi sebelum write dikirim ke beta.</td></tr><tr><td>NF-REL-04</td><td>Grant kredit idempoten per key, pemakaian kredit atomik (Lua <code>EVAL</code> di Redis).</td></tr><tr><td>NF-REL-05</td><td>Data Sheet yang tidak bisa dibaca memunculkan error terstruktur, tidak ditebak.</td></tr></tbody></table></div>
+<h3 id="12-4-kinerja-dan-kuota">12.4 Kinerja dan kuota<a class="anchor" href="#12-4-kinerja-dan-kuota" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Kebutuhan</th></tr></thead><tbody><tr><td>NF-PRF-01</td><td>Panggilan Sheets dibatch dan dibatasi sesuai kuota Google Sheets API. Angka kuota harus dicek di dokumentasi resmi saat eksekusi, tidak diasumsikan.</td></tr><tr><td>NF-PRF-02</td><td>Snapshot terakhir terkonfirmasi dipakai ulang untuk tampilan cepat, dengan freshness indicator.</td></tr><tr><td>NF-PRF-03</td><td>Sasaran waktu muat Beranda dan waktu simpan belum ditetapkan. Perlu diputuskan owner setelah pengukuran di Preview.</td></tr></tbody></table></div>
+<h3 id="12-5-aksesibilitas">12.5 Aksesibilitas<a class="anchor" href="#12-5-aksesibilitas" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Kebutuhan</th></tr></thead><tbody><tr><td>NF-A11Y-01</td><td>Kontras kontrol utama memenuhi WCAG AA (diperiksa di M2).</td></tr><tr><td>NF-A11Y-02</td><td>Fokus keyboard terlihat, accessible name lengkap, teks bisa membungkus, pengumuman screen reader.</td></tr><tr><td>NF-A11Y-03</td><td>Gerak dikurangi dihormati.</td></tr><tr><td>NF-A11Y-04</td><td>Jenis transaksi diberi label teks, tidak hanya warna.</td></tr><tr><td>NF-A11Y-05</td><td>Tata letak diuji di 360 × 715 dan 390 × 844, serta browser sempit dan lebar.</td></tr></tbody></table></div>
+<h3 id="12-6-internasionalisasi">12.6 Internasionalisasi<a class="anchor" href="#12-6-internasionalisasi" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Kebutuhan</th></tr></thead><tbody><tr><td>NF-I18N-01</td><td>Semua string di <code>spec/wording.txt</code> dengan key <code>.en</code> dan <code>.id</code>, lalu dibangkitkan ulang ke <code>apps/expo-compat/src/generated/wording.ts</code>.</td></tr><tr><td>NF-I18N-02</td><td>Copy Indonesia memakai IDR, copy internasional memakai USD. <code>/</code> berbahasa Inggris, <code>/id</code> berbahasa Indonesia.</td></tr><tr><td>NF-I18N-03</td><td>Tanpa tanda pisah panjang dan tanpa kata hype di product copy.</td></tr></tbody></table></div>
+<h3 id="12-7-kompatibilitas">12.7 Kompatibilitas<a class="anchor" href="#12-7-kompatibilitas" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kode</th><th scope="col">Kebutuhan</th></tr></thead><tbody><tr><td>NF-CMP-01</td><td>Web: browser modern desktop dan ponsel.</td></tr><tr><td>NF-CMP-02</td><td>Android: host native Expo di <code>apps/expo-compat/android/</code>. Target API mengikuti syarat Play jika distribusi lewat Play.</td></tr><tr><td>NF-CMP-03</td><td>iOS: tidak didukung di rilis pertama.</td></tr></tbody></table></div>
+<hr>
+<h2 id="13-system-design">13. System design<a class="anchor" href="#13-system-design" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="13-1-context-diagram">13.1 Context diagram<a class="anchor" href="#13-1-context-diagram" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre>                        ┌──────────────────────────┐
+                        │   Pengguna (Rani, Dimas) │
+                        └────────────┬─────────────┘
+                 browser / aplikasi Android
+                                     │
+      ┌──────────────────────────────▼───────────────────────────────┐
+      │                           ZIPPP                               │
+      │   Situs pemasaran  ·  Aplikasi Expo (/rn, Android)  ·  API    │
+      └──┬─────────────┬───────────────┬──────────────┬───────────┬──┘
+         │             │               │              │           │
+         ▼             ▼               ▼              ▼           ▼
+   ┌──────────┐  ┌───────────┐  ┌─────────────┐  ┌─────────┐ ┌──────────────┐
+   │ Google   │  │ Google    │  │ Google      │  │ Upstash │ │ Provider     │
+   │ OAuth    │  │ Sheets    │  │ Drive       │  │ Redis   │ │ pembayaran   │
+   │ identitas│  │ ledger    │  │ foto struk  │  │ sesi,   │ │ (Web saja)   │
+   │          │  │ pengguna  │  │ pengguna    │  │ kredit  │ │ GoPay manual,│
+   └──────────┘  └───────────┘  └─────────────┘  └─────────┘ │ Kasera QRIS, │
+                                                             │ Paddle intl  │
+                                                             └──────────────┘
+   Pendukung: Vercel (hosting, log runtime), PostHog dan Vercel Analytics
+   (telemetri tanpa data keuangan), Mailtrap (email grant), Telegram (notifikasi admin).</pre></div>
+<h3 id="13-2-container-diagram">13.2 Container diagram<a class="anchor" href="#13-2-container-diagram" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> ┌─────────────────────────────────── Klien ──────────────────────────────────────┐
+ │                                                                                │
+ │  ┌──────────────────────────────┐        ┌──────────────────────────────────┐  │
+ │  │ Expo Web (react-native-web)  │        │ Android (Expo native host)       │  │
+ │  │ diekspor ke /rn, origin sama │        │ expo-camera, expo-notifications, │  │
+ │  │ cookie zippp_sid             │        │ expo-secure-store (token bearer) │  │
+ │  └──────────────┬───────────────┘        └────────────────┬─────────────────┘  │
+ │                 │  satu UI: src/demo (18 layar, store tunggal)                  │
+ │                 │  komponen: src/ui (RN native + UI SDK web)                    │
+ └─────────────────┼──────────────────────────────────────────┼────────────────────┘
+                   │ HTTPS JSON                               │ HTTPS JSON + bearer
+ ┌─────────────────▼──────────────────────────────────────────▼────────────────────┐
+ │                         Next.js 16 App Router (Vercel)                           │
+ │                                                                                  │
+ │  /api/auth/*        sesi Web, OAuth callback, native handoff, pairing, revoke     │
+ │  /api/ledger        command ledger (shared reducer)   ─┐                          │
+ │  /api/ledger/setup  buat / pilih workbook              ├─ src/lib/ledger/*        │
+ │  /api/ledger/statement  preview mutasi                 ┘                          │
+ │  /api/receipts/file upload foto ke Drive                 src/lib/google/*         │
+ │  /api/sheets/*      koneksi, disconnect, workspace                                │
+ │  /api/spaces/*      Space, undangan, anggota, aset       src/lib/space/*          │
+ │  /api/billing/*, /api/topup/*, webhook pembayaran        src/lib/billing/*        │
+ │  /api/admin/*       operator (404 untuk non-admin)       src/lib/admin            │
+ │  Situs pemasaran /, /id, legal                           wording.txt              │
+ └───────┬───────────────────┬──────────────────────┬───────────────────┬────────────┘
+         │                   │                      │                   │
+         ▼                   ▼                      ▼                   ▼
+  ┌─────────────┐   ┌────────────────┐   ┌───────────────────┐  ┌─────────────────┐
+  │ Google      │   │ Google Drive   │   │ Upstash Redis     │  │ Payment provider│
+  │ Sheets API  │   │ API drive.file │   │ token terenkripsi │  │ + webhook       │
+  │ workbook    │   │ folder ZIPPP   │   │ koneksi, cache,   │  │                 │
+  │ pengguna    │   │ pengguna       │   │ klaim create-once │  │                 │
+  └─────────────┘   └────────────────┘   │ kredit, Space     │  └─────────────────┘
+                                         └───────────────────┘</pre></div>
+<h3 id="13-3-komponen-backend-ledger">13.3 Komponen backend ledger<a class="anchor" href="#13-3-komponen-backend-ledger" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> POST /api/ledger
+       │
+       ▼
+ route-context.ts ── autentikasi (cookie / bearer) ── 401 jika tidak masuk
+       │
+       ▼
+ connection-store.ts ── workbook tersambung milik pengguna ── 409 jika tidak ada
+       │
+       ▼
+ connected.ts ── lock per proses ── cek _zippp_ops (operation key + fingerprint)
+       │                                   │ sudah ada ─▶ putar ulang hasil
+       ▼                                   │
+ google-io.ts ── baca tab ── sheet-format.ts parse ── LedgerFormatError jika tidak terbaca
+       │
+       ▼
+ commands.ts applyLedgerCommand(state, command)  ◀── reducer murni, dipakai juga oleh
+       │                                              layanan lokal (local-finance)
+       ▼
+ sheet-format.ts serialize ── google-io.ts tulis RAW ── tambah baris _zippp_ops
+       │
+       ▼
+ ledger-cache.ts ── perbarui snapshot (TTL, per pengguna + workbook)
+       │
+       ▼
+ respons: snapshot terkonfirmasi + entityId</pre></div>
+<h3 id="13-4-sequence-diagram-login-web">13.4 Sequence diagram: login Web<a class="anchor" href="#13-4-sequence-diagram-login-web" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> Browser            Next /api/auth           Google OAuth          Upstash
+   │ GET /login          │                        │                   │
+   │────────────────────▶│ set cookie state       │                   │
+   │◀── 302 ─────────────│                        │                   │
+   │ consent screen ────────────────────────────▶ │                   │
+   │◀──────────────── 302 ?code&amp;state ─────────── │                   │
+   │ GET /callback ─────▶│ cek state cookie       │                   │
+   │                     │ tukar code ──────────▶ │                   │
+   │                     │◀── token + email ───── │                   │
+   │                     │ verifikasi identitas, refresh token ada?   │
+   │                     │ simpan token terenkripsi ────────────────▶ │
+   │◀── set zippp_sid ── │                                            │
+   │ GET /api/auth/me ──▶│ baca sesi ───────────────────────────────▶ │
+   │◀── profil ───────── │                                            │</pre></div>
+<h3 id="13-5-sequence-diagram-login-android">13.5 Sequence diagram: login Android<a class="anchor" href="#13-5-sequence-diagram-login-android" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> Aplikasi           Chrome             Next /api/auth/native        Google
+   │ buat verifier       │                     │                       │
+   │ buka URL ──────────▶│ /native/start ─────▶│ simpan challenge      │
+   │                     │◀─ 302 ──────────────│                       │
+   │                     │ consent ───────────────────────────────────▶│
+   │                     │◀──────────────────── code ──────────────────│
+   │                     │ /callback ─────────▶│ tukar code, buat      │
+   │                     │                     │ handoff satu kali     │
+   │◀── deep link + handoff ───────────────────│                       │
+   │ tukar handoff + verifier ────────────────▶│ cocokkan, terbitkan   │
+   │◀── token bearer (SecureStore) ────────────│ sesi mobile           │</pre></div>
+<h3 id="13-6-sequence-diagram-buat-workbook-sekali">13.6 Sequence diagram: buat workbook sekali<a class="anchor" href="#13-6-sequence-diagram-buat-workbook-sekali" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> Klien                 /api/ledger/setup            Redis (klaim)          Sheets / Drive
+   │ create, opKey ──────────▶│                         │                        │
+   │                          │ klaim create-once ─────▶│                        │
+   │                          │◀── klaim baru ──────────│                        │
+   │                          │ buat spreadsheet ───────────────────────────────▶│
+   │                          │ tulis header tab ───────────────────────────────▶│
+   │                          │ simpan koneksi ────────▶│                        │
+   │  (response hilang)       │                         │                        │
+   │ create, opKey sama ─────▶│ klaim sudah ada ───────▶│                        │
+   │                          │◀── fileId tercatat ─────│                        │
+   │◀── koneksi yang sama ────│   (tidak membuat lagi)  │                        │</pre></div>
+<h3 id="13-7-sequence-diagram-struk-dari-foto-sampai-disetujui">13.7 Sequence diagram: struk dari foto sampai disetujui<a class="anchor" href="#13-7-sequence-diagram-struk-dari-foto-sampai-disetujui" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> Aplikasi            /api/receipts/file        Drive         /api/ledger            Sheet
+   │ foto, uploadKey ──────▶│                    │                 │                   │
+   │                        │ upload ───────────▶│                 │                   │
+   │                        │◀── fileId ─────────│                 │                   │
+   │◀── drive:fileId ───────│                    │                 │                   │
+   │ receipt.photo, opKey1 ─────────────────────────────────────▶ │ Receipts pending ▶│
+   │                                                    (saldo tetap)                  │
+   │ ... nanti ...                                                                     │
+   │ receipt.approve {jumlah, akun}, opKey2 ────────────────────▶ │ Transactions +1  ▶│
+   │                                                              │ Accounts -20.000 ▶│
+   │                                                              │ Receipts approved▶│
+   │                                                              │ _zippp_ops opKey2▶│
+   │ (ulang opKey2) ────────────────────────────────────────────▶ │ putar ulang, tanpa│
+   │◀── snapshot sama ─────────────────────────────────────────── │ tulis baru        │</pre></div>
+<h3 id="13-8-sequence-diagram-impor-mutasi">13.8 Sequence diagram: impor mutasi<a class="anchor" href="#13-8-sequence-diagram-impor-mutasi" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> Aplikasi           /api/ledger/statement           /api/ledger                 Sheet
+   │ berkas, akun ──────────▶│ parse CSV/XLSX              │                        │
+   │                         │ validasi, tandai duplikat   │                        │
+   │◀── previewId + baris ───│ simpan preview (TTL)        │                        │
+   │ statement.import {previewId, selected} ──────────────▶│ ambil preview          │
+   │                                                       │ cek ulang statementKey │
+   │                                                       │ tulis baris terpilih ─▶│
+   │◀── snapshot ──────────────────────────────────────────│ hapus preview          │</pre></div>
+<h3 id="13-9-sequence-diagram-top-up-web">13.9 Sequence diagram: top-up Web<a class="anchor" href="#13-9-sequence-diagram-top-up-web" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> Browser          /api/topup/orders       Payment provider     Webhook          Redis kredit
+   │ nominal ─────────▶│ buat order 60 mnt     │                  │                  │
+   │◀── instruksi ─────│                       │                  │                  │
+   │ bayar ────────────────────────────────────▶│                  │                  │
+   │                                            │ notifikasi ─────▶│ verifikasi       │
+   │                                            │                  │ grant idempoten ▶│
+   │ GET /api/billing/balance ───────────────────────────────────────────────────────▶│
+   │◀── kredit baru ─────────────────────────────────────────────────────────────────│</pre></div>
+<h3 id="13-10-model-data-ledger-di-google-sheet">13.10 Model data ledger di Google Sheet<a class="anchor" href="#13-10-model-data-ledger-di-google-sheet" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Workbook pengguna adalah catatan resmi. Header harus persis sama, karena parser menolak header yang berbeda.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Tab</th><th scope="col">Kolom</th><th scope="col">Catatan</th></tr></thead><tbody><tr><td><code>Accounts</code></td><td>ID, Name, Kind, Balance</td><td>Kind: <code>bank</code>, <code>wallet</code>, <code>cash</code>, <code>savings</code></td></tr><tr><td><code>Transactions</code></td><td>ID, Date, Kind, Title, Category, Amount, Account ID, To account ID, Bill ID, Next bill ID, Receipt ID, Statement key, Version</td><td>Kind: <code>expense</code>, <code>income</code>, <code>transfer</code>. Date <code>YYYY-MM-DD</code>.</td></tr><tr><td><code>Bills</code></td><td>ID, Title, Amount, Due, Recurring, Reminder, Paid, Recurring day, Version</td><td>Forecast, bukan transaksi</td></tr><tr><td><code>Receipts</code></td><td>ID, Status, Title, Amount, Date, Account ID, Source, Photo, Transaction ID</td><td>Status <code>pending</code> atau <code>approved</code>. Source <code>manual</code>, <code>photo</code>, <code>mock</code>. Photo <code>drive:&lt;fileId&gt;</code>.</td></tr><tr><td><code>Settings</code></td><td>Key, Value</td><td>Bahasa, notifikasi, panduan, hari siklus, target tabungan</td></tr><tr><td><code>Journal</code></td><td>Kind, Value</td><td><code>checkin</code> dan <code>coaching</code></td></tr><tr><td><code>_zippp_ops</code></td><td>Key, Fingerprint, Entity, At</td><td>Idempotensi, menyimpan sejumlah operasi terakhir (<code>MAX_OPS</code>)</td></tr></tbody></table></div>
+<h3 id="13-11-entity-relationship-diagram-erd">13.11 Entity relationship diagram (ERD)<a class="anchor" href="#13-11-entity-relationship-diagram-erd" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> ┌──────────────┐ 1      n ┌────────────────────┐ n      1 ┌──────────────┐
+ │   Account    │◀─────────│    Transaction     │─────────▶│   Account    │
+ │ id, name,    │ accountId│ id, date, kind,    │toAccount │ (tujuan      │
+ │ kind,balance │          │ title, category,   │   Id     │  transfer)   │
+ └──────────────┘          │ amount, version,   │          └──────────────┘
+                           │ statementKey       │
+                           └───┬──────────┬─────┘
+                     receiptId │ 0..1     │ 0..1 billId / nextBillId
+                               ▼          ▼
+                 ┌──────────────────┐   ┌──────────────────┐
+                 │     Receipt      │   │       Bill       │
+                 │ id, status,      │   │ id, title,amount,│
+                 │ title, amount,   │   │ due, recurring,  │
+                 │ date, source,    │   │ reminder, paid,  │
+                 │ transactionId    │   │ version          │
+                 └────────┬─────────┘   └──────────────────┘
+                    photo │ 0..1
+                          ▼
+                 ┌──────────────────┐
+                 │  Drive file      │   di Drive pengguna, bukan di Sheet
+                 └──────────────────┘
+
+ Terpisah dari Sheet (catatan server):
+ SpaceRecord(space_id, display_name, owner_user_id, members[], sheet_source_user_id)
+   └─ SpaceMember(user_id, email, role: owner|member, joined_at)
+   └─ SpaceInvite(space_id, created_by, email, expires_at)
+   └─ Space ledger item(kind: asset|goal)</pre></div>
+<h3 id="13-12-object-diagram-satu-struk-setelah-disetujui">13.12 Object diagram: satu struk setelah disetujui<a class="anchor" href="#13-12-object-diagram-satu-struk-setelah-disetujui" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> Snapshot setelah Rani menyetujui · ID ilustratif
+
+ ┌──────────────────────┐   tertaut ke pengeluaran   ┌──────────────────────┐
+ │ r1 : Receipt         │───────────────────────────▶│ t1 : Transaction     │
+ │ status = approved    │                            │ kind = expense       │
+ │ transactionId = t1   │                            │ title = Lunch        │
+ │ photo = drive:p1     │                            │ amount = 20000       │
+ └──────────┬───────────┘                            │ receiptId = r1       │
+            │ merujuk foto                           │ accountId = cash1    │
+            ▼                                        └──────────┬───────────┘
+ ┌──────────────────────┐                                       │ mendebit akun
+ │ p1 : Drive file      │                                       ▼
+ │ gambar struk Rani    │                            ┌──────────────────────┐
+ │ sudah ada sejak      │                            │ cash1 : Account      │
+ │ status pending       │                            │ name = Cash          │
+ └──────────────────────┘                            │ kind = cash          │
+                                                     │ balance = 80000      │
+                                                     └──────────────────────┘
+
+ Sebelum approval: r1 pending, t1 belum ada, Cash 100000.
+ Retry approval merujuk t1 yang sama.
+ Pengeluaran manual tidak butuh Receipt sama sekali.</pre></div>
+<h3 id="13-13-state-diagram-struk">13.13 State diagram struk<a class="anchor" href="#13-13-state-diagram-struk" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre>            receipt.photo / receipt.mock
+                     │
+                     ▼
+              ┌─────────────┐   receipt.update (Simpan untuk nanti)
+              │   pending   │◀───────────────┐
+              │ (tanpa efek │────────────────┘
+              │  ke saldo)  │
+              └──┬───────┬──┘
+   receipt.approve│       │receipt.discard
+                  ▼       ▼
+          ┌──────────┐  ┌──────────────┐
+          │ approved │  │ dihapus dari │
+          │ + 1 tx   │  │ tinjauan     │
+          └──────────┘  └──────────────┘</pre></div>
+<h3 id="13-14-operational-storage">13.14 Operational storage<a class="anchor" href="#13-14-operational-storage" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Data</th><th scope="col">Lokasi</th><th scope="col">Catatan</th></tr></thead><tbody><tr><td>Token Google</td><td>Upstash Redis (<code>google-tokens/{id}</code>)</td><td>Terenkripsi AES-256-GCM</td></tr><tr><td>Konfigurasi workspace dan koneksi ledger</td><td>Upstash Redis (<code>workspace/{id}</code>)</td><td>Metadata saja</td></tr><tr><td>Klaim create-once</td><td>Upstash Redis</td><td>Mencegah workbook ganda</td></tr><tr><td>Cache snapshot ledger</td><td><code>ledger-cache.ts</code></td><td>Per pengguna dan workbook, TTL, dihapus saat disconnect</td></tr><tr><td>Preview mutasi</td><td>Server, berumur pendek</td><td>Dihapus setelah impor atau disconnect</td></tr><tr><td>Kredit dan order</td><td>Upstash Redis (<code>bill:*</code>)</td><td>Terpisah dari penyimpanan sesi</td></tr><tr><td>Space</td><td>Upstash Redis</td><td>Catatan server, bukan Sheet</td></tr><tr><td>Token bearer Android</td><td><code>expo-secure-store</code></td><td>Di perangkat</td></tr><tr><td>Draf struk Android</td><td><code>expo-sqlite</code> (native)</td><td>Lokal perangkat</td></tr></tbody></table></div>
+<p>Urutan penyimpanan JSON: Upstash Redis REST, lalu Vercel Blob (lama), lalu sistem berkas lokal (<code>ZIPPP_DATA_DIR</code>, khusus pengembangan).</p>
+<h3 id="13-15-katalog-api-yang-dipakai-rilis-pertama">13.15 Katalog API yang dipakai rilis pertama<a class="anchor" href="#13-15-katalog-api-yang-dipakai-rilis-pertama" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Method dan route</th><th scope="col">Fungsi</th><th scope="col">Autentikasi</th></tr></thead><tbody><tr><td><code>GET /api/auth/login</code></td><td>Mulai OAuth Web</td><td>Publik</td></tr><tr><td><code>GET /api/auth/callback</code></td><td>Selesaikan OAuth, set sesi</td><td>State cookie</td></tr><tr><td><code>GET /api/auth/me</code></td><td>Profil sesi</td><td>Sesi</td></tr><tr><td><code>POST /api/auth/logout</code></td><td>Logout</td><td>Sesi</td></tr><tr><td><code>GET/POST /api/auth/native/[step]</code></td><td>Login Android lewat system browser</td><td>Verifier</td></tr><tr><td><code>POST /api/auth/device/revoke</code>, <code>GET /api/auth/devices</code></td><td>Kelola perangkat</td><td>Sesi</td></tr><tr><td><code>POST /api/ledger/setup</code></td><td>Buat atau pilih workbook</td><td>Sesi atau bearer</td></tr><tr><td><code>GET/POST /api/ledger</code></td><td>Baca snapshot, jalankan command</td><td>Sesi atau bearer</td></tr><tr><td><code>POST /api/ledger/statement</code></td><td>Preview mutasi</td><td>Sesi atau bearer</td></tr><tr><td><code>POST /api/receipts/file</code></td><td>Upload foto ke Drive</td><td>Sesi atau bearer</td></tr><tr><td><code>POST /api/sheets/disconnect</code></td><td>Disconnect</td><td>Sesi</td></tr><tr><td><code>GET/POST /api/spaces</code>, <code>/api/spaces/[spaceId]/*</code>, <code>POST /api/spaces/join</code></td><td>Space</td><td>Sesi, cek anggota</td></tr><tr><td><code>GET /api/billing/balance</code>, <code>GET /api/billing/plan</code></td><td>Kredit dan paket</td><td>Sesi</td></tr><tr><td><code>GET /api/topup/config</code>, <code>POST /api/topup/orders</code>, <code>/api/topup/orders/[id]/*</code></td><td>Top-up Web</td><td>Sesi</td></tr><tr><td><code>POST /api/paddle/webhook</code>, <code>/api/kasera/webhook</code>, <code>/api/doku/notify</code></td><td>Notifikasi pembayaran</td><td>Tanda tangan provider</td></tr><tr><td><code>/api/admin/*</code></td><td>Operator</td><td>Admin, selain itu 404</td></tr><tr><td><code>GET /api/app-version</code></td><td>Manifest versi Android</td><td>Publik</td></tr></tbody></table></div>
+<h3 id="13-16-katalog-command-ledger">13.16 Katalog command ledger<a class="anchor" href="#13-16-katalog-command-ledger" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Command</th><th scope="col">Efek</th><th scope="col">Error khas</th></tr></thead><tbody><tr><td><code>account.create</code></td><td>Tambah akun</td><td><code>INVALID_REQUEST</code></td></tr><tr><td><code>account.transfer</code></td><td>Pindah saldo antarakun</td><td><code>INSUFFICIENT_BALANCE</code></td></tr><tr><td><code>transaction.create</code></td><td>Pengeluaran atau pemasukan</td><td><code>ACCOUNT_NOT_FOUND</code></td></tr><tr><td><code>transaction.edit</code></td><td>Koreksi</td><td>versi stale</td></tr><tr><td><code>transaction.undo</code></td><td>Balik efek</td><td></td></tr><tr><td><code>receipt.photo</code></td><td>Struk pending dengan foto</td><td></td></tr><tr><td><code>receipt.mock</code></td><td>Struk mock (lokal saja)</td><td></td></tr><tr><td><code>receipt.update</code></td><td>Simpan draf</td><td></td></tr><tr><td><code>receipt.approve</code></td><td>Setujui jadi pengeluaran</td><td></td></tr><tr><td><code>receipt.discard</code></td><td>Buang</td><td></td></tr><tr><td><code>statement.import</code></td><td>Impor baris terpilih</td><td><code>STATEMENT_REVIEW_EXPIRED</code>, <code>STATEMENT_DUPLICATES_CHANGED</code>, <code>STATEMENT_INVALID_SELECTION</code></td></tr><tr><td><code>bill.create</code>, <code>bill.edit</code></td><td>Forecast tagihan</td><td>versi stale</td></tr><tr><td><code>bill.pay</code></td><td>Bayar tagihan</td><td><code>INSUFFICIENT_BALANCE</code></td></tr><tr><td><code>cashflow.cycle</code></td><td>Hari mulai siklus</td><td><code>INVALID_CYCLE_DAY</code></td></tr><tr><td><code>goal.update</code>, <code>goal.contribute</code></td><td>Target dan kontribusi</td><td><code>INVALID_GOAL_ACCOUNT</code>, <code>INSUFFICIENT_BALANCE</code></td></tr><tr><td><code>settings.update</code></td><td>Bahasa, notifikasi, panduan</td><td><code>INVALID_SETTING</code></td></tr><tr><td><code>coaching.respond</code></td><td>Respons panduan</td><td><code>COACHING_DISABLED</code>, <code>INVALID_COACHING_CHOICE</code></td></tr><tr><td><code>wellbeing.checkin</code></td><td>Cek kondisi</td><td><code>INVALID_CHECKIN</code></td></tr><tr><td><code>onboarding.complete</code></td><td>Selesai persiapan</td><td></td></tr><tr><td><code>fixtures.reset</code></td><td>Reset fixture (lokal saja)</td><td></td></tr></tbody></table></div>
+<h3 id="13-17-topologi-environment">13.17 Topologi environment<a class="anchor" href="#13-17-topologi-environment" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> ┌───────────────────┐    ┌────────────────────────┐    ┌──────────────────────┐    ┌───────────────┐
+ │ Lokal             │    │ Pengembangan terhubung │    │ Preview HTTPS        │    │ Produksi      │
+ │ fixture sintetis, │──▶ │ akun uji khusus,       │──▶ │ terisolasi, akun uji,│──▶ │ belum         │
+ │ mock ekstraksi,   │    │ localhost, dev client  │    │ penyimpanan tahan    │    │ diotorisasi   │
+ │ tanpa Google      │    │ Android                │    │ lama, butuh izin     │    │               │
+ │ (M1, M3)          │    │ (M4)                   │    │ owner (07-04)        │    │               │
+ └───────────────────┘    └────────────────────────┘    └──────────────────────┘    └───────────────┘
+ Mobile produksi tetap mati di semua tahap.</pre></div>
+<h3 id="13-18-failure-handling">13.18 Failure handling<a class="anchor" href="#13-18-failure-handling" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kegagalan</th><th scope="col">Perilaku</th></tr></thead><tbody><tr><td>Sheets 401 atau token dicabut</td><td>Kembali ke layar login dengan pesan</td></tr><tr><td>Load pertama gagal</td><td>"tidak tersedia" dan Coba lagi</td></tr><tr><td>Load berikutnya gagal</td><td>Snapshot lama ditandai belum terbaru</td></tr><tr><td>Response tulis hilang</td><td>Tertunda, retry dengan key sama</td></tr><tr><td>Konflik versi</td><td>Refresh, lalu coba lagi</td></tr><tr><td>Baris Sheet tidak terbaca</td><td><code>LEDGER_UNREADABLE:&lt;tab&gt;:&lt;baris&gt;</code>, tidak ditebak</td></tr><tr><td>Remote storage gagal</td><td>Dicatat, request langsung gagal (<em>fail loudly</em>)</td></tr><tr><td>Koordinasi lintas instans tidak aman</td><td>Tolak write</td></tr><tr><td>Pembayaran belum terkonfirmasi</td><td>Tidak ada grant kredit</td></tr></tbody></table></div>
+<hr>
+<h2 id="14-design-system">14. Design system<a class="anchor" href="#14-design-system" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="14-1-prinsip-visual">14.1 Prinsip visual<a class="anchor" href="#14-1-prinsip-visual" aria-label="Tautan ke bagian ini">#</a></h3>
+<ul><li>Tenang dan hangat: latar kertas krem, aksen terakota, teks hijau hutan tua.</li><li>Angka harus terbaca jelas. Saldo dan pengeluaran punya surface warna sendiri.</li><li>Warna tidak pernah menjadi satu-satunya pembeda. Setiap jenis transaksi diberi label.</li><li>Tema terang dulu. Token tema gelap (<code>darkSemantics</code>) sudah ada tetapi belum dipakai.</li><li>Brand v3 JSON (<code>apps/expo-compat/src/design/brand-v3.colors.json</code>) adalah source of truth warna. Logo dan alias token lama dipertahankan.</li></ul>
+<h3 id="14-2-semantic-color-token-tema-terang">14.2 Semantic color token (tema terang)<a class="anchor" href="#14-2-semantic-color-token-tema-terang" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Peran</th><th scope="col">Hex</th><th scope="col">Pemakaian</th></tr></thead><tbody><tr><td><code>background</code></td><td><code>#FFFBF7</code></td><td>Background aplikasi</td></tr><tr><td><code>surface</code></td><td><code>#F6F1E9</code></td><td>Card dan panel</td></tr><tr><td><code>borderDecorative</code></td><td><code>#E8DFD5</code></td><td>Divider</td></tr><tr><td><code>borderControl</code></td><td><code>#777B70</code></td><td>Border input dan kontrol</td></tr><tr><td><code>textPrimary</code></td><td><code>#1F3529</code></td><td>Teks utama</td></tr><tr><td><code>textSecondary</code></td><td><code>#62665B</code></td><td>Secondary text</td></tr><tr><td><code>brandAccent</code></td><td><code>#CE714A</code></td><td>Brand accent</td></tr><tr><td><code>actionBackground</code></td><td><code>#A64E2E</code></td><td>Primary button</td></tr><tr><td><code>actionForeground</code></td><td><code>#FFFBF7</code></td><td>Teks primary button</td></tr><tr><td><code>actionPressed</code></td><td><code>#783721</code></td><td>Button pressed</td></tr><tr><td><code>focusRing</code></td><td><code>#34728F</code></td><td>Focus ring</td></tr><tr><td><code>captureBackground</code></td><td><code>#1C3427</code></td><td>Layar kamera</td></tr><tr><td><code>captureForeground</code></td><td><code>#FFFBF7</code></td><td>Teks di layar kamera</td></tr><tr><td><code>balanceSurface</code></td><td><code>#DCE3D2</code></td><td>Card saldo</td></tr><tr><td><code>expenseSurface</code></td><td><code>#FAE9DF</code></td><td>Card pengeluaran</td></tr><tr><td><code>successBackground</code> / <code>successText</code></td><td><code>#E1EEE4</code> / <code>#2F5E43</code></td><td>Success</td></tr><tr><td><code>warningBackground</code> / <code>warningText</code></td><td><code>#FEF3D1</code> / <code>#92600E</code></td><td>Warning, data stale</td></tr><tr><td><code>errorBackground</code> / <code>errorText</code></td><td><code>#FDE4E2</code> / <code>#962C2A</code></td><td>Error</td></tr><tr><td><code>infoBackground</code> / <code>infoText</code></td><td><code>#E0EEF5</code> / <code>#285B74</code></td><td>Info</td></tr></tbody></table></div>
+<h3 id="14-3-color-family-palet-dasar">14.3 Color family (palet dasar)<a class="anchor" href="#14-3-color-family-palet-dasar" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Keluarga</th><th scope="col">50</th><th scope="col">100</th><th scope="col">300</th><th scope="col">500</th><th scope="col">700</th><th scope="col">900</th><th scope="col">950</th></tr></thead><tbody><tr><td>paper</td><td><code>#FFFBF7</code></td><td><code>#F6F1E9</code></td><td><code>#DED5CB</code></td><td><code>#A89D90</code></td><td><code>#665F55</code></td><td><code>#312D27</code></td><td><code>#25211D</code></td></tr><tr><td>oliveGray</td><td><code>#F5F6F1</code></td><td><code>#ECEDE6</code></td><td><code>#C4C7BB</code></td><td><code>#9B9D91</code></td><td><code>#62665B</code></td><td><code>#2C332A</code></td><td><code>#20271F</code></td></tr><tr><td>forest</td><td><code>#F1F8F2</code></td><td><code>#E1EEE4</code></td><td><code>#9FC8AE</code></td><td><code>#4A8865</code></td><td><code>#2F5E43</code></td><td><code>#1F3529</code></td><td><code>#1C3427</code></td></tr><tr><td>sage</td><td><code>#F5F7F0</code></td><td><code>#E9EDE2</code></td><td><code>#C3CCB6</code></td><td><code>#8D9E7B</code></td><td><code>#506545</code></td><td><code>#203120</code></td><td><code>#192819</code></td></tr><tr><td>terracotta</td><td><code>#FFF5EF</code></td><td><code>#F7E5D9</code></td><td><code>#F2B79B</code></td><td><code>#CE714A</code></td><td><code>#A64E2E</code></td><td><code>#4D2115</code></td><td><code>#39170F</code></td></tr><tr><td>peach</td><td><code>#FFF9F5</code></td><td><code>#FAE9DF</code></td><td><code>#ECBEAA</code></td><td><code>#DF937A</code></td><td><code>#AA513C</code></td><td><code>#50271E</code></td><td><code>#3C1D17</code></td></tr><tr><td>cream</td><td><code>#FCFBF5</code></td><td><code>#F5F4EA</code></td><td><code>#E1D9BE</code></td><td><code>#B4A67F</code></td><td><code>#786B49</code></td><td><code>#393221</code></td><td><code>#2B2518</code></td></tr><tr><td>amber</td><td><code>#FFFAE9</code></td><td><code>#FEF3D1</code></td><td><code>#EFCE7D</code></td><td><code>#D7A225</code></td><td><code>#92600E</code></td><td><code>#432907</code></td><td><code>#311D05</code></td></tr><tr><td>crimson</td><td><code>#FFF2F1</code></td><td><code>#FDE4E2</code></td><td><code>#EFA39C</code></td><td><code>#D6534E</code></td><td><code>#962C2A</code></td><td><code>#451616</code></td><td><code>#331011</code></td></tr></tbody></table></div>
+<p>Skala lengkap 50 sampai 950 ada di berkas JSON. Berkas yang sama juga memuat <code>chartColors</code> dan <code>textPairs</code> untuk contrast pair.</p>
+<h3 id="14-4-tipografi">14.4 Tipografi<a class="anchor" href="#14-4-tipografi" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Konteks</th><th scope="col">Font</th><th scope="col">Catatan</th></tr></thead><tbody><tr><td>Aplikasi Expo</td><td>System font (San Francisco, Roboto, atau sans-serif browser)</td><td>Dibedakan lewat size dan weight</td></tr><tr><td>Marketing site, judul</td><td>Archivo, cadangan Arial Narrow dan sans-serif</td><td>Variabel <code>--font-head</code></td></tr><tr><td>Marketing site, isi</td><td>Inter, cadangan system-ui</td><td>Variabel <code>--font-body</code></td></tr></tbody></table></div>
+<p>Type scale aplikasi (dari <code>src/demo/styles.ts</code>):</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Style</th><th scope="col">Size / line height</th><th scope="col">Weight</th><th scope="col">Pemakaian</th></tr></thead><tbody><tr><td>hero</td><td>27 / 34</td><td>700</td><td>Angka besar Beranda</td></tr><tr><td>screen title</td><td>18 sampai 21</td><td>600 sampai 700</td><td>Header layar</td></tr><tr><td>appTitle</td><td>15 / 21</td><td>600</td><td>Judul aplikasi</td></tr><tr><td>input</td><td>15</td><td>400</td><td>Input form</td></tr><tr><td>button</td><td>14</td><td>600</td><td>Button label</td></tr><tr><td>body</td><td>13</td><td>400 sampai 600</td><td>Teks umum, konfirmasi</td></tr><tr><td>label</td><td>12</td><td>600</td><td>Label kontrol, pilihan</td></tr><tr><td>eyebrow</td><td>11 / 16, letter spacing 0,8, uppercase</td><td>600</td><td>Section label</td></tr><tr><td>small</td><td>10 sampai 11</td><td>400</td><td>Footnote</td></tr></tbody></table></div>
+<h3 id="14-5-size-radius-dan-layout">14.5 Size, radius, dan layout<a class="anchor" href="#14-5-size-radius-dan-layout" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Token</th><th scope="col">Nilai</th></tr></thead><tbody><tr><td>Control radius</td><td>7</td></tr><tr><td>Large radius (card)</td><td>12</td></tr><tr><td>Sheet radius (bottom sheet)</td><td>18</td></tr><tr><td>Button height</td><td>43</td></tr><tr><td>Button height (large)</td><td>48</td></tr><tr><td>Input height</td><td>42</td></tr><tr><td>Select height</td><td>37</td></tr><tr><td>Option height</td><td>50</td></tr><tr><td>Reference frame ponsel</td><td>360 × 715 dan 390 × 844</td></tr><tr><td>Wide layout</td><td>Sidebar menggantikan bottom nav</td></tr></tbody></table></div>
+<p>Semua ukuran ini ada di <code>apps/expo-compat/src/ui/tokens.ts</code> supaya komponen native dan web sama.</p>
+<h3 id="14-6-komponen">14.6 Komponen<a class="anchor" href="#14-6-komponen" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Layer komponen di <code>apps/expo-compat/src/ui/</code>. Setiap komponen punya varian native (<code>.tsx</code>) dan varian web (<code>.web.tsx</code>). Perilaku React DOM hanya boleh ada di berkas platform web.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Komponen</th><th scope="col">Fungsi</th><th scope="col">Varian dan status</th></tr></thead><tbody><tr><td><code>Button</code></td><td>Primary dan secondary action</td><td>primary, secondary, large; default, pressed, disabled, loading</td></tr><tr><td><code>Tap</code></td><td>Touch target generik dengan label dan <code>testID</code></td><td>selected atau tidak</td></tr><tr><td><code>TextField</code></td><td>Input teks dan jumlah</td><td>default, compact, amount; error</td></tr><tr><td><code>SelectField</code></td><td>Pilihan dari daftar</td><td></td></tr><tr><td><code>ChipGroup</code></td><td>Quick choice (kategori, jenis)</td><td>single select</td></tr><tr><td><code>Choice</code></td><td>Pilihan dengan deskripsi</td><td></td></tr><tr><td><code>CheckRow</code></td><td>Checkbox row (baris mutasi)</td><td>checked, disabled</td></tr><tr><td><code>AccountSelect</code></td><td>Account picker</td><td>native dan web (UI SDK, diuji di M2)</td></tr><tr><td><code>ZipppBrand</code>, <code>ZipppIcon</code></td><td>Logo dan ikon merek</td><td></td></tr><tr><td><code>ZipppLottie</code></td><td>Ilustrasi animasi</td><td>berhenti saat reduced motion</td></tr><tr><td><code>agent</code></td><td>Bridge snapshot kontrol untuk test agent (dev saja)</td><td></td></tr></tbody></table></div>
+<p>Ikon memakai <code>lucide-react-native</code> di aplikasi dan <code>lucide-react</code> di situs.</p>
+<h3 id="14-7-ilustrasi-dan-motion">14.7 Ilustrasi dan motion<a class="anchor" href="#14-7-ilustrasi-dan-motion" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Animasi Lottie di <code>src/design/lottie/</code>, satu per layar: <code>welcome-ledger</code>, <code>setup-sheet</code>, <code>ready-folder</code>, <code>home-morning-landscape</code>, <code>amount-pencil</code>, <code>income-envelope</code>, <code>capture-focus</code>, <code>capture-guide</code>, <code>receipts-inbox</code>, <code>review-magnifier</code>, <code>activity-ribbon</code>, <code>transaction-tag</code>, <code>spending-basket</code>, <code>accounts-wallet</code>, <code>cashflow-bridge</code>, <code>bill-calendar</code>, <code>savings-sprout</code>, <code>settings-dials</code>, <code>wellbeing-stones</code>.</p>
+<p>Aturan motion:</p>
+<ul><li>Animasi bersifat dekoratif dan tidak membawa informasi.</li><li>Hormati pengaturan reduced motion.</li><li>Navigasi tetap bisa dipakai tanpa animasi atau swipe gesture.</li></ul>
+<h3 id="14-8-voice-dan-copy">14.8 Voice dan copy<a class="anchor" href="#14-8-voice-dan-copy" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Aturan</th><th scope="col">Contoh benar</th></tr></thead><tbody><tr><td>Tenang, langsung, tanpa hype</td><td>"Lihat kondisi uangmu dengan jelas, tanpa repot membuat anggaran."</td></tr><tr><td>Aplikasi memakai "Anda", pemasaran memakai "-mu"</td><td>"Google Sheet Anda tidak bisa dimuat." / "tersimpan di Google Sheet milikmu"</td></tr><tr><td>Error menjelaskan tindakan berikutnya</td><td>"Muat ulang dari Sheet untuk mencoba lagi."</td></tr><tr><td>Tanpa tanda pisah panjang</td><td></td></tr><tr><td>Tanpa skor atau penilaian keuangan</td><td>Cek kondisi keuangan hanya Stabil atau Khawatir</td></tr><tr><td>Semua teks di <code>wording.txt</code></td><td>Toast demo tidak disalin ke produksi</td></tr></tbody></table></div>
+<hr>
+<h2 id="15-tech-stack-lengkap">15. Tech stack lengkap<a class="anchor" href="#15-tech-stack-lengkap" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="15-1-aplikasi-klien-apps-expo-compat">15.1 Aplikasi klien (<code>apps/expo-compat</code>)<a class="anchor" href="#15-1-aplikasi-klien-apps-expo-compat" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Layer</th><th scope="col">Teknologi</th><th scope="col">Versi</th></tr></thead><tbody><tr><td>Framework</td><td>Expo SDK</td><td>~58.0.25</td></tr><tr><td>Runtime UI</td><td>React Native</td><td>0.88.1</td></tr><tr><td>React</td><td>React dan React DOM</td><td>19.3.0</td></tr><tr><td>Web</td><td>react-native-web</td><td>^0.21.4</td></tr><tr><td>Navigasi</td><td>expo-router</td><td>~58.0.31</td></tr><tr><td>Sistem UI</td><td>Tamagui dan @tamagui/config</td><td>^3.3.3</td></tr><tr><td>Komponen web eksperimental</td><td>@ui-sdk/react, @ui-sdk/core (Vercel Labs)</td><td>0.1.0-beta.13</td></tr><tr><td>Kamera dan galeri</td><td>expo-camera, expo-image-picker</td><td>~58</td></tr><tr><td>Penyimpanan aman</td><td>expo-secure-store</td><td>~58.0.3</td></tr><tr><td>Penyimpanan lokal</td><td>expo-sqlite, expo-file-system</td><td>~58</td></tr><tr><td>Notifikasi lokal</td><td>expo-notifications</td><td>~58.1.9</td></tr><tr><td>Tautan dan kripto</td><td>expo-linking, expo-crypto, expo-constants</td><td>~58</td></tr><tr><td>Grafis</td><td>react-native-svg, lottie-react-native, @lottiefiles/dotlottie-react</td><td></td></tr><tr><td>Ikon</td><td>lucide-react-native</td><td>^1.75.0</td></tr><tr><td>Tata letak aman</td><td>react-native-safe-area-context, react-native-screens</td><td></td></tr><tr><td>Bahasa</td><td>TypeScript</td><td>~6.0.3</td></tr><tr><td>Host native</td><td><code>apps/expo-compat/android/</code> (wajib dipertahankan)</td><td></td></tr></tbody></table></div>
+<h3 id="15-2-backend-dan-situs-root">15.2 Backend dan situs (root)<a class="anchor" href="#15-2-backend-dan-situs-root" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Layer</th><th scope="col">Teknologi</th><th scope="col">Versi</th></tr></thead><tbody><tr><td>Framework</td><td>Next.js App Router</td><td>^16.3.5</td></tr><tr><td>React</td><td>React 19</td><td>^19.3.0</td></tr><tr><td>Bahasa</td><td>TypeScript</td><td>^7.0.2</td></tr><tr><td>Styling situs</td><td>Tailwind CSS, @tailwindcss/forms, PostCSS, Autoprefixer</td><td>^3.4.19</td></tr><tr><td>Google</td><td>google-auth-library (OAuth, Sheets, Drive)</td><td>^10.9.1</td></tr><tr><td>Impor mutasi</td><td>csv-parse, read-excel-file</td><td>7.0.3, 9.3.14</td></tr><tr><td>Penyimpanan</td><td>Upstash Redis REST, @vercel/blob (lama)</td><td></td></tr><tr><td>Email</td><td>mailtrap</td><td>^5.0.0</td></tr><tr><td>Analitik</td><td>posthog-js, @posthog/react, @vercel/analytics</td><td></td></tr><tr><td>Ikon situs</td><td>lucide-react</td><td></td></tr><tr><td>Kode QR</td><td>qrcode.react</td><td></td></tr><tr><td>Extraction lama (tidak dipakai di alur rilis ini)</td><td>@google/genai, PaddleOCR, DeepSeek, pdfjs-dist</td><td></td></tr><tr><td>Browser testing</td><td>Playwright</td><td>^1.49.1</td></tr></tbody></table></div>
+<h3 id="15-3-infrastruktur-dan-layanan">15.3 Infrastruktur dan layanan<a class="anchor" href="#15-3-infrastruktur-dan-layanan" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Layanan</th><th scope="col">Peran</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Vercel</td><td>Hosting Next.js, log runtime</td><td>Dipakai</td></tr><tr><td>Upstash Redis</td><td>Sesi, token terenkripsi, koneksi, kredit, Space</td><td>Siap (owner, 25 November 2026)</td></tr><tr><td>Google Cloud OAuth</td><td>Klien Web</td><td>Siap. Verifikasi scope untuk Web publik belum.</td></tr><tr><td>Google Sheets dan Drive API</td><td>Ledger dan foto pengguna</td><td>Dipakai</td></tr><tr><td>GoPay manual, Kasera QRIS</td><td>Top-up IDR</td><td>Alur lama dipertahankan</td></tr><tr><td>DOKU Checkout</td><td>Top-up IDR</td><td>Dihentikan (<code>DOKU_PAYMENT_METHODS</code> kosong)</td></tr><tr><td>Paddle</td><td>Paket kredit internasional</td><td>Alur lama dipertahankan</td></tr><tr><td>Telegram</td><td>Notifikasi admin</td><td>Dipakai</td></tr><tr><td>PostHog</td><td>Analitik produk</td><td>Tanpa data keuangan</td></tr></tbody></table></div>
+<h3 id="15-4-testing-dan-tooling">15.4 Testing dan tooling<a class="anchor" href="#15-4-testing-dan-tooling" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Alat</th><th scope="col">Pemakaian</th></tr></thead><tbody><tr><td><code>npm test</code>, <code>npx tsc --noEmit</code>, <code>npm run build</code></td><td>Uji, tipe, dan build backend</td></tr><tr><td><code>npm test --prefix apps/expo-compat</code>, <code>npm run typecheck --prefix apps/expo-compat</code></td><td>Uji dan tipe aplikasi</td></tr><tr><td><code>npm run export:web --prefix apps/expo-compat</code>, <code>npm run build:connected-web</code></td><td>Ekspor Web ke <code>/rn</code></td></tr><tr><td><code>npm run android:preview --prefix apps/expo-compat</code></td><td>Build Android</td></tr><tr><td>Playwright</td><td>Browser testing dan screenshot</td></tr><tr><td>Maestro</td><td>Device testing Android</td></tr><tr><td>GSD Core 1.22.0</td><td>Alur kerja: diskusi, rencana, eksekusi, verifikasi</td></tr><tr><td>pi (<code>openai-codex/gpt-6.2-sol</code>, <em>thinking</em> tinggi)</td><td>Eksekutor GSD</td></tr></tbody></table></div>
+<hr>
+<h2 id="16-billing-dan-kredit">16. Billing dan kredit<a class="anchor" href="#16-billing-dan-kredit" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>Billing tetap di server dan khusus Web. Konstanta hanya boleh ada di <code>src/lib/billing/config.ts</code>.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Konstanta</th><th scope="col">Nilai</th><th scope="col">Arti</th></tr></thead><tbody><tr><td><code>IDR_PER_CREDIT</code></td><td>150</td><td>Rupiah per kredit</td></tr><tr><td><code>MIN_TOPUP_IDR</code></td><td>15.000</td><td>Top-up minimum</td></tr><tr><td><code>INVITE_MIN_TOPUP_IDR</code></td><td>10.000</td><td>Minimum untuk undangan eksklusif</td></tr><tr><td><code>MAX_TOPUP_IDR</code></td><td>10.000.000</td><td>Maksimum per pembayaran QRIS</td></tr><tr><td><code>CREDIT_TTL_DAYS</code></td><td>30</td><td>Masa berlaku credit lot</td></tr><tr><td><code>REFERRER_PCT</code></td><td>20</td><td>Bagian referrer</td></tr><tr><td><code>REFERRED_BONUS_CREDITS</code></td><td>20</td><td>Bonus referred user</td></tr><tr><td><code>LOW_CREDITS_WARN</code></td><td>10</td><td>Threshold peringatan low credit</td></tr><tr><td><code>ORDER_TTL_MIN</code></td><td>60</td><td>Masa berlaku order GoPay manual</td></tr><tr><td><code>IDR_TOPUP_PRESETS</code></td><td>15.000, 30.000, 50.000, 100.000</td><td>Preset nominal</td></tr><tr><td><code>PLAN_STANDARD_UNITS</code> / <code>PLAN_PRO_UNITS</code></td><td>300 / 1.000 (bawaan env)</td><td>Fair-use quota, <strong>ditetapkan owner</strong></td></tr><tr><td>Harga paket standar dan pro</td><td>0 (bawaan env)</td><td><strong>Ditetapkan owner</strong>, tidak boleh dikarang</td></tr></tbody></table></div>
+<p>Aturan: entitlement dicek sebelum dipakai, grant idempoten, pemakaian atomik, tanpa harga atau paket baru, tanpa pembelian langsung di beta, tanpa checkout native.</p>
+<hr>
+<h2 id="17-analitik-dan-telemetri">17. Analitik dan telemetri<a class="anchor" href="#17-analitik-dan-telemetri" aria-label="Tautan ke bagian ini">#</a></h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Boleh dicatat</th><th scope="col">Tidak boleh dicatat</th></tr></thead><tbody><tr><td>Jenis command (<code>transaction.create</code>)</td><td>Jumlah uang</td></tr><tr><td>Hasil (berhasil, ditolak, error code)</td><td>Deskripsi transaksi, nama pedagang</td></tr><tr><td>Layar yang dibuka</td><td>Isi mutasi, foto</td></tr><tr><td>Durasi tugas, titik gagal, hasil pemulihan</td><td>Nomor rekening, token, email di URL</td></tr><tr><td>Platform dan versi aplikasi</td><td>Kredensial Google</td></tr></tbody></table></div>
+<p>Log verifikasi tidak boleh memuat payload keuangan.</p>
+<hr>
+<h2 id="18-rilis-gate-dan-rencana-peluncuran">18. Rilis, gate, dan rencana peluncuran<a class="anchor" href="#18-rilis-gate-dan-rencana-peluncuran" aria-label="Tautan ke bagian ini">#</a></h2>
+<h3 id="18-1-gate-per-channel">18.1 Gate per channel<a class="anchor" href="#18-1-gate-per-channel" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Gate</th><th scope="col">Bukti atau approval</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Release candidate lokal</td><td>Paket Web bersih, smoke test <code>/rn</code>, copy privasi EN/ID akurat, langkah build tepat</td><td>Lulus (07-03)</td></tr><tr><td>Beta Web undangan</td><td>Preview HTTPS dengan test account terisolasi dan durable storage, journey login nyata, bukti ulang dan isolasi, <em>rollback drill</em>, owner memeriksa pembatasan akses</td><td>Belum (07-04)</td></tr><tr><td>Web publik</td><td>Gate pilot lulus, verifikasi Google untuk scope dan domain, kelayakan komersial host, enkripsi dan kuota, support channel dan penghapusan, <em>rollback</em> siap, approval terpisah</td><td>Belum</td></tr><tr><td>Android</td><td>Signed release binary di ponsel fisik terhadap Preview, consent dan redirect kembali ke aplikasi secara nyata, tanpa dev bypass, syarat Play jika lewat Play, owner memilih package name, signing, dan distribusi</td><td>Belum (07-05)</td></tr></tbody></table></div>
+<h3 id="18-2-urutan-rencana">18.2 Urutan rencana<a class="anchor" href="#18-2-urutan-rencana" aria-label="Tautan ke bagian ini">#</a></h3>
+<div class="diagram"><pre> 07-03 RC Web lokal ────────▶ 07-04 Keamanan ledger + beta Web ──▶ keputusan Web
+          (selesai)                │                                    │
+                                   │ test double dua instans,           │ owner
+                                   │ retry setelah ganti akun,          │ menyetujui
+                                   │ hapus cache saat disconnect,       ▼
+                                   │ lalu Preview langsung       undangan penguji
+                                   ▼
+                           07-05 Android rilis di ponsel fisik ──▶ keputusan Android</pre></div>
+<h3 id="18-3-acceptance-checklist-release-candidate-web">18.3 Acceptance checklist release candidate Web<a class="anchor" href="#18-3-acceptance-checklist-release-candidate-web" aria-label="Tautan ke bagian ini">#</a></h3>
+<p>Jalankan dengan test account sekali pakai dan angka karangan. Untuk setiap perubahan terkonfirmasi, bandingkan hasil baca server dengan nilai di Sheet.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Kelompok</th><th scope="col">Langkah dan hasil yang diharapkan</th></tr></thead><tbody><tr><td>Aktivasi (F1)</td><td>Pengguna yang belum login dan di luar cohort tidak bisa membaca uang. Dengan akses uji, buat atau sambung eksplisit. Reload kembali ke workbook yang sama tanpa duplikat atau baris contoh.</td></tr><tr><td>Rekonsiliasi (F2, F5, F6)</td><td>Tunai Rp100.000. Simpan pengeluaran Rp20.000: Tunai Rp80.000, pengeluaran +Rp20.000. Pemasukan Rp10.000: Tunai Rp90.000, pengeluaran tetap. Transfer Rp5.000 ke tabungan: Tunai Rp85.000, tabungan +Rp5.000, pengeluaran tetap. Koreksi pengeluaran ke Rp18.000: Tunai Rp87.000, pengeluaran +Rp18.000. Reload dan cocokkan tiap efek.</td></tr><tr><td>Approval (F3, F4)</td><td>Struk pending, draf, dibuang, dan preview saja menghasilkan nol transaksi. Foto yang ditinjau menghasilkan satu lampiran Drive dan satu pengeluaran saat setuju dan saat diulang. Konfirmasi satu baris mutasi, impor ulang, baris tampil sebagai duplikat.</td></tr><tr><td>Pemulihan dan isolasi (F1 sampai F8)</td><td>Dua writer memperbarui Sheet yang sama. Uji response hilang, penyimpanan tidak tersedia, dan edit langsung di Sheet. Logout, ganti pengguna, ganti workbook. Setiap perubahan terkonfirmasi bertahan tepat sekali. Disconnect menghapus snapshot dan preview terkait sambil mempertahankan Sheet dan foto.</td></tr><tr><td>Kegunaan</td><td>Dalam dua bahasa dan tanpa mouse, selesaikan perjalanan utama dan pulih dari jumlah tidak valid, izin ditolak, kotak masuk kosong, dan data stale.</td></tr></tbody></table></div>
+<h3 id="18-4-rollback-dan-kill-switch">18.4 Rollback dan kill switch<a class="anchor" href="#18-4-rollback-dan-kill-switch" aria-label="Tautan ke bagian ini">#</a></h3>
+<ul><li>Matikan write ledger di server tanpa mematikan baca.</li><li>Kembalikan build Vercel sebelumnya.</li><li>Drill keduanya dicatat sebelum undangan pertama.</li><li>Support channel dan permintaan penghapusan tersedia sebelum Web publik.</li></ul>
+<hr>
+<h2 id="19-riwayat-evidence-milestone">19. Riwayat evidence milestone<a class="anchor" href="#19-riwayat-evidence-milestone" aria-label="Tautan ke bagian ini">#</a></h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Milestone</th><th scope="col">Hasil</th><th scope="col">Scope bukti</th></tr></thead><tbody><tr><td>M1 Alur lokal</td><td>Lulus LOCAL-01 sampai 06</td><td>Fixture sintetis, emulator Android</td></tr><tr><td>M2 Brand v3</td><td>Lulus BRAND-01, 02, UI-01</td><td>Palet, dua ukuran layar, account picker web</td></tr><tr><td>M3 Alur aplikasi</td><td>Lulus 10/10 (APP-01 sampai 10)</td><td>18 layar lokal, impor mutasi lokal</td></tr><tr><td>M4 Data nyata</td><td>Lulus 14/14 (DATA-01 sampai 14), scope ledger pribadi</td><td>Akun uji khusus, Web dan Android dev. Approval foto langsung dan impor mutasi langsung belum dicakup.</td></tr><tr><td>M5 Native</td><td>NATIVE-01 sampai 04 lulus, NATIVE-05 (iOS) ditunda</td><td>Emulator Android</td></tr><tr><td>M6 Pemasaran</td><td>Audit, draf posisi, tulis ulang landing</td><td>Situs</td></tr><tr><td>M7 Rilis pertama</td><td>07-03 lulus, 07-04 dan 07-05 belum</td><td>Release candidate Web lokal</td></tr></tbody></table></div>
+<p>Kompilasi, keberhasilan mock, bukti perangkat, integrasi terautentikasi, dan kesiapan produksi adalah lima hal berbeda. Lulus satu tidak berarti lulus yang lain.</p>
+<hr>
+<h2 id="20-risiko-dan-mitigasi">20. Risiko dan mitigasi<a class="anchor" href="#20-risiko-dan-mitigasi" aria-label="Tautan ke bagian ini">#</a></h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Risiko</th><th scope="col">Dampak</th><th scope="col">Kemungkinan</th><th scope="col">Mitigasi</th></tr></thead><tbody><tr><td>Writer dua instans saling menimpa</td><td>Uang hilang atau ganda</td><td>Sedang (lock hanya per proses)</td><td>Uji dua instans di 07-04. Tolak write jika koordinasi tidak aman.</td></tr><tr><td>Retry ke workbook salah setelah ganti akun</td><td>Kebocoran data</td><td>Rendah sampai sedang</td><td>Operation key terikat pengguna dan workbook, uji ganti akun</td></tr><tr><td>Verifikasi OAuth Google pending</td><td>Web publik tertahan</td><td>Tinggi</td><td>Beta undangan dengan test user. Waktu approval tidak diasumsikan.</td></tr><tr><td>Kuota Sheets API</td><td>Write ditolak saat ramai</td><td>Sedang</td><td>Batch, cache snapshot, cek kuota resmi</td></tr><tr><td>Pengguna mengedit Sheet secara manual</td><td>Baris tidak terbaca</td><td>Sedang</td><td>Error terstruktur per baris, tidak menebak</td></tr><tr><td>Tester salah paham soal kredit</td><td>Keluhan biaya</td><td>Rendah</td><td>Jangan arahkan beta membeli kredit untuk fitur yang belum ada</td></tr><tr><td>Paritas visual dengan prototipe</td><td>Ekspektasi desain tidak terpenuhi</td><td>Sedang</td><td>Paritas penuh di luar scope. Bandingkan 18 layar terhadap acuannya sendiri.</td></tr><tr><td>Channel Android tertahan signing</td><td>Android pending</td><td>Sedang</td><td>Web tidak menunggu Android</td></tr></tbody></table></div>
+<hr>
+<h2 id="21-open-questions-dan-poin-konfirmasi">21. Open questions dan poin konfirmasi<a class="anchor" href="#21-open-questions-dan-poin-konfirmasi" aria-label="Tautan ke bagian ini">#</a></h2>
+<p>Butir di bawah perlu diputuskan owner. PRD ini tidak mengarang jawabannya.</p>
+<ol><li>Sasaran angka untuk metrik aktivasi, catatan pertama, retensi, dan penyelesaian tugas (bagian 4.3).</li><li>Sasaran waktu muat Beranda dan waktu simpan (NF-PRF-03).</li><li>Harga dan kuota paket standar dan pro (<code>OWNER TO SET</code> di <code>config.ts</code>).</li><li>Apakah top-up kredit ditampilkan sama sekali kepada tester beta, mengingat ekstraksi otomatis tidak termasuk rilis ini.</li><li>Jumlah invited tester dan cara memilihnya.</li><li>Channel distribusi Android: APK terkendali atau jalur uji Play.</li><li>Fitur sekunder mana (transfer, tagihan, tabungan, panduan, Space, top-up) yang diiklankan di beta setelah teruji di Preview.</li><li>Teks dan alur permintaan penghapusan akun yang final.</li><li>Persona Dimas dan operator ditambahkan oleh PRD ini dari kontrak Space dan admin yang ada. Owner perlu mengonfirmasi apakah keduanya sesuai.</li><li>Kurva emosi di user journey map adalah hipotesis dan perlu divalidasi dengan sesi uji beta.</li></ol>
+<hr>
+<h2 id="22-glosarium">22. Glosarium<a class="anchor" href="#22-glosarium" aria-label="Tautan ke bagian ini">#</a></h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Istilah</th><th scope="col">Arti</th></tr></thead><tbody><tr><td>Akun</td><td>Tempat uang: bank, e-wallet, tunai, atau tabungan</td></tr><tr><td>Workbook</td><td>Berkas Google Sheet yang menjadi ledger pengguna</td></tr><tr><td>Ledger</td><td>Catatan transaksi yang sudah diterima</td></tr><tr><td>Snapshot</td><td>Keadaan ledger terakhir yang dikonfirmasi server</td></tr><tr><td>Operation key</td><td>Pengenal unik setiap write untuk mencegah duplikat</td></tr><tr><td>Struk pending</td><td>Struk yang sudah ditangkap tetapi belum disetujui</td></tr><tr><td>Mutasi rekening</td><td>Daftar transaksi dari bank dalam CSV atau XLSX</td></tr><tr><td>Space</td><td>Ruang bersama untuk aset dan target, bukan ledger bersama</td></tr><tr><td><em>Mate</em></td><td>Anggota yang diundang ke Space</td></tr><tr><td>Preview</td><td>Environment HTTPS terisolasi untuk uji langsung sebelum rilis</td></tr><tr><td>Fixture lokal</td><td>Data sintetis untuk pengembangan, tanpa layanan nyata</td></tr><tr><td>GSD</td><td>Alur kerja proyek: diskusi, rencana, eksekusi, verifikasi, lanjut</td></tr><tr><td>Entitlement</td><td>Hak pakai fitur menurut paket dan kredit</td></tr><tr><td><em>Rollback</em></td><td>Mengembalikan build sebelumnya saat insiden</td></tr><tr><td>Pain point</td><td>Hal yang membuat pengguna kesal, ragu, atau berhenti</td></tr><tr><td>Touchpoint</td><td>Layar, halaman, atau layanan yang disentuh pengguna di satu tahap</td></tr><tr><td>Consent</td><td>Izin akses yang diberikan pengguna di layar Google OAuth</td></tr><tr><td>Approval</td><td>Tindakan eksplisit pengguna atau owner yang menyetujui sesuatu, misalnya struk atau rilis</td></tr><tr><td>Retry</td><td>Mengirim ulang request yang response-nya tidak sampai</td></tr><tr><td>Pending write</td><td>Perubahan yang sudah dikirim tetapi belum dikonfirmasi server</td></tr><tr><td>Preview</td><td>Tampilan sebelum disimpan, misalnya baris mutasi sebelum diimpor. Juga nama environment uji.</td></tr><tr><td>Release gate</td><td>Syarat bukti yang harus lulus sebelum satu channel dibuka</td></tr><tr><td>Release candidate (RC)</td><td>Build yang diajukan untuk lolos release gate</td></tr><tr><td>Concurrent write</td><td>Dua write ke ledger yang sama pada waktu bersamaan</td></tr><tr><td>Stale</td><td>Data lama yang belum dikonfirmasi ulang oleh server</td></tr><tr><td>Grant</td><td>Penambahan kredit ke akun pengguna</td></tr><tr><td>Kill switch</td><td>Saklar server untuk mematikan write saat insiden</td></tr></tbody></table></div>
+<hr>
+<h2 id="23-lampiran-rujukan-berkas">23. Lampiran: rujukan berkas<a class="anchor" href="#23-lampiran-rujukan-berkas" aria-label="Tautan ke bagian ini">#</a></h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Topik</th><th scope="col">Berkas</th></tr></thead><tbody><tr><td>Keputusan owner dan milestone</td><td><code>.planning/PROJECT.md</code>, <code>ROADMAP.md</code>, <code>STATE.md</code>, <code>REQUIREMENTS.md</code>, <code>CHARTER.md</code></td></tr><tr><td>Release gate</td><td><code>.planning/phases/07-release-hardening/07-CONTEXT.md</code></td></tr><tr><td>Kontrak API dan billing</td><td><code>spec/themes/03-zippp-software-factory/zippp-context-for-claude.md</code></td></tr><tr><td>PRD Inggris dan prototipe</td><td><code>spec/PRD.html</code>, <code>ZIPPP-Pivot-Kit/reference/ZIPPP-Prototype-v0.8.html</code></td></tr><tr><td>Salinan produk</td><td><code>spec/wording.txt</code></td></tr><tr><td>Layar aplikasi</td><td><code>apps/expo-compat/src/demo/screens/</code></td></tr><tr><td>Komponen dan token</td><td><code>apps/expo-compat/src/ui/</code>, <code>apps/expo-compat/src/design/brand-v3.colors.json</code></td></tr><tr><td>Command ledger</td><td><code>src/lib/ledger/commands.ts</code></td></tr><tr><td>Format Sheet</td><td><code>src/lib/ledger/sheet-format.ts</code></td></tr><tr><td>Writer terhubung</td><td><code>src/lib/ledger/connected.ts</code>, <code>google-io.ts</code>, <code>src/lib/google/ledger-cache.ts</code></td></tr><tr><td>Space</td><td><code>src/lib/space/</code></td></tr><tr><td>Billing</td><td><code>src/lib/billing/config.ts</code></td></tr><tr><td>Arsitektur lama</td><td><code>spec/themes/01-mvp/ARCHITECTURE.md</code></td></tr></tbody></table></div>
+<p><em>Semua orang dan angka contoh dalam dokumen ini fiktif.</em></p>
+</main>
+</div>
+<a class="top" href="#isi">Ke atas</a>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const items=[...document.querySelectorAll('nav>ol>li')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));
+ const act=document.querySelector('nav a.active');if(act){items.forEach(li=>li.classList.toggle('open',li.contains(act)));}}})},{rootMargin:'0px 0px -75% 0px'});
+heads.forEach(h=>obs.observe(h));
+const f=document.getElementById('filter');
+f.addEventListener('input',()=>{const q=f.value.trim().toLowerCase();items.forEach(li=>{const hit=!q||li.textContent.toLowerCase().includes(q);li.style.display=hit?'':'none';li.classList.toggle('open',!!q&&hit);});});
+const aside=document.querySelector('aside'),btn=document.querySelector('.menu');
+btn.addEventListener('click',()=>{const s=aside.classList.toggle('show');btn.setAttribute('aria-expanded',s);});
+links.forEach(a=>a.addEventListener('click',()=>{aside.classList.remove('show');btn.setAttribute('aria-expanded','false');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){aside.classList.remove('show');btn.setAttribute('aria-expanded','false');}});
+</script>
+</body>
+</html>

@@ -1,16 +1,14 @@
 # zippp specs
 
-**North star:** Factory `DIR-001` Zippp Space (`themes/03-zippp-software-factory/entities/direction/`).  
-Living theme docs may describe **legacy as-built** (Sheet rows, credits, companion spike). Read their top banner; DIR/DEC/ROAD win on product destiny.
+**Start with the [canonical ZIPPP PRD](./PRD.md)** or its [standalone accessible HTML](./PRD.html). The HTML contains the full screen map, interactive prototype, and directly linked references. Copy just `PRD.html` for offline use. Regenerate HTML with `node scripts/build-prd.mjs`; verify it is current with `node scripts/build-prd.mjs --check`. The [diagram guide](diagrams/README.md) explains how to regenerate the artwork, and the [figure atlas](diagrams/rendered/atlas.html) collects the figures. The [interactive prototype](../apps/expo-compat/design/prototype.html) is the primary design reference, not a connected app. The [30-screen map](diagrams/prototype-review/index.html) shows the actual taps, simulated actions, and differences from Expo. [Current owner decisions and planning](../.planning/PROJECT.md) take priority over historical Factory and pivot plans.
 
-The active specs are grouped into three themes. Start with the context file,
-then open the theme that owns the area you are changing.
+The theme index below preserves earlier specifications and implementation contracts.
 
 ## Start here
 
 | File | Owns |
 |---|---|
-| [`zippp-context-for-claude.md`](./themes/03-zippp-software-factory/zippp-context-for-claude.md) | **Overarching LLM context** — product, code, deployment, risks, factory, next steps |
+| [`zippp-context-for-claude.md`](./themes/03-zippp-software-factory/zippp-context-for-claude.md) | Existing API and billing contracts, implementation history and risks |
 | [`themes/README.md`](./themes/README.md) | Theme index |
 | [`wording.txt`](./wording.txt) | **Every user-visible string** (EN/ID), parsed at runtime |
 | [`archives/README.md`](./archives/README.md) | Archive policy and historical material |

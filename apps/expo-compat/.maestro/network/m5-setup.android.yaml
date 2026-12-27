@@ -1,0 +1,39 @@
+# M5 device pass, step 1. Fixture: AUTO_APPROVE=1 (and FAIL_RECEIPT_PHOTO_ONCE unset).
+appId: com.anonymous.zipppexpocompat
+name: M5 setup - sign in, create Sheet, first account
+---
+- extendedWaitUntil:
+    visible: '^Sign in with Google$'
+    timeout: 180000
+- tapOn: '^Sign in with Google$'
+# The fixture runs with AUTO_APPROVE=1: opening the page approves it. Come back and use the manual check.
+- extendedWaitUntil:
+    notVisible: '^Sign in with Google$'
+    timeout: 20000
+    optional: true
+- launchApp:
+    appId: com.anonymous.zipppexpocompat
+    stopApp: false
+- extendedWaitUntil:
+    visible: '^I finished signing in$|^Create my Sheet$'
+    timeout: 60000
+- tapOn:
+    text: '^I finished signing in$'
+    optional: true
+- extendedWaitUntil:
+    visible: '^Create my Sheet$'
+    timeout: 60000
+- tapOn: '^Create my Sheet$'
+- extendedWaitUntil:
+    visible: '^Set up my money$'
+    timeout: 30000
+- tapOn: '^Set up my money$'
+- tapOn: '^Account name$'
+- inputText: 'BCA'
+- tapOn: '^Opening balance$'
+- inputText: '500000'
+- pressKey: Enter
+- tapOn: '^Add account and continue$'
+- extendedWaitUntil:
+    visible: '^Spent today$'
+    timeout: 30000

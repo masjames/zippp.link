@@ -1,0 +1,469 @@
+{
+  "version": 3,
+  "families": {
+    "paper": {
+      "50": "#FFFBF7",
+      "100": "#F6F1E9",
+      "200": "#E8DFD5",
+      "300": "#DED5CB",
+      "400": "#C3B9AD",
+      "500": "#A89D90",
+      "600": "#867D72",
+      "700": "#665F55",
+      "800": "#4B453E",
+      "900": "#312D27",
+      "950": "#25211D"
+    },
+    "oliveGray": {
+      "50": "#F5F6F1",
+      "100": "#ECEDE6",
+      "200": "#D9DCD0",
+      "300": "#C4C7BB",
+      "400": "#AFB2A6",
+      "500": "#9B9D91",
+      "600": "#777B70",
+      "700": "#62665B",
+      "800": "#464C42",
+      "900": "#2C332A",
+      "950": "#20271F"
+    },
+    "forest": {
+      "50": "#F1F8F2",
+      "100": "#E1EEE4",
+      "200": "#C0DBC9",
+      "300": "#9FC8AE",
+      "400": "#75A889",
+      "500": "#4A8865",
+      "600": "#3C7354",
+      "700": "#2F5E43",
+      "800": "#284832",
+      "900": "#1F3529",
+      "950": "#1C3427"
+    },
+    "sage": {
+      "50": "#F5F7F0",
+      "100": "#E9EDE2",
+      "200": "#DCE3D2",
+      "300": "#C3CCB6",
+      "400": "#AAB69A",
+      "500": "#8D9E7B",
+      "600": "#71865C",
+      "700": "#506545",
+      "800": "#30452F",
+      "900": "#203120",
+      "950": "#192819"
+    },
+    "terracotta": {
+      "50": "#FFF5EF",
+      "100": "#F7E5D9",
+      "200": "#F5CEBA",
+      "300": "#F2B79B",
+      "400": "#E19473",
+      "500": "#CE714A",
+      "600": "#BD623F",
+      "700": "#A64E2E",
+      "800": "#783721",
+      "900": "#4D2115",
+      "950": "#39170F"
+    },
+    "peach": {
+      "50": "#FFF9F5",
+      "100": "#FAE9DF",
+      "200": "#F1D4C2",
+      "300": "#ECBEAA",
+      "400": "#E6A992",
+      "500": "#DF937A",
+      "600": "#C5725B",
+      "700": "#AA513C",
+      "800": "#7C3B2D",
+      "900": "#50271E",
+      "950": "#3C1D17"
+    },
+    "cream": {
+      "50": "#FCFBF5",
+      "100": "#F5F4EA",
+      "200": "#EBE6D4",
+      "300": "#E1D9BE",
+      "400": "#CABF9E",
+      "500": "#B4A67F",
+      "600": "#958863",
+      "700": "#786B49",
+      "800": "#584E34",
+      "900": "#393221",
+      "950": "#2B2518"
+    },
+    "amber": {
+      "50": "#FFFAE9",
+      "100": "#FEF3D1",
+      "200": "#FBE4A0",
+      "300": "#EFCE7D",
+      "400": "#E3B857",
+      "500": "#D7A225",
+      "600": "#B48019",
+      "700": "#92600E",
+      "800": "#69440B",
+      "900": "#432907",
+      "950": "#311D05"
+    },
+    "crimson": {
+      "50": "#FFF2F1",
+      "100": "#FDE4E2",
+      "200": "#F8C9C4",
+      "300": "#EFA39C",
+      "400": "#E47D75",
+      "500": "#D6534E",
+      "600": "#B93B38",
+      "700": "#962C2A",
+      "800": "#6C2120",
+      "900": "#451616",
+      "950": "#331011"
+    },
+    "mineral": {
+      "50": "#F0F7FA",
+      "100": "#E0EEF5",
+      "200": "#C1DDEB",
+      "300": "#9AC2D6",
+      "400": "#72A7C2",
+      "500": "#498DAD",
+      "600": "#34728F",
+      "700": "#285B74",
+      "800": "#1D4255",
+      "900": "#132B38",
+      "950": "#0E202A"
+    },
+    "teal": {
+      "50": "#E9FAF5",
+      "100": "#D6F5ED",
+      "200": "#AFEADD",
+      "300": "#86D0BF",
+      "400": "#5BB6A1",
+      "500": "#239C85",
+      "600": "#1D8371",
+      "700": "#176A5E",
+      "800": "#134F47",
+      "900": "#0E3531",
+      "950": "#0B2926"
+    },
+    "plum": {
+      "50": "#FBF3FA",
+      "100": "#F4E6F2",
+      "200": "#E5CBE2",
+      "300": "#CFABCA",
+      "400": "#BA8BB3",
+      "500": "#A46C9C",
+      "600": "#8C5984",
+      "700": "#75466D",
+      "800": "#593352",
+      "900": "#3E2138",
+      "950": "#31182C"
+    }
+  },
+  "semantics": {
+    "background": {
+      "ref": "paper.50",
+      "value": "#FFFBF7"
+    },
+    "surface": {
+      "ref": "paper.100",
+      "value": "#F6F1E9"
+    },
+    "borderDecorative": {
+      "ref": "paper.200",
+      "value": "#E8DFD5"
+    },
+    "borderControl": {
+      "ref": "oliveGray.600",
+      "value": "#777B70"
+    },
+    "textPrimary": {
+      "ref": "forest.900",
+      "value": "#1F3529"
+    },
+    "textSecondary": {
+      "ref": "oliveGray.700",
+      "value": "#62665B"
+    },
+    "brandAccent": {
+      "ref": "terracotta.500",
+      "value": "#CE714A"
+    },
+    "actionBackground": {
+      "ref": "terracotta.700",
+      "value": "#A64E2E"
+    },
+    "actionForeground": {
+      "ref": "paper.50",
+      "value": "#FFFBF7"
+    },
+    "actionPressed": {
+      "ref": "terracotta.800",
+      "value": "#783721"
+    },
+    "focusRing": {
+      "ref": "mineral.600",
+      "value": "#34728F"
+    },
+    "captureBackground": {
+      "ref": "forest.950",
+      "value": "#1C3427"
+    },
+    "captureForeground": {
+      "ref": "paper.50",
+      "value": "#FFFBF7"
+    },
+    "balanceSurface": {
+      "ref": "sage.200",
+      "value": "#DCE3D2"
+    },
+    "expenseSurface": {
+      "ref": "peach.100",
+      "value": "#FAE9DF"
+    },
+    "successBackground": {
+      "ref": "forest.100",
+      "value": "#E1EEE4"
+    },
+    "successText": {
+      "ref": "forest.700",
+      "value": "#2F5E43"
+    },
+    "warningBackground": {
+      "ref": "amber.100",
+      "value": "#FEF3D1"
+    },
+    "warningText": {
+      "ref": "amber.700",
+      "value": "#92600E"
+    },
+    "errorBackground": {
+      "ref": "crimson.100",
+      "value": "#FDE4E2"
+    },
+    "errorText": {
+      "ref": "crimson.700",
+      "value": "#962C2A"
+    },
+    "infoBackground": {
+      "ref": "mineral.100",
+      "value": "#E0EEF5"
+    },
+    "infoText": {
+      "ref": "mineral.700",
+      "value": "#285B74"
+    }
+  },
+  "darkSemantics": {
+    "background": {
+      "ref": "forest.950",
+      "value": "#1C3427"
+    },
+    "surface": {
+      "ref": "forest.900",
+      "value": "#1F3529"
+    },
+    "textPrimary": {
+      "ref": "paper.50",
+      "value": "#FFFBF7"
+    },
+    "textSecondary": {
+      "ref": "sage.300",
+      "value": "#C3CCB6"
+    },
+    "actionBackground": {
+      "ref": "terracotta.300",
+      "value": "#F2B79B"
+    },
+    "actionForeground": {
+      "ref": "forest.950",
+      "value": "#1C3427"
+    },
+    "actionPressed": {
+      "ref": "terracotta.400",
+      "value": "#E19473"
+    },
+    "focusRing": {
+      "ref": "mineral.300",
+      "value": "#9AC2D6"
+    },
+    "borderControl": {
+      "ref": "sage.500",
+      "value": "#8D9E7B"
+    },
+    "borderDecorative": {
+      "ref": "forest.800",
+      "value": "#284832"
+    },
+    "successBackground": {
+      "ref": "forest.800",
+      "value": "#284832"
+    },
+    "successText": {
+      "ref": "sage.100",
+      "value": "#E9EDE2"
+    },
+    "warningBackground": {
+      "ref": "amber.900",
+      "value": "#432907"
+    },
+    "warningText": {
+      "ref": "amber.200",
+      "value": "#FBE4A0"
+    },
+    "errorBackground": {
+      "ref": "crimson.900",
+      "value": "#451616"
+    },
+    "errorText": {
+      "ref": "crimson.200",
+      "value": "#F8C9C4"
+    },
+    "infoBackground": {
+      "ref": "mineral.900",
+      "value": "#132B38"
+    },
+    "infoText": {
+      "ref": "mineral.200",
+      "value": "#C1DDEB"
+    }
+  },
+  "legacyTokens": {
+    "ink": "#1F3529",
+    "muted": "#777B70",
+    "faint": "#9B9D91",
+    "line": "#E8DFD5",
+    "controlLine": "#DED5CB",
+    "action": "#CE714A",
+    "paper": "#FFFBF7",
+    "soft": "#F6F1E9",
+    "sage": "#DCE3D2",
+    "sageStrong": "#AAB69A",
+    "sageWash": "#E9EDE2",
+    "sageInk": "#30452F",
+    "peach": "#FAE9DF",
+    "peachStrong": "#F1D4C2",
+    "terracotta": "#CE714A",
+    "terracottaDark": "#BD623F",
+    "terracottaWash": "#F7E5D9",
+    "cream": "#F5F4EA",
+    "capture": "#1C3427"
+  },
+  "chartColors": [
+    {
+      "ref": "forest.600",
+      "value": "#3C7354"
+    },
+    {
+      "ref": "terracotta.500",
+      "value": "#CE714A"
+    },
+    {
+      "ref": "mineral.600",
+      "value": "#34728F"
+    },
+    {
+      "ref": "amber.600",
+      "value": "#B48019"
+    },
+    {
+      "ref": "plum.600",
+      "value": "#8C5984"
+    },
+    {
+      "ref": "teal.600",
+      "value": "#1D8371"
+    }
+  ],
+  "textPairs": [
+    {
+      "name": "Body",
+      "background": "#FFFBF7",
+      "foreground": "#1F3529",
+      "ratio": 12.75,
+      "passesAA": true
+    },
+    {
+      "name": "Secondary text",
+      "background": "#FFFBF7",
+      "foreground": "#62665B",
+      "ratio": 5.71,
+      "passesAA": true
+    },
+    {
+      "name": "Primary button",
+      "background": "#A64E2E",
+      "foreground": "#FFFBF7",
+      "ratio": 5.44,
+      "passesAA": true
+    },
+    {
+      "name": "Capture button",
+      "background": "#1C3427",
+      "foreground": "#FFFBF7",
+      "ratio": 12.99,
+      "passesAA": true
+    },
+    {
+      "name": "Sage surface",
+      "background": "#DCE3D2",
+      "foreground": "#1F3529",
+      "ratio": 9.98,
+      "passesAA": true
+    },
+    {
+      "name": "Peach surface",
+      "background": "#FAE9DF",
+      "foreground": "#1F3529",
+      "ratio": 11.12,
+      "passesAA": true
+    },
+    {
+      "name": "Success",
+      "background": "#E1EEE4",
+      "foreground": "#2F5E43",
+      "ratio": 6.26,
+      "passesAA": true
+    },
+    {
+      "name": "Warning",
+      "background": "#FEF3D1",
+      "foreground": "#92600E",
+      "ratio": 4.86,
+      "passesAA": true
+    },
+    {
+      "name": "Error",
+      "background": "#FDE4E2",
+      "foreground": "#962C2A",
+      "ratio": 6.46,
+      "passesAA": true
+    },
+    {
+      "name": "Information",
+      "background": "#E0EEF5",
+      "foreground": "#285B74",
+      "ratio": 6.24,
+      "passesAA": true
+    },
+    {
+      "name": "Dark canvas",
+      "background": "#1C3427",
+      "foreground": "#FFFBF7",
+      "ratio": 12.99,
+      "passesAA": true
+    },
+    {
+      "name": "Dark secondary",
+      "background": "#1C3427",
+      "foreground": "#C3CCB6",
+      "ratio": 8.05,
+      "passesAA": true
+    },
+    {
+      "name": "Dark primary button",
+      "background": "#F2B79B",
+      "foreground": "#1C3427",
+      "ratio": 7.66,
+      "passesAA": true
+    }
+  ]
+}

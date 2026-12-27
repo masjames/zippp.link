@@ -9,7 +9,7 @@ const wording: Record<string, string> = WORDING;
 export function useAppLanguage(): AppLanguage {
   const [language, setLanguage] = useState<AppLanguage>("en");
   useEffect(() => {
-    const saved = document.cookie
+    const saved = typeof document === "undefined" ? undefined : document.cookie
       .split(";")
       .map((part) => part.trim())
       .find((part) => part.startsWith(`${LANG_COOKIE}=`))

@@ -3,11 +3,10 @@
 import GoogleIntegrations from "./GoogleIntegrations";
 import GoogleSignInButton from "./GoogleSignInButton";
 import HeroSnapSheet from "./HeroSnapSheet";
-import ImpactProof from "./ImpactProof";
 import LandingNav from "./LandingNav";
 import MediaPlaceholder from "./MediaPlaceholder";
 import SiteFooter from "./SiteFooter";
-import TemplateGallery from "./TemplateGallery";
+import PersonalFeatures from "./PersonalFeatures";
 import type { BusinessInfo } from "@/lib/business";
 import type { LandingAssets } from "@/lib/landing-assets";
 import { MIN_TOPUP_IDR } from "@/lib/billing/config";
@@ -82,7 +81,12 @@ export default function Landing({
                                     <RichText text={t("landing.hero.body")} />
                                 </p>
                                 <div className="mt-8">
-                                    <GoogleSignInButton t={t} />
+                                    <a
+                                        href="/app"
+                                        className="inline-flex items-center rounded-full border-2 border-line bg-white px-6 py-3.5 text-base font-semibold text-ink shadow-sm transition hover:border-mist hover:bg-page"
+                                    >
+                                        {t("landing.hero.cta")}
+                                    </a>
                                 </div>
                             </div>
                             <div className="relative order-1 flex w-full min-w-0 justify-center lg:order-2 lg:justify-end">
@@ -101,29 +105,11 @@ export default function Landing({
                     </section>
 
                     <section
-                        id="testimonials"
-                        className="border-y border-line bg-surface"
-                    >
-                        <div className="mx-auto w-full min-w-0 max-w-[980px] px-4 pb-14 pt-16 sm:px-6 sm:pt-20">
-                            <ImpactProof t={t} />
-                        </div>
-                    </section>
-
-                    <section
                         id="product"
                         className="border-y border-line bg-[#e8e4e0]"
                     >
                         <div className="mx-auto w-full min-w-0 max-w-[980px] px-4 py-14 sm:px-6">
-                            <h2 className="max-w-[36ch] break-words font-head text-3xl font-extrabold tracking-tight sm:text-4xl">
-                                <RichText text={t("landing.showcase.title")} />
-                            </h2>
-                            <div className="mt-8 min-w-0">
-                                <TemplateGallery
-                                    t={t}
-                                    lang={lang}
-                                    region={region}
-                                />
-                            </div>
+                            <PersonalFeatures t={t} />
                         </div>
                     </section>
 
@@ -172,10 +158,10 @@ export default function Landing({
                             <RichText text={t("landing.foot.title")} />
                         </h2>
                         <a
-                            href="/api/auth/login"
+                            href="/app"
                             className="mt-6 inline-flex items-center rounded-full bg-brand px-7 py-4 font-semibold text-ink"
                         >
-                            {t("landing.foot.cta")}
+                            {t("landing.hero.cta")}
                         </a>
                     </footer>
                 </main>

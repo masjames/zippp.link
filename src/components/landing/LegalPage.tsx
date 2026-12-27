@@ -53,7 +53,7 @@ export default function LegalPage({
         refundHref: legalHref("refund", lang),
         pricingHref: legalHref("pricing", lang),
         contactHref: legalHref("contact", lang),
-        updated: t("legal.updated"),
+        updated: t(`legal.${id}.updated`, t("legal.updated")),
     };
 
     const body = fill(t(`legal.${id}.body`), values);

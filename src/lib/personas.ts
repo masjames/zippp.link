@@ -79,3 +79,7 @@ export function personaHref(id: PersonaId, region: Region): string {
 export function masterHref(region: Region): string {
     return region === "id" ? "/id" : "/";
 }
+
+/** Pages still linked from nav, footer, sitemap and structured data. Owner decision 2026-11-24: zippp now
+ * focuses on personal finance; only the personal spending page stays, the others redirect home. */
+export const LISTED_PERSONAS: PersonaDef[] = PERSONAS.filter((p) => p.id === "expenses");

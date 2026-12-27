@@ -1,0 +1,362 @@
+[
+  {
+    "key": "welcome",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "See your money clearly, without the work of budgeting."
+    ]
+  },
+  {
+    "key": "setup",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Initial setup"
+    ]
+  },
+  {
+    "key": "home",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": []
+  },
+  {
+    "key": "expense",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Add expense"
+    ]
+  },
+  {
+    "key": "receipt",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Capture receipt"
+    ]
+  },
+  {
+    "key": "inbox",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Receipt inbox"
+    ]
+  },
+  {
+    "key": "receiptReview",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Review receipt"
+    ]
+  },
+  {
+    "key": "income",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Record income"
+    ]
+  },
+  {
+    "key": "activity",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Activity"
+    ]
+  },
+  {
+    "key": "transaction",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Transaction details"
+    ]
+  },
+  {
+    "key": "spending",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Spending details",
+      "By category",
+      "Transactions"
+    ]
+  },
+  {
+    "key": "accounts",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Accounts & balances"
+    ]
+  },
+  {
+    "key": "plans",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Cash flow"
+    ]
+  },
+  {
+    "key": "bill",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Payment details"
+    ]
+  },
+  {
+    "key": "goal",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Savings goal"
+    ]
+  },
+  {
+    "key": "coaching",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Coaching"
+    ]
+  },
+  {
+    "key": "settings",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Settings"
+    ]
+  },
+  {
+    "key": "wellbeing",
+    "size": "360x715",
+    "width": 360,
+    "height": 715,
+    "documentWidth": 360,
+    "headings": [
+      "Well-being check-in"
+    ]
+  },
+  {
+    "key": "welcome",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "See your money clearly, without the work of budgeting."
+    ]
+  },
+  {
+    "key": "setup",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Initial setup"
+    ]
+  },
+  {
+    "key": "home",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": []
+  },
+  {
+    "key": "expense",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Add expense"
+    ]
+  },
+  {
+    "key": "receipt",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Capture receipt"
+    ]
+  },
+  {
+    "key": "inbox",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Receipt inbox"
+    ]
+  },
+  {
+    "key": "receiptReview",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Review receipt"
+    ]
+  },
+  {
+    "key": "income",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Record income"
+    ]
+  },
+  {
+    "key": "activity",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Activity"
+    ]
+  },
+  {
+    "key": "transaction",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Transaction details"
+    ]
+  },
+  {
+    "key": "spending",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Spending details",
+      "By category",
+      "Transactions"
+    ]
+  },
+  {
+    "key": "accounts",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Accounts & balances"
+    ]
+  },
+  {
+    "key": "plans",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Cash flow"
+    ]
+  },
+  {
+    "key": "bill",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Payment details"
+    ]
+  },
+  {
+    "key": "goal",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Savings goal"
+    ]
+  },
+  {
+    "key": "coaching",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Coaching"
+    ]
+  },
+  {
+    "key": "settings",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Settings"
+    ]
+  },
+  {
+    "key": "wellbeing",
+    "size": "390x844",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "headings": [
+      "Well-being check-in"
+    ]
+  }
+]

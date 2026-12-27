@@ -1,0 +1,57 @@
+import { StyleSheet } from "react-native";
+
+const ink = "#1F3529";
+const muted = "#4E6457";
+const cream = "#FFFBF7";
+const line = "#E2E7DC";
+
+export const moneyV11Styles = StyleSheet.create({
+  screen: { width: "100%", gap: 8, paddingHorizontal: 2, paddingBottom: 10 },
+  walletCard: { minHeight: 194, overflow: "hidden", position: "relative", paddingHorizontal: 16, paddingTop: 13, paddingBottom: 12, borderRadius: 24, backgroundColor: "#DCE3D2" },
+  walletLabel: { color: ink, fontSize: 15, lineHeight: 20, fontWeight: "700" },
+  walletTotal: { color: ink, fontSize: 39, lineHeight: 47, fontWeight: "800", letterSpacing: -1.35, fontVariant: ["tabular-nums"], marginTop: 2, marginBottom: 4 },
+  walletRows: { zIndex: 2, position: "relative", width: "100%" },
+  walletRow: { minHeight: 42, flexDirection: "row", alignItems: "center", gap: 8, borderTopWidth: 1, borderTopColor: "#C6D1C0" },
+  walletName: { flex: 1, minWidth: 0, color: ink, fontSize: 14, lineHeight: 19, fontWeight: "600" },
+  walletAmount: { color: ink, fontSize: 15, lineHeight: 20, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  chevron: { color: "#345C46", fontSize: 21, lineHeight: 24, marginLeft: 1 },
+  walletEmpty: { minHeight: 48, justifyContent: "center", gap: 2, borderTopWidth: 1, borderTopColor: "#C6D1C0" },
+  walletEmptyTitle: { color: ink, fontSize: 13, lineHeight: 18, fontWeight: "700" },
+  walletEmptyBody: { color: muted, fontSize: 11, lineHeight: 15 },
+  walletArt: { position: "absolute", top: 18, right: -21, width: 142, height: 95, opacity: 0.29 },
+  walletArtBack: { position: "absolute", top: 8, left: 10, width: 105, height: 42, borderRadius: 11, backgroundColor: "#506545", transform: [{ rotate: "-12deg" }] },
+  walletArtCard: { position: "absolute", top: 16, left: 35, width: 67, height: 29, borderRadius: 5, backgroundColor: "#E1EEE4", transform: [{ rotate: "-7deg" }] },
+  walletArtBody: { position: "absolute", top: 34, left: 11, width: 105, height: 45, borderRadius: 8, borderBottomLeftRadius: 14, backgroundColor: "#75A889" },
+  walletArtClasp: { position: "absolute", top: 47, left: 83, width: 39, height: 20, borderTopLeftRadius: 12, borderBottomLeftRadius: 12, backgroundColor: "#9FC8AE" },
+  forecastCard: { minHeight: 115, paddingHorizontal: 16, paddingVertical: 13, gap: 3, borderRadius: 22, backgroundColor: "#F7E5D9", overflow: "hidden" },
+  forecastHeader: { minHeight: 25, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  forecastTitle: { flex: 1, minWidth: 0, color: ink, fontSize: 15, lineHeight: 20, fontWeight: "700" },
+  forecastAmount: { color: ink, fontSize: 28, lineHeight: 35, fontWeight: "800", letterSpacing: -0.55, fontVariant: ["tabular-nums"] },
+  forecastDetail: { color: muted, fontSize: 12, lineHeight: 17, fontWeight: "600", fontVariant: ["tabular-nums"] },
+  forecastUnavailable: { minHeight: 58, justifyContent: "center", gap: 2 },
+  forecastUnavailableTitle: { color: ink, fontSize: 15, lineHeight: 20, fontWeight: "700" },
+  forecastUnavailableBody: { color: muted, fontSize: 12, lineHeight: 17 },
+  spendingCard: { minHeight: 82, paddingHorizontal: 16, paddingVertical: 11, borderWidth: 1, borderColor: line, borderRadius: 20, justifyContent: "center", gap: 3, backgroundColor: cream },
+  spendingTitle: { color: ink, fontSize: 15, lineHeight: 20, fontWeight: "700" },
+  spendingLine: { minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  spendingLineCompact: { flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", gap: 0 },
+  spendingTotalTap: { flex: 1, minWidth: 0, minHeight: 44, justifyContent: "center" },
+  spendingTotalTapCompact: { flex: 0, width: "100%" },
+  periodPicker: { maxWidth: "48%", minWidth: 44, minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 2 },
+  periodPickerCompact: { width: "100%", maxWidth: "100%", justifyContent: "space-between" },
+  spendingPeriod: { flexShrink: 1, color: muted, fontSize: 11, lineHeight: 15, fontWeight: "600", textAlign: "right" },
+  spendingPeriodCompact: { flex: 1, minWidth: 0, textAlign: "left" },
+  spendingAmount: { color: ink, fontSize: 24, lineHeight: 30, fontWeight: "800", letterSpacing: -0.35, fontVariant: ["tabular-nums"] },
+
+  savingsCard: { minHeight: 66, paddingHorizontal: 16, paddingVertical: 11, borderRadius: 20, backgroundColor: "#EDF0E7", gap: 2 },
+  savingsLine: { minHeight: 24, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  savingsTitle: { flex: 1, color: ink, fontSize: 15, lineHeight: 20, fontWeight: "700" },
+  savingsAmount: { color: ink, fontSize: 15, lineHeight: 20, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  savingsLabel: { color: muted, fontSize: 12, lineHeight: 17, fontWeight: "600" },
+  actions: { flexDirection: "row", gap: 8, marginTop: 1 },
+  action: { flex: 1, minWidth: 0, minHeight: 46, justifyContent: "center", alignItems: "center", paddingHorizontal: 8, borderWidth: 1, borderColor: ink, borderRadius: 15, backgroundColor: "transparent" },
+  actionText: { color: ink, fontSize: 13, lineHeight: 17, fontWeight: "700", textAlign: "center" },
+  links: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginTop: 1 },
+  link: { minHeight: 36, justifyContent: "center", paddingHorizontal: 11, borderWidth: 1, borderColor: "#C6D1C0", borderRadius: 11, backgroundColor: cream },
+  linkText: { color: ink, fontSize: 12, lineHeight: 16, fontWeight: "600" },
+});

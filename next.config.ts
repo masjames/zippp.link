@@ -26,10 +26,6 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/rn", destination: "/rn/index.html" },
         { source: "/rn/demo", destination: "/rn/demo.html" },
-        { source: "/rn/inbox", destination: "/rn/inbox.html" },
-        { source: "/rn/capture", destination: "/rn/capture.html" },
-        { source: "/rn/sheet", destination: "/rn/sheet.html" },
-        { source: "/rn/settings", destination: "/rn/settings.html" },
         { source: "/rn/join", destination: "/rn/join.html" },
         { source: "/rn/space", destination: "/rn/space.html" },
         { source: "/rn/topup", destination: "/rn/topup.html" },
@@ -50,7 +46,17 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       { source: "/join", destination: "/rn/join", permanent: false },
+      // Owner decision 2026-11-24: zippp focuses on personal finance. Retired use-case and comparison pages go home.
+      { source: "/:page(for-purchasing|for-sales|for-reimbursement)", destination: "/", permanent: false },
+      { source: "/id/:page(for-purchasing|for-sales|for-reimbursement)", destination: "/id", permanent: false },
+      { source: "/:page(vs-expensify|vs-scan2sheet|vs-sheetify|vs-smartscandoc|vs-snaply|vs-typing)", destination: "/", permanent: false },
+      { source: "/id/:page(vs-expensify|vs-scan2sheet|vs-sheetify|vs-smartscandoc|vs-snaply|vs-typing)", destination: "/id", permanent: false },
       { source: "/app/topup/qris/:id", destination: "/rn/topup/qris/:id", permanent: false },
+      { source: "/app/topup", destination: "/rn/topup", permanent: false },
+      // One app UI (2026-11-23): the old Next web app and old Expo screens open the 18-screen app.
+      { source: "/app", destination: "/rn/demo", permanent: false },
+      { source: "/app/:path*", destination: "/rn/demo", permanent: false },
+      { source: "/rn/:old(inbox|capture|sheet|settings)", destination: "/rn/demo", permanent: false },
     ];
   },
 };

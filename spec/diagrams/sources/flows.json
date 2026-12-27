@@ -1,0 +1,171 @@
+{
+  "entry": {
+    "steps": [
+      {"title": "Public site", "role": "context", "body": "Public information only. Open Expo Web or Android.", "glyph": "globe"},
+      {"title": "Sign in", "role": "client", "body": "Complete Google consent and establish a session.", "glyph": "google"},
+      {"title": "Connect and load", "role": "action", "body": "Attach or explicitly create; add the first account if missing. Read scoped Sheet data.", "glyph": "googlesheets"},
+      {"title": "Home", "role": "confirmed", "body": "Show balance, today’s spending, and recent Activity.", "glyph": "house"}
+    ],
+    "branches": [
+      {"title": "Consent denied or incomplete", "role": "blocked", "body": "Stay at sign-in. Unverified identity creates no session.", "label": "At Step 2", "refs": [{"label": "Auth and setup details", "target": "fig-setup"}]},
+      {"title": "Create reply uncertain", "role": "pending", "body": "Retry the same create-once claim, never create another workbook.", "label": "At Step 3", "refs": [{"label": "Workbook recovery", "target": "fig-setup"}]},
+      {"title": "Read fails", "role": "pending", "body": "Initial read: unavailable and Retry. Later: scoped last confirmed values with stale label and check time.", "label": "At Step 3", "refs": [{"label": "Workspace states", "target": "fig-workspace"}]}
+    ],
+    "branchesLabel": "Branches before Home"
+  },
+  "setup": {
+    "steps": [
+      {"title": "Google consent", "role": "client", "body": "Web cookie or Android system browser with verifier-bound one-time return.", "glyph": "google"},
+      {"title": "Select or create", "role": "action", "body": "List owned compatible Sheets. Attach without rewriting; create only on explicit request.", "glyph": "googlesheets"},
+      {"title": "Load the workspace", "role": "confirmed", "body": "Create the first named account with kind and opening balance if missing. Returning users read confirmed records.", "glyph": "wallet"}
+    ],
+    "branches": [
+      {"title": "Invalid state, denied or incomplete consent", "role": "blocked", "body": "No credentials or session; no sample data.", "label": "Consent check"},
+      {"title": "Existing workbook", "role": "context", "body": "Reconnect without replacing tabs or mappings, including My spending where supported.", "label": "Attach"},
+      {"title": "Creation uncertain", "role": "pending", "body": "Same identity and matching create-once claim. Find the original or wait; do not create a duplicate.", "label": "Create", "refs": [{"label": "Pending vs. confirmed", "target": "fig-retry"}]}
+    ],
+    "branchesLabel": "Setup decisions"
+  },
+  "workspace": {
+    "states": {
+      "loading": {"title": "Loading", "role": "client", "glyph": "folder-open"},
+      "ready": {"title": "Ready", "role": "confirmed", "glyph": "check"},
+      "unavailable": {"title": "Unavailable", "role": "blocked", "glyph": "shield-alert"},
+      "stale": {"title": "Stale", "role": "pending", "glyph": "circle-help"}
+    },
+    "transitions": [
+      {"from": "loading", "to": "ready", "event": "Sheet read succeeds", "body": "Show confirmed records and freshness for the active workbook."},
+      {"from": "loading", "to": "unavailable", "event": "First read fails", "body": "No usable snapshot. Show Retry, not zero or example balances."},
+      {"from": "ready", "to": "stale", "event": "Later read fails", "body": "Keep only the same-scope last confirmed value with last-check time."},
+      {"from": "unavailable", "to": "loading", "event": "Retry"},
+      {"from": "stale", "to": "loading", "event": "Retry"}
+    ]
+  },
+  "manual-entry": {
+    "steps": [
+      {"title": "Choose entry type", "role": "client", "body": "From Home, open Expense or Income.", "glyph": "wallet"},
+      {"title": "Enter and save", "role": "action", "body": "Whole-rupiah amount, description, account, date, optional category.", "glyph": "file-text"},
+      {"title": "Validate and confirm", "role": "confirmed", "body": "Server checks fields and ownership, writes RAW, and returns a confirmed snapshot.", "glyph": "badge-check"}
+    ],
+    "branches": [
+      {"title": "No account", "role": "context", "body": "Go to Initial setup.", "label": "Before entry"},
+      {"title": "Invalid fields", "role": "blocked", "body": "Keep the form open and correct fields.", "label": "After save"},
+      {"title": "Cancel", "role": "context", "body": "No Sheet write.", "label": "Before confirmation"},
+      {"title": "Response lost", "role": "pending", "body": "Remain pending and retry with original key and scope.", "label": "Uncertain save", "refs": [{"label": "Safe retry", "target": "fig-retry"}]}
+    ],
+    "branchesLabel": "Where the path can stop"
+  },
+  "statement": {
+    "steps": [
+      {"title": "Pick account and file", "role": "client", "body": "CSV/XLSX only; at most 256 KiB and 100 rows. Import requires entitlement.", "glyph": "file-spreadsheet"},
+      {"title": "Review preview", "role": "pending", "body": "Separate valid new, invalid, and duplicate rows. No Sheet write.", "glyph": "search"},
+      {"title": "Select and confirm", "role": "action", "body": "Choose only valid new rows. Check destination, amount, date, direction, normalized description and statement key.", "glyph": "clipboard-check"},
+      {"title": "Import once", "role": "confirmed", "body": "Only still-eligible selected rows can become transactions.", "glyph": "check"}
+    ],
+    "branches": [
+      {"title": "Reject unsupported file or invalid selection", "role": "blocked", "body": "PDF or excess limit rejected. Empty selection cannot import; closing preview writes nothing.", "label": "Before import"},
+      {"title": "Expired or duplicates changed", "role": "pending", "body": "Re-preview and review before confirmation. Reopening the same file marks previously imported rows as duplicates.", "label": "Moment of truth · Duplicate prevention"}
+    ],
+    "branchesLabel": "Review and duplicate prevention"
+  },
+  "correction": {
+    "steps": [
+      {"title": "Find in Activity", "role": "client", "body": "Search or filter. Open a result to inspect stored amount, date, and account.", "glyph": "search"},
+      {"title": "Choose edit or undo", "role": "action", "body": "Edit in place with current version, or explicitly confirm undo. Transfer detail shows both accounts.", "glyph": "rotate-ccw"},
+      {"title": "Confirm correction", "role": "confirmed", "body": "Recompute totals. Moving an expense refunds old account and debits the new; undo reverses once.", "glyph": "check"}
+    ],
+    "branches": [
+      {"title": "No results or missing row", "role": "context", "body": "Clear filters, or return to Activity if the entry no longer exists."},
+      {"title": "Stale version", "role": "blocked", "body": "Reject edit. Refresh and let the user retry with current details."}
+    ],
+    "branchesLabel": "Recovery before an edit is applied"
+  },
+  "move-money": {
+    "steps": [
+      {"title": "Pick a move", "role": "client", "body": "Transfer between accounts or contribute to a named savings goal with a target.", "glyph": "wallet"},
+      {"title": "Check destination and funds", "role": "action", "body": "Accounts must differ. Contribution goes from non-savings to savings.", "glyph": "target"},
+      {"title": "Move accepted funds", "role": "confirmed", "body": "Source decreases; destination increases. Total funds and spending stay unchanged.", "glyph": "check"}
+    ],
+    "branches": [
+      {"title": "Same account, invalid account, or insufficient funds", "role": "blocked", "body": "Reject the write; no money moves."}
+    ],
+    "branchesLabel": "Before the move"
+  },
+  "bills": {
+    "steps": [
+      {"title": "Schedule", "role": "pending", "body": "Set title, amount, due date, recurrence, and reminder. Forecast changes only.", "glyph": "calendar-days"},
+      {"title": "Mark paid", "role": "action", "body": "Choose an account and confirm. Server checks funds.", "glyph": "clipboard-check"},
+      {"title": "Paid", "role": "confirmed", "body": "One expense; create next monthly bill once via nextBillId, if applicable.", "glyph": "check"}
+    ],
+    "branches": [
+      {"title": "Edit unpaid bill", "role": "context", "body": "Forecast only; reject stale version and refresh."},
+      {"title": "Reminders are optional", "role": "client", "body": "Android local at 09:00, permission-gated; Web explains unavailable. Scheduling is not delivery proof."},
+      {"title": "Insufficient funds", "role": "blocked", "body": "Reject payment; no confirmed expense."}
+    ],
+    "branchesLabel": "While the bill is unpaid"
+  },
+  "space-access": {
+    "steps": [
+      {"title": "Owner invites", "role": "client", "body": "Create Space, explain access, send invitation.", "glyph": "users"},
+      {"title": "Mate signs in and accepts", "role": "action", "body": "Use /join and a valid, unexpired invitation.", "glyph": "key-round"},
+      {"title": "Authorized Space actions", "role": "ops", "body": "Check membership and role for each asset/goal change, leave, or removal.", "glyph": "shield-check"}
+    ],
+    "branches": [
+      {"title": "Expired invite or unauthorized action", "role": "blocked", "body": "Reject entry or action; no access is granted."},
+      {"title": "Personal data remains private", "role": "confirmed", "body": "No member gets personal transactions, Sheet, or Drive access."}
+    ],
+    "branchesLabel": "Permission boundary"
+  },
+  "billing": {
+    "steps": [
+      {"title": "Web top-up", "role": "client", "body": "Only if approved; no offer to buy unavailable functionality.", "glyph": "monitor"},
+      {"title": "Server confirms order", "role": "ops", "body": "Existing server order flow and signed provider notifications.", "glyph": "shield-check"},
+      {"title": "Credit ledger", "role": "ops", "body": "Grant idempotently; spending is atomic and entitlement is server-checked.", "glyph": "coins"}
+    ],
+    "branches": [
+      {"title": "Canceled or unconfirmed", "role": "blocked", "body": "No credit grant."},
+      {"title": "Native app", "role": "blocked", "body": "No checkout."}
+    ],
+    "branchesLabel": "Paths that cannot grant credit"
+  },
+  "disconnect": {
+    "steps": [
+      {"title": "Choose in Settings", "role": "client", "body": "Confirm disconnect or choose logout.", "glyph": "log-out"},
+      {"title": "Clear only matching state", "role": "action", "body": "Unlink selected workbook or end session. Invalidate matching cache/previews; clear identity-bound drafts as required.", "glyph": "shield-check"},
+      {"title": "Files remain", "role": "confirmed", "body": "Google Sheet rows and Drive photos remain accessible to their owner.", "glyph": "folder-open"}
+    ],
+    "branches": [
+      {"title": "Return later", "role": "client", "body": "Sign in or reconnect as needed."},
+      {"title": "Device revoked or scope changed", "role": "blocked", "body": "Reject revoked device restore. A new user/workbook must not inherit old totals, previews, or pending writes."},
+      {"title": "Delete account or revoke Google access", "role": "context", "body": "Follow separate deletion, support, or Google permission-revocation instructions."}
+    ],
+    "branchesLabel": "Session and workbook lifecycle"
+  },
+  "admin": {
+    "steps": [
+      {"title": "Operator opens admin", "role": "client", "body": "Use /admin or the server admin routes.", "glyph": "user"},
+      {"title": "Check admin", "role": "action", "body": "Non-admin or signed-out requests receive 404.", "glyph": "shield-check"}
+    ],
+    "branches": [
+      {"title": "Invite tester", "role": "ops", "body": "One-time invite claimable by matching Google account.", "label": "Allowed action"},
+      {"title": "Grant credit", "role": "ops", "body": "Idempotent per key. A reason creates one notice and sends email; email failure does not block the grant.", "label": "Allowed action"},
+      {"title": "Personal records", "role": "blocked", "body": "No user Sheet or Drive read access.", "label": "Prohibited"}
+    ],
+    "branchesLabel": "Only after the admin check"
+  },
+  "retry": {
+    "states": {
+      "sent": {"title": "Write sent", "role": "action", "glyph": "file-check"},
+      "pending": {"title": "Pending", "role": "pending", "glyph": "circle-help"},
+      "confirmed": {"title": "Confirmed", "role": "confirmed", "glyph": "check"},
+      "rejected": {"title": "Rejected", "role": "blocked", "glyph": "shield-alert"}
+    },
+    "transitions": [
+      {"from": "sent", "to": "confirmed", "event": "Confirmed response arrives", "body": "Show the saved result, not just that the request was sent."},
+      {"from": "sent", "to": "pending", "event": "Reply is lost or uncertain", "body": "Do not claim success or enter a second expense."},
+      {"from": "pending", "to": "confirmed", "event": "Original operation resolves on retry", "body": "Same user, workbook, key and fingerprint. Reuse upload ID for photos. Replay the saved result if already complete."},
+      {"from": "pending", "to": "rejected", "event": "Changed action or scope", "body": "Reject a changed fingerprint. Do not send prior pending work to another workbook."},
+      {"from": "sent", "to": "rejected", "event": "Safe coordination unavailable", "body": "Fail closed. A local lock and Drive revision check do not prove multi-instance safety."}
+    ]
+  }
+}

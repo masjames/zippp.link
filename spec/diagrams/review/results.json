@@ -1,0 +1,57 @@
+{
+  "chromium": "158.0.8127.108",
+  "node": "v23.9.0",
+  "checks": [
+    "All seven palette role pairs and paper/role badge pairs meet 4.5:1",
+    "Across all three widths: 15 section leads, 9 requirement leads, six color roles, 69 priority labels, four emphasized release statuses, and inline phrase highlights in every main section",
+    "Skip link and all four full-size toggles and scroll regions work by keyboard at 390px",
+    "All 11 journey stops form one scrollable track at 1440/768/390px, with ten arrows and all 30 prototype captures. Keyboard scroll, previous/next, phase jumps and a screenshot-to-screen link work offline at 390px.",
+    "Six mockup figures show 13 refined screens and 3 baselines with readable callouts; original wireframe opens with the keyboard",
+    "Embedded prototype map: 30 images decoded in the isolated copy, linked Home to Cash flow at 390px",
+    "Interactive embedded prototype: Welcome → workbook picker → Home → Cash flow without companion files",
+    "Indonesian HTML, Markdown, OCR source and figure index are reachable inside the isolated file",
+    "Print PDF generated; Eraser images visible, zoom and permalink controls hidden",
+    "Isolated PRD and repository atlas load offline with zero HTTP requests, missing resources or browser warnings"
+  ],
+  "report": [
+    {
+      "width": 1440,
+      "ids": 253,
+      "unique": 253,
+      "figures": 40,
+      "tables": 65,
+      "overflow": [],
+      "broken": [],
+      "badImages": [],
+      "separateLinks": [],
+      "badLabels": [],
+      "resources": []
+    },
+    {
+      "width": 768,
+      "ids": 253,
+      "unique": 253,
+      "figures": 40,
+      "tables": 65,
+      "overflow": [],
+      "broken": [],
+      "badImages": [],
+      "separateLinks": [],
+      "badLabels": [],
+      "resources": []
+    },
+    {
+      "width": 390,
+      "ids": 253,
+      "unique": 253,
+      "figures": 40,
+      "tables": 65,
+      "overflow": [],
+      "broken": [],
+      "badImages": [],
+      "separateLinks": [],
+      "badLabels": [],
+      "resources": []
+    }
+  ]
+}

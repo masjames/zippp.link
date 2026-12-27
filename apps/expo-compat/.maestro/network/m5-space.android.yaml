@@ -1,0 +1,31 @@
+# M5: shared Space on Android against the fixture. Starts on Settings.
+appId: com.anonymous.zipppexpocompat
+name: M5 space - create a Space and add a shared asset
+---
+- tapOn: '^Space$'
+- extendedWaitUntil:
+    visible: '^Space name$'
+    timeout: 20000
+- tapOn: '^Space name$'
+- inputText: 'Family'
+- pressKey: Enter
+- tapOn: '^Create Space$'
+- extendedWaitUntil:
+    visible: 'Family · Owner'
+    timeout: 20000
+- scrollUntilVisible:
+    element: '^Name$'
+    direction: DOWN
+- tapOn: '^Name$'
+- inputText: 'Family car'
+- pressKey: Enter
+- tapOn: '^Value$'
+- inputText: '1000'
+- pressKey: Enter
+- scrollUntilVisible:
+    element: '^Add$'
+    direction: DOWN
+- tapOn: '^Add$'
+- extendedWaitUntil:
+    visible: '^Family car$'
+    timeout: 20000

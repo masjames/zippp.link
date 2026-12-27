@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>ZIPPP color palette</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #fffbf7;
+        color: #1f3529;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --ink: #1f3529;
+        --muted: #777b70;
+        --faint: #9b9d91;
+        --line: #e8dfd5;
+        --controlLine: #ded5cb;
+        --action: #ce714a;
+        --paper: #fffbf7;
+        --soft: #f6f1e9;
+        --sage: #dce3d2;
+        --sageStrong: #aab69a;
+        --sageWash: #e9ede2;
+        --sageInk: #30452f;
+        --peach: #fae9df;
+        --peachStrong: #f1d4c2;
+        --terracotta: #ce714a;
+        --terracottaDark: #bd623f;
+        --terracottaWash: #f7e5d9;
+        --cream: #f5f4ea;
+        --capture: #1c3427;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--paper);
+      }
+
+      main {
+        width: min(100% - 40px, 1120px);
+        margin: 0 auto;
+        padding: 48px 0 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        margin: 0;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: .08em;
+      }
+
+      h1 {
+        margin: 12px 0 0;
+        color: var(--ink);
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1;
+        letter-spacing: -.045em;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+        padding-top: 24px;
+      }
+
+      article {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--paper);
+      }
+
+      .swatch {
+        display: flex;
+        min-height: 112px;
+        align-items: end;
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sample {
+        padding: 5px 8px;
+        border: 1px solid color-mix(in srgb, var(--sample-color), transparent 62%);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--paper), transparent 8%);
+        color: var(--sample-color);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .details {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 13px 14px 14px;
+      }
+
+      code {
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .value {
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        user-select: all;
+      }
+
+      footer {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 560px) {
+        main { width: min(100% - 28px, 1120px); padding-top: 28px; }
+        header { align-items: start; flex-direction: column; gap: 12px; }
+        .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .swatch { min-height: 88px; }
+        .details { align-items: start; flex-direction: column; gap: 5px; padding: 10px; }
+      }
+
+      @media (max-width: 360px) {
+        .palette { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="brand">ZIPPP · TAMAGUI 3</p>
+          <h1>Color palette</h1>
+        </div>
+        <div class="meta">19 project color tokens</div>
+      </header>
+
+      <section class="palette" aria-label="ZIPPP color tokens">
+        <article><div class="swatch" style="background:var(--ink);--sample-color:var(--paper)"><span class="sample">Aa</span></div><div class="details"><code>ink</code><span class="value">#1f3529</span></div></article>
+        <article><div class="swatch" style="background:var(--muted);--sample-color:var(--paper)"><span class="sample">Aa</span></div><div class="details"><code>muted</code><span class="value">#777b70</span></div></article>
+        <article><div class="swatch" style="background:var(--faint);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>faint</code><span class="value">#9b9d91</span></div></article>
+        <article><div class="swatch" style="background:var(--line);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>line</code><span class="value">#e8dfd5</span></div></article>
+        <article><div class="swatch" style="background:var(--controlLine);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>controlLine</code><span class="value">#ded5cb</span></div></article>
+        <article><div class="swatch" style="background:var(--action);--sample-color:var(--paper)"><span class="sample">Aa</span></div><div class="details"><code>action</code><span class="value">#ce714a</span></div></article>
+        <article><div class="swatch" style="background:var(--paper);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>paper</code><span class="value">#fffbf7</span></div></article>
+        <article><div class="swatch" style="background:var(--soft);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>soft</code><span class="value">#f6f1e9</span></div></article>
+        <article><div class="swatch" style="background:var(--sage);--sample-color:var(--sageInk)"><span class="sample">Aa</span></div><div class="details"><code>sage</code><span class="value">#dce3d2</span></div></article>
+        <article><div class="swatch" style="background:var(--sageStrong);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>sageStrong</code><span class="value">#aab69a</span></div></article>
+        <article><div class="swatch" style="background:var(--sageWash);--sample-color:var(--sageInk)"><span class="sample">Aa</span></div><div class="details"><code>sageWash</code><span class="value">#e9ede2</span></div></article>
+        <article><div class="swatch" style="background:var(--sageInk);--sample-color:var(--paper)"><span class="sample">Aa</span></div><div class="details"><code>sageInk</code><span class="value">#30452f</span></div></article>
+        <article><div class="swatch" style="background:var(--peach);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>peach</code><span class="value">#fae9df</span></div></article>
+        <article><div class="swatch" style="background:var(--peachStrong);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>peachStrong</code><span class="value">#f1d4c2</span></div></article>
+        <article><div class="swatch" style="background:var(--terracotta);--sample-color:var(--paper)"><span class="sample">Aa</span></div><div class="details"><code>terracotta</code><span class="value">#ce714a</span></div></article>
+        <article><div class="swatch" style="background:var(--terracottaDark);--sample-color:var(--paper)"><span class="sample">Aa</span></div><div class="details"><code>terracottaDark</code><span class="value">#bd623f</span></div></article>
+        <article><div class="swatch" style="background:var(--terracottaWash);--sample-color:var(--terracottaDark)"><span class="sample">Aa</span></div><div class="details"><code>terracottaWash</code><span class="value">#f7e5d9</span></div></article>
+        <article><div class="swatch" style="background:var(--cream);--sample-color:var(--ink)"><span class="sample">Aa</span></div><div class="details"><code>cream</code><span class="value">#f5f4ea</span></div></article>
+        <article><div class="swatch" style="background:var(--capture);--sample-color:var(--paper)"><span class="sample">Aa</span></div><div class="details"><code>capture</code><span class="value">#1c3427</span></div></article>
+      </section>
+
+      <footer>Token values are exported from apps/expo-compat/tamagui.config.ts. action and terracotta currently share a value.</footer>
+    </main>
+  </body>
+</html>

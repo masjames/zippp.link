@@ -1,0 +1,8 @@
+# 04-05 live Web Sheet create: creation confirmed, reopen pending
+
+- Date: 2026-11-23. Owner ran the private localhost script using the existing `zippp link` OAuth client. Live sign-in passed in Maestro.
+- The runner named `[zippp] ZIPPP QA 20261123-061118`. After the owner continued from the create prompt, the old runner reported that Maestro did not confirm creation. The old runner cleaned its temporary state and had no safe checkpoint reporting. No raw logs or credentials were collected.
+- Follow-up: the owner reported that ZIPPP showed **Sheet ready** and that the named workbook exists in the test account. This is owner-observed evidence of actual app-initiated creation. It does not supply a live Maestro reopen result, workbook count, or header inspection. Do not create another Sheet to diagnose this failure.
+- Updated localhost-only logging and runner output distinguish no valid create submission, pre-create lookup failure, title conflict, uncertain create, and a saved connection that Maestro could not verify. No additional live request was made by the agent. DATA-07 remains open.
+- Diagnostic retest: eight synthetic runner states reported fixed labels without leaking unrelated text; Sheet route tests 9/9, root tests 143/143, root typecheck, isolated Next build (106/106 static pages), shell syntax and whitespace passed. No Expo change in this retest.
+- The updated Maestro flow opens a fresh URL first, then checks the connection, exact test title and My spending template. The Android Chrome loopback fixture rerun passed (exit 0), using mock data, not the live workbook. The original live workspace state was deleted at runner exit and cannot be revalidated from those files.

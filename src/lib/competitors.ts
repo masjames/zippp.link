@@ -49,3 +49,6 @@ export const VS_ROW_KEYS = [
 ] as const;
 
 export type VsRowKey = (typeof VS_ROW_KEYS)[number];
+
+/** Comparison pages are retired (they compared the earlier receipt product) and redirect home. */
+export const LISTED_COMPETITORS: CompetitorDef[] = [];

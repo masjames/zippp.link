@@ -1,0 +1,56 @@
+appId: com.anonymous.zipppexpocompat
+name: One UI connected - sign in, create Sheet, first account, expense, disconnect
+---
+- extendedWaitUntil:
+    visible: '^Sign in with Google$'
+    timeout: 180000
+- tapOn: '^Sign in with Google$'
+- extendedWaitUntil:
+    visible: '^Synthetic browser sign-in$'
+    timeout: 90000
+- tapOn: '^Approve test sign-in$'
+# The browser page may hand back to the app by itself; tap Return only if it is still showing.
+- extendedWaitUntil:
+    visible: '^Return to ZIPPP$|^Create my Sheet$'
+    timeout: 90000
+- tapOn:
+    text: '^Return to ZIPPP$'
+    optional: true
+- extendedWaitUntil:
+    visible: '^Create my Sheet$'
+    timeout: 60000
+- tapOn: '^Create my Sheet$'
+- extendedWaitUntil:
+    visible: '^Set up my money$'
+    timeout: 30000
+- tapOn: '^Set up my money$'
+- tapOn: '^Account name$'
+- inputText: 'BCA'
+- tapOn: '^Opening balance$'
+- inputText: '500000'
+# hideKeyboard can send Back on Android (leaves Setup); Enter submits the field and closes the keyboard.
+- pressKey: Enter
+- tapOn: '^Add account and continue$'
+- extendedWaitUntil:
+    visible: '^Spent today$'
+    timeout: 30000
+- tapOn: '^Record expense$'
+- tapOn: '^Amount \(Rp\)$'
+- inputText: '42000'
+- tapOn: '^What was it for\?$'
+- inputText: 'Lunch'
+- pressKey: Enter
+- tapOn: '^Save expense$'
+- extendedWaitUntil:
+    visible: '^Lunch$'
+    timeout: 30000
+- assertVisible: '^Rp42\.000$'
+# Header gear (the floating Expo dev-menu gear also has a settings icon).
+- tapOn:
+    point: "91%,18%"
+- scrollUntilVisible:
+    element: '^Disconnect Sheet$'
+- tapOn: '^Disconnect Sheet$'
+- extendedWaitUntil:
+    visible: '^Create my Sheet$'
+    timeout: 30000

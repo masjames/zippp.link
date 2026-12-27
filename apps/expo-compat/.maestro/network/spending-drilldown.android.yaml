@@ -1,0 +1,24 @@
+appId: com.anonymous.zipppexpocompat
+name: Open a recorded expense from Spending details
+tags:
+  - local-finance
+  - android
+---
+- extendedWaitUntil:
+    visible: '^(Capture / record|Ambil / catat)$'
+    timeout: 150000
+- tapOn: '^(Home|Beranda)$'
+- tapOn: '^(Spent today|Pengeluaran hari ini).*'
+- assertVisible: '^(Spending details|Detail pengeluaran)$'
+- tapOn: '^(This week|Minggu ini)$'
+- scrollUntilVisible:
+    element: '^(Lunch|Makan siang)(,.*)?$'
+    direction: DOWN
+    timeout: 90000
+- tapOn: '^(Lunch|Makan siang)(,.*)?$'
+- assertVisible: '^(Transaction details|Detail transaksi)$'
+- assertVisible: '^Rp42\.000$'
+- takeScreenshot: spending-transaction
+- tapOn: '^(Spending details|Detail pengeluaran)$'
+- assertVisible: '^(Total spending|Total pengeluaran)$'
+- tapOn: '^(Home|Beranda)$'

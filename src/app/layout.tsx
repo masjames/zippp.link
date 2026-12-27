@@ -48,10 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
                     url: "/opengraph-image",
                     width: 1200,
                     height: 630,
-                    alt:
-                        lang === "id"
-                            ? "zippp — Hari gini nyatet struk masih manual?"
-                            : "zippp — You still do manual recap?",
+                    alt: t("meta.ogAlt"),
                 },
             ],
         },

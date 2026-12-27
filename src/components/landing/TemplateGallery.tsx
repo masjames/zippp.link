@@ -113,10 +113,10 @@ export default function TemplateGallery({
                 </p>
                 <a
                     href={personaHref(active, region)}
-                    className="mt-2 inline-flex text-sm font-semibold text-brand hover:underline"
+                    className="mt-2 inline-flex min-h-6 items-center text-sm font-semibold text-brand hover:underline"
                 >
                     {t(`landing.who.${persona.whoKey}.template`)}
-                    {" →"}
+                    <span aria-hidden="true">{" →"}</span>
                 </a>
             </div>
         </div>

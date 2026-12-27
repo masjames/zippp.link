@@ -1,5 +1,7 @@
 # zippp
 
+**Current product:** [Canonical PRD (Markdown)](./spec/PRD.md) · [Standalone accessible HTML](./spec/PRD.html). Regenerate the HTML with `node scripts/build-prd.mjs` (check with `node scripts/build-prd.mjs --check`). See the [figure atlas](./spec/diagrams/rendered/atlas.html) and [diagram build guide](./spec/diagrams/README.md). The separate [interactive prototype](./apps/expo-compat/design/prototype.html) is sample data, not a connected app. The receipt-first overview below is historical.
+
 zippp (zippp.link) turns a receipt or invoice photo into clean rows in the
 user's own Google Sheet. Photograph a nota, check what was read, send it.
 
@@ -54,7 +56,4 @@ npm run dev                  # http://localhost:3000
 
 ## Docs
 
-**Agents:** read only  
-[`spec/themes/03-zippp-software-factory/zippp-context-for-claude.md`](./spec/themes/03-zippp-software-factory/zippp-context-for-claude.md)  
-(self-contained product + factory + backlog). Copy strings: `spec/wording.txt`.  
-Other theme/archive markdown is optional human history, not required for agents.
+**Execution:** follow [`AGENTS.md`](./AGENTS.md) and [current planning state](./.planning/STATE.md). The [contract reference](./spec/themes/03-zippp-software-factory/zippp-context-for-claude.md) preserves existing API and billing behavior. Product strings live in `spec/wording.txt`.

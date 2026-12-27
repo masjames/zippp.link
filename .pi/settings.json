@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.2-sol",
+  "defaultThinkingLevel": "high",
+  "compaction": {
+    "enabled": true,
+    "modelOverrides": {
+      "openai-codex/gpt-6.2-sol": { "reserveTokens": 150001 },
+      "openai-codex/gpt-6.1-terra": { "reserveTokens": 150001 },
+      "openai-codex/gpt-6-luna": { "reserveTokens": 82000 }
+    }
+  }
+}

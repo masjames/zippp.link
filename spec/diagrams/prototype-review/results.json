@@ -1,0 +1,312 @@
+{
+  "prototypeHash": "b832c6741914088942c18111072158853b8faba05918283fb4b0892098d83d9b",
+  "mapHash": "e608ee64b589fc8c3567d53111d8575a2579e51b8b3924cef71afeb27b1d2762",
+  "screens": [
+    {
+      "id": "welcome",
+      "entrance": [
+        "welcome"
+      ]
+    },
+    {
+      "id": "choose",
+      "entrance": [
+        "welcome",
+        "choose"
+      ]
+    },
+    {
+      "id": "setup",
+      "entrance": [
+        "welcome",
+        "choose",
+        "setup"
+      ]
+    },
+    {
+      "id": "ready",
+      "entrance": [
+        "welcome",
+        "choose",
+        "setup",
+        "ready"
+      ]
+    },
+    {
+      "id": "home",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home"
+      ]
+    },
+    {
+      "id": "money",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money"
+      ]
+    },
+    {
+      "id": "accounts",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money",
+        "accounts"
+      ]
+    },
+    {
+      "id": "spending",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money",
+        "spending"
+      ]
+    },
+    {
+      "id": "cashflow",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "cashflow"
+      ]
+    },
+    {
+      "id": "bill",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "cashflow",
+        "bill"
+      ]
+    },
+    {
+      "id": "editbill",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "cashflow",
+        "bill",
+        "editbill"
+      ]
+    },
+    {
+      "id": "savings",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money",
+        "savings"
+      ]
+    },
+    {
+      "id": "addsave",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money",
+        "savings",
+        "addsave"
+      ]
+    },
+    {
+      "id": "editgoal",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money",
+        "savings",
+        "editgoal"
+      ]
+    },
+    {
+      "id": "payday",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "settings",
+        "payday"
+      ]
+    },
+    {
+      "id": "what",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "what"
+      ]
+    },
+    {
+      "id": "amount",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "what",
+        "amount"
+      ]
+    },
+    {
+      "id": "income",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money",
+        "income"
+      ]
+    },
+    {
+      "id": "capture",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "capture"
+      ]
+    },
+    {
+      "id": "receipts",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "receipts"
+      ]
+    },
+    {
+      "id": "review",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "receipts",
+        "review"
+      ]
+    },
+    {
+      "id": "activity",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "activity"
+      ]
+    },
+    {
+      "id": "range",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "activity",
+        "range"
+      ]
+    },
+    {
+      "id": "transaction",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "activity",
+        "transaction"
+      ]
+    },
+    {
+      "id": "edittx",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "activity",
+        "transaction",
+        "edittx"
+      ]
+    },
+    {
+      "id": "editwallet",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "money",
+        "accounts",
+        "editwallet"
+      ]
+    },
+    {
+      "id": "addaccount",
+      "entrance": [
+        "welcome"
+      ],
+      "inspection": "isolated-form"
+    },
+    {
+      "id": "settings",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "settings"
+      ]
+    },
+    {
+      "id": "space",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "settings",
+        "space"
+      ]
+    },
+    {
+      "id": "privacy",
+      "entrance": [
+        "welcome",
+        "choose",
+        "home",
+        "settings",
+        "privacy"
+      ]
+    }
+  ],
+  "checks": [
+    "home: Tab Activity → activity",
+    "home: Block Internet → bill",
+    "home: Tab Money → money",
+    "capture: Button → capture",
+    "capture: Choose photo → capture",
+    "capture: Type it manually → what",
+    "capture: 3 receipts to review → receipts",
+    "review: Approve button → receipts",
+    "review: Discard → receipts",
+    "cashflow: Action → editbill",
+    "bill: Action → bill",
+    "savings: Left → addsave",
+    "space: Invite someone button → space",
+    "settings: Row Sign out → welcome",
+    "privacy: Row Disconnect Sheet → privacy",
+    "accounts: Add account button → accounts",
+    "payday: last day applied to sample setting"
+  ],
+  "blockedExternal": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Nunito:wght@200..1000&display=swap"
+  ],
+  "problems": []
+}

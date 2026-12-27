@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { absoluteUrl, SITE_URL } from "./site";
+import { loadWording } from "./content";
+import { makeT } from "./t";
 import type { Lang, Region } from "./region";
 
 export type PageSeoInput = {
@@ -38,11 +40,7 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
             ? input.ogImage
             : absoluteUrl(input.ogImage)
         : ogImageFor(path, lang);
-    const imageAlt =
-        input.ogAlt ??
-        (lang === "id"
-            ? "zippp — Hari gini nyatet struk masih manual?"
-            : "zippp — You still do manual recap?");
+    const imageAlt = input.ogAlt ?? makeT(loadWording(), lang)("meta.ogAlt");
 
     return {
         // Absolute so root `title.template` does not double-suffix.

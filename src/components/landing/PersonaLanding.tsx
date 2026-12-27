@@ -2,7 +2,6 @@
 
 import GoogleIntegrations from "./GoogleIntegrations";
 import GoogleSignInButton from "./GoogleSignInButton";
-import ImpactProof from "./ImpactProof";
 import LandingNav from "./LandingNav";
 import PersonaSheetHero from "./PersonaSheetHero";
 import SiteFooter from "./SiteFooter";
@@ -11,6 +10,7 @@ import {
     type PersonaDef,
     personasForRegion,
     personaHref,
+    LISTED_PERSONAS,
 } from "@/lib/personas";
 import { RichText } from "@/lib/rich-text";
 import { makeT, type Wording } from "@/lib/t";
@@ -35,7 +35,8 @@ export default function PersonaLanding({
 }) {
     const t = makeT(wording, lang);
     const key = persona.whoKey;
-    const others = personasForRegion(region).filter((p) => p.id !== persona.id);
+    // Only listed pages are linked; the retired use cases redirect home.
+    const others = personasForRegion(region).filter((p) => p.id !== persona.id && LISTED_PERSONAS.some((l) => l.id === p.id));
 
     return (
         <div className="min-h-screen overflow-x-clip bg-page">
@@ -79,13 +80,7 @@ export default function PersonaLanding({
                         <GoogleIntegrations t={t} />
                     </section>
 
-                    <section
-                        id="testimonials"
-                        className="mx-auto w-full min-w-0 max-w-[980px] px-4 pb-14 pt-16 sm:px-6 sm:pt-20"
-                    >
-                        <ImpactProof t={t} />
-                    </section>
-
+                    {others.length ? (
                     <section className="mx-auto w-full min-w-0 max-w-[980px] px-4 py-14 sm:px-6">
                         <h2 className="break-words font-head text-2xl font-extrabold tracking-tight sm:text-3xl">
                             {t("landing.persona.otherTitle")}
@@ -107,6 +102,7 @@ export default function PersonaLanding({
                             ))}
                         </div>
                     </section>
+                    ) : null}
 
                     <footer className="bg-maroon px-6 py-14 text-center text-white">
                         <h2 className="mx-auto max-w-[980px] font-head text-3xl font-extrabold tracking-tight sm:text-4xl">

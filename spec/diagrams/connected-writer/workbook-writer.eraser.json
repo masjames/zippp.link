@@ -1,0 +1,40 @@
+{
+  "entities": [
+    {"tag":"Shape","id":"client","x":369,"y":18,"width":470,"height":78,"color":"client","texts":[{"text":"**ZIPPP on phone or laptop**"},{"text":"Open or Refresh to read. Confirm to create, edit, or undo.","fontSize":16}]},
+    {"tag":"Shape","id":"auth","x":369,"y":127,"width":470,"height":99,"color":"action","texts":[{"text":"**Next.js ledger API**"},{"text":"Authenticate and resolve the user’s connected workbook.","fontSize":16},{"text":"scope = authorize(session, workbookBinding)","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"read","x":24,"y":285,"width":274,"height":142,"color":"client","texts":[{"text":"**READ · GET /api/ledger**","fontSize":19},{"text":"No writer guard needed. Check the workbook’s Drive version.","fontSize":16},{"text":"v = driveVersion(workbook)","fontSize":13,"typeface":"mono"}]},
+    {"tag":"Shape","id":"create","x":322,"y":285,"width":266,"height":142,"color":"action","texts":[{"text":"**CREATE · POST command**","fontSize":18},{"text":"Confirm a new expense or income. Validate the account, date, and amount.","fontSize":16},{"text":"transaction.create","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"update","x":612,"y":285,"width":266,"height":142,"color":"action","texts":[{"text":"**UPDATE · POST command**","fontSize":18},{"text":"Edit description, amount, category, or account. Reject stale versions. Date-only stays local.","fontSize":16},{"text":"transaction.edit","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"delete","x":902,"y":285,"width":282,"height":142,"color":"action","texts":[{"text":"**DELETE · Confirm Undo**","fontSize":19},{"text":"Check version and eligibility. Remove the entry and reverse its balance effect.","fontSize":16},{"text":"transaction.undo","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"cache","x":24,"y":486,"width":274,"height":171,"color":"ops","texts":[{"text":"**Versioned read cache**","fontSize":19},{"text":"User + workbook scope, one-hour TTL. Encrypted Redis if configured; server RAM otherwise.","fontSize":15},{"text":"Same version: reuse. Miss or changed: batch-read Google Sheets.","fontSize":15}]},
+    {"tag":"Shape","id":"guard","x":359,"y":481,"width":512,"height":181,"color":"ops","texts":[{"text":"**Proposed · one Upstash guard per workbook**","fontSize":19},{"text":"No automatic expiry. Reuse the save ID on retry.","fontSize":16},{"text":"claimIfAbsent(workbook, attempt)","fontSize":14,"typeface":"mono"},{"text":"book = readFresh(); replayOrRejectIfSeen(saveId)","fontSize":13,"typeface":"mono"},{"text":"requireAck(arm(attempt, IN_FLIGHT))","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"stop","x":932,"y":501,"width":252,"height":138,"color":"blocked","texts":[{"text":"**Guard unavailable**","fontSize":19},{"text":"Busy or Redis down: do not send a write. Show pending status or safe refusal.","fontSize":16}]},
+    {"tag":"Shape","id":"sheet","x":359,"y":725,"width":512,"height":128,"color":"confirmed","texts":[{"text":"**User’s Google Sheet · canonical ledger**"},{"text":"Read managed tabs. Send each accepted change in one batch.","fontSize":16},{"text":"sendOnce(rows, revision, saveReceipt)","fontSize":14,"typeface":"mono"}]},
+    {"tag":"Shape","id":"direct","x":932,"y":717,"width":252,"height":144,"color":"context","texts":[{"text":"**Direct edits bypass the guard**","fontSize":17},{"text":"Proposed: warn on managed tabs. Make a copy to experiment; ZIPPP stays on the original.","fontSize":15}]},
+    {"tag":"Shape","id":"view","x":24,"y":735,"width":274,"height":169,"color":"client","texts":[{"text":"**App snapshot in RAM**","fontSize":19},{"text":"Today, Money, and Activity use confirmed data. Show Last checked if refresh fails.","fontSize":15},{"text":"No SQL or localStorage read snapshot.","fontSize":15}]},
+    {"tag":"Shape","id":"unlink","x":24,"y":958,"width":274,"height":184,"color":"context","texts":[{"text":"**Disconnect is not delete**","fontSize":18},{"text":"Unlink keeps the Sheet and Drive photos. Clear matching cache, preview, and pending access (07-04 gap).","fontSize":15},{"text":"ZIPPP account deletion is separate.","fontSize":15}]},
+    {"tag":"Shape","id":"confirmed","x":328,"y":922,"width":262,"height":143,"color":"confirmed","texts":[{"text":"**Confirmed · Saved**","fontSize":18},{"text":"Release the owner’s guard, invalidate the scoped cache, and return the updated snapshot.","fontSize":15},{"text":"Other devices read on open or Refresh.","fontSize":15}]},
+    {"tag":"Shape","id":"not-applied","x":622,"y":922,"width":262,"height":143,"color":"blocked","texts":[{"text":"**Proven not applied**","fontSize":18},{"text":"Report Not saved. Release only when the old write cannot still land.","fontSize":15},{"text":"allowRetry(sameId)","fontSize":13,"typeface":"mono"}]},
+    {"tag":"Shape","id":"unknown","x":916,"y":922,"width":268,"height":143,"color":"pending","texts":[{"text":"**Unknown · hold and check**","fontSize":18},{"text":"Read the Sheet fresh. A missing receipt is not proof; no resend or unlock.","fontSize":15},{"text":"holdGuard(); checkReceipt()","fontSize":13,"typeface":"mono"}]}
+  ],
+  "connections": [
+    {"from":"client","to":"auth","fromPort":"bottom","toPort":"top"},
+    {"from":"auth","to":"read","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"auth","to":"create","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"auth","to":"update","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"auth","to":"delete","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"read","to":"cache","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"create","to":"guard","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"update","to":"guard","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"delete","to":"guard","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"guard","to":"stop","fromPort":"right","toPort":"left","color":"blocked"},
+    {"from":"guard","to":"sheet","fromPort":"bottom","toPort":"top","color":"action"},
+    {"from":"cache","to":"sheet","fromPort":"right","toPort":"left","color":"client"},
+    {"from":"cache","to":"view","fromPort":"bottom","toPort":"top","color":"client"},
+    {"from":"sheet","to":"view","fromPort":"left","toPort":"right","color":"client"},
+    {"from":"direct","to":"sheet","fromPort":"left","toPort":"right"},
+    {"from":"sheet","to":"confirmed","fromPort":"bottom","toPort":"top","color":"confirmed"},
+    {"from":"sheet","to":"not-applied","fromPort":"bottom","toPort":"top","color":"blocked"},
+    {"from":"sheet","to":"unknown","fromPort":"bottom","toPort":"top","color":"pending"}
+  ]
+}

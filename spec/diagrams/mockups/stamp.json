@@ -1,0 +1,18 @@
+{
+  "inputs": "36b62f9e4a31e6ca57af7140723dd5a0af471784c4c938b5acc2145d454a480b",
+  "assets": {
+    "money-after": "e055c5aba5b205a048ef44d268692b4084d161d35266e84ede32d74defd1e67a",
+    "money-picker": "f3f0f308bcf722ea04a70ba6eab6d99e83c6787ba833dba9fa8082e8f04cacc2",
+    "money-last-cycle": "304734836bcdae3253cc176ef335325c5129787395d58e98fdae78b2e2e008ec",
+    "left-to-use": "3bfba5dbe84bc3a6a57a8cd879f1d257ad9bf122089b2bbe9cfb18349b478b0f",
+    "bills-to-pay": "9f7cdadd6503a04b55528de2741bc19e1b431e9c488f745cea8ec231a9a335b6",
+    "wallets-after": "0d929ffb832ee86d79f804878a4a11b284dd0f304387dddedaac346bda7d582f",
+    "activity-cash": "ef7ed2eeea189522545e2a88778267e84d9e5d1743e9d62551125c8cbd0fde82",
+    "edittx-after": "ff921f8f6fadf2e92a519c551747483a7e68fd07223c8d18663c715c52c903b2",
+    "count-cash": "654098251cbdfc7a0c44b1fcd58dc64c82540da73b26b8d4c902396f158463ee",
+    "cash-difference": "3db5f830a7c09a72239b663b36f1a0c225ac2dd8e0df0e31da13543a2ec1641e",
+    "cash-after": "38e6252bcd0de8877e203f9ddca1626e1a6bcdc8aaf0260e4bb384ca5f480579",
+    "settings-reminders": "6d11981d55d1bfee88cea973b948985ed1821d369c24d4977f3dfd9905bcd73d",
+    "nudge": "e3771e5be8e48d6b932092068c414613df76d63d4a2b48bc05a445b48b013565"
+  }
+}

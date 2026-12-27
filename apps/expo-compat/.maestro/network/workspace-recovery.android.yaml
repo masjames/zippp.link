@@ -1,0 +1,109 @@
+appId: com.anonymous.zipppexpocompat
+name: Recover local data and confirm a pending expense once
+tags:
+  - local-finance
+  - android
+  - fixture-network
+---
+- extendedWaitUntil:
+    visible: "Your test workspace couldn’t load. Refresh local data to try again."
+    timeout: 180000
+- assertNotVisible: '^Last checked .*'
+- assertNotVisible: '^Capture / record$'
+- takeScreenshot: workspace-unavailable
+- runScript:
+    file: set-mode.js
+    env:
+      MODE: online
+- tapOn: '^Refresh local data$'
+- extendedWaitUntil:
+    visible: '^Last checked .*'
+    timeout: 20000
+- tapOn: '^Try the sample workspace$'
+- scrollUntilVisible:
+    element: '^View all$'
+    direction: DOWN
+- tapOn: '^View all$'
+- runScript:
+    file: set-mode.js
+    env:
+      MODE: offline
+- tapOn: '^Refresh local data$'
+- extendedWaitUntil:
+    visible: "The local service couldn’t confirm this request. Amounts may be out of date."
+    timeout: 20000
+- assertVisible: '^Last checked .*'
+- assertVisible: '^Search activity$'
+- takeScreenshot: workspace-stale
+- runScript:
+    file: set-mode.js
+    env:
+      MODE: online
+- tapOn: '^Refresh local data$'
+- extendedWaitUntil:
+    notVisible: "The local service couldn’t confirm this request. Amounts may be out of date."
+    timeout: 20000
+- assertVisible: '^Search activity$'
+- tapOn: '^Home$'
+- scrollUntilVisible:
+    element: '^Record expense$'
+    direction: DOWN
+- tapOn: '^Record expense$'
+- tapOn:
+    text: '^Amount \(Rp\)$'
+    below: '^Amount \(Rp\)$'
+- inputText: '113'
+- tapOn:
+    text: '^What was it for\?$'
+    below: '^What was it for\?$'
+- inputText: 'Retry QA'
+# On an emulator with a hardware keyboard, hideKeyboard can send Back to the app.
+- pressKey: Enter
+- runScript:
+    file: set-mode.js
+    env:
+      MODE: drop-write-response
+- scrollUntilVisible:
+    element: '^Save expense$'
+    direction: DOWN
+    centerElement: true
+- tapOn: '^Save expense$'
+- extendedWaitUntil:
+    visible: '^A request is awaiting confirmation\..*'
+    timeout: 25000
+- takeScreenshot: expense-awaiting-confirmation
+- runScript:
+    file: set-mode.js
+    env:
+      MODE: online
+- tapOn: '^Retry pending request$'
+- extendedWaitUntil:
+    notVisible: '^A request is awaiting confirmation\..*'
+    timeout: 25000
+- runScript: verify-retry.js
+- scrollUntilVisible:
+    element: '^View all$'
+    direction: DOWN
+- tapOn: '^View all$'
+- assertVisible: '^Retry QA(,.*)?$'
+- tapOn: '^Switch test user$'
+- extendedWaitUntil:
+    visible: '^Test user B$'
+    timeout: 20000
+- extendedWaitUntil:
+    visible: '^Last checked .*'
+    timeout: 20000
+- tapOn: '^Try the sample workspace$'
+- scrollUntilVisible:
+    element: '^View all$'
+    direction: DOWN
+- tapOn: '^View all$'
+- assertVisible: '^Search activity$'
+- assertNotVisible: '^Retry QA(,.*)?$'
+- tapOn: '^Switch test user$'
+- extendedWaitUntil:
+    visible: '^Test user A$'
+    timeout: 20000
+- extendedWaitUntil:
+    visible: '^Last checked .*'
+    timeout: 20000

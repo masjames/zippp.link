@@ -1,0 +1,49 @@
+appId: com.anonymous.zipppexpocompat
+name: Edit an upcoming payment without recording spending
+tags:
+  - local-finance
+  - android
+  - fixture-network
+---
+- extendedWaitUntil:
+    visible: '^Capture / record$'
+    timeout: 150000
+- tapOn: '^Cash flow$'
+- scrollUntilVisible:
+    element: '^Internet(,.*)?$'
+    direction: DOWN
+    timeout: 90000
+- assertVisible: '^Rp1\.480\.000$'
+- tapOn: '^Internet(,.*)?$'
+- assertVisible: '^Payment details$'
+- assertVisible: '^280000$'
+- tapOn:
+    text: '^Amount$'
+    below: '^Amount$'
+- eraseText: 6
+- inputText: '320000'
+- hideKeyboard
+- takeScreenshot: scheduled-payment-edit
+- tapOn: '^Save changes$'
+- extendedWaitUntil:
+    visible: '^Coming up$'
+    timeout: 30000
+- scrollUntilVisible:
+    element: '^Rp1\.520\.000$'
+    direction: DOWN
+    timeout: 90000
+- assertVisible: '^Rp320\.000$'
+- assertVisible: '^Mark paid$'
+- takeScreenshot: scheduled-payment-upcoming
+- tapOn: '^Home$'
+- scrollUntilVisible:
+    element: '^View all$'
+    direction: DOWN
+    timeout: 90000
+- tapOn: '^View all$'
+- tapOn:
+    text: '^Search activity$'
+    below: '^Search activity$'
+- inputText: 'Internet'
+- assertVisible: '^No matching transactions\.$'
+- hideKeyboard
